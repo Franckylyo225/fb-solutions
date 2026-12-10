@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FB Solutions — Ingredients that keep your lines running</title>
+<meta name="description" content="Raw materials, machinery spare parts and technical support for food & beverage manufacturers in Central Africa. Based in Douala, Cameroon.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #EFEEEA; color: #0B2B25; font: 300 16px/1.5 'Outfit', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; transition: opacity .2s; }
+a:hover { opacity: .8; }
+img { display: block; max-width: 100%; height: auto; }
+button { cursor: pointer; }
+
+/* ── Tokens ── */
+:root {
+  --dark:   #0B2B25;
+  --green:  #92CD3F;
+  --bg:     #EFEEEA;
+  --card:   #12382F;
+  --white:  #FFFFFF;
+  --muted:  #5A5D55;
+  --light:  #8E918A;
+  --pale:   #B9CCC5;
+  --cream:  #F1F1EC;
+  --border: #E2E0D9;
+  --r-section: 28px;
+  --r-card: 20px;
+  --r-pill: 999px;
+  --r-img:  14px;
+}
+
+/* ── Utilities ── */
+.glass {
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); border-radius: var(--r-pill);
+  padding: 6px 14px; font-size: 12px; color: var(--dark);
+}
+.tag .dot {
+  width: 6px; height: 6px; border-radius: 9px; background: var(--dark);
+}
+.btn-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-pill); padding: 14px 24px;
+  font: 500 15px/1 'Outfit', sans-serif; text-align: center; border: 0;
+  transition: opacity .2s;
+}
+.btn-pill:hover { opacity: .85; }
+.btn-primary   { background: var(--white); color: var(--dark); }
+.btn-green     { background: var(--green); color: var(--dark); }
+.btn-outline   { background: transparent; border: 1px solid rgba(255,255,255,.4); color: var(--white); }
+.btn-dark      { background: var(--dark); color: var(--white); }
+.icon-circle {
+  flex: none; width: 44px; height: 44px; border-radius: 99px;
+  display: flex; align-items: center; justify-content: center;
+}
+.wrapper { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+/* ── HERO SLIDER ── */
+.hero {
+  position: relative; border-radius: var(--r-section); overflow: hidden;
+  min-height: 780px; margin: 16px;
+}
+.hero__slides {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.hero__slide {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; transition: opacity 1s ease-in-out; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 24px;
+}
+.hero__slide.active { opacity: 1; pointer-events: auto; z-index: 1; }
+.hero__bg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 40%;
+}
+.hero__overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(8,26,22,.45) 0%, rgba(8,26,22,.1) 32%, rgba(8,26,22,.82) 100%);
+}
+/* Nav stays above slider */
+.hero__nav-wrap {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: 24px;
+}
+/* Slider dots */
+.hero__dots {
+  position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+  z-index: 10; display: flex; gap: 10px;
+}
+.hero__dot {
+  width: 12px; height: 12px; border-radius: 99px; border: 2px solid rgba(255,255,255,.6);
+  background: transparent; cursor: pointer; transition: all .3s; padding: 0;
+}
+.hero__dot.active { background: var(--white); border-color: var(--white); width: 32px; }
+
+/* Nav */
+.nav {
+  position: relative; border-radius: var(--r-pill);
+  padding: 10px 10px 10px 24px; display: flex; align-items: center;
+  justify-content: space-between; gap: 20px; color: var(--white); font-size: 14px;
+}
+.nav__logo {
+  background: var(--white); border-radius: var(--r-pill);
+  padding: 8px 18px; margin-left: -14px;
+}
+.nav__logo img { height: 34px; width: auto; }
+.nav__links { display: flex; gap: 32px; }
+.nav__right { display: flex; gap: 10px; align-items: center; }
+.nav__lang { font-size: 13px; opacity: .85; }
+.nav__burger {
+  display: none; width: 44px; height: 44px; border-radius: var(--r-pill);
+  border: 0; background: var(--green); align-items: center; justify-content: center;
+}
+
+/* Hero floating cards */
+.hero__stat {
+  position: absolute; left: 48px; top: 140px; width: 220px;
+  border-radius: 18px; padding: 18px 20px; color: var(--white);
+}
+.hero__stat-label  { font-size: 12px; opacity: .85; margin-bottom: 10px; }
+.hero__stat-number { font-size: 30px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 6px; }
+.hero__stat-desc   { font-size: 13px; line-height: 1.45; opacity: .9; }
+
+.hero__card-float {
+  position: absolute; right: 48px; top: 300px; width: 250px;
+  border-radius: 18px; padding: 10px; color: var(--white);
+}
+.hero__card-float img { width: 100%; height: 130px; border-radius: 12px; object-fit: cover; }
+.hero__card-float h3  { margin: 14px 8px 4px; font-size: 15px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+.hero__card-float p   { margin: 0 8px 8px; font-size: 13px; opacity: .9; }
+
+/* Hero bottom */
+.hero__bottom {
+  position: relative; display: flex; justify-content: space-between;
+  align-items: flex-end; gap: 32px; color: var(--white); margin-top: auto;
+}
+.hero__bottom h1 {
+  margin: 0 0 18px; font-size: 72px; line-height: 1; font-weight: 500;
+  letter-spacing: -0.03em; max-width: 720px;
+}
+.hero__bottom > div:first-child > p {
+  font-size: 18px; line-height: 1.5; opacity: .92; max-width: 560px;
+}
+.hero__cta { display: flex; gap: 10px; flex-shrink: 0; }
+
+/* ── ABOUT ── */
+.about { padding: 110px 0 90px; }
+.about__text {
+  margin: 28px 0 0; font-size: 44px; line-height: 1.2; font-weight: 400;
+  letter-spacing: -0.015em; max-width: 1080px;
+}
+.about__text span { color: var(--light); }
+.about__row {
+  margin-top: 56px; display: flex; justify-content: space-between;
+  align-items: flex-end; gap: 32px; flex-wrap: wrap;
+}
+.about__stats { display: flex; gap: 56px; flex-wrap: wrap; }
+.about__stat-num {
+  font-size: 48px; font-weight: 500; letter-spacing: -0.03em; line-height: 1;
+}
+.about__stat-label { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.about__photos { display: flex; align-items: center; }
+.about__photos img {
+  border-radius: 16px; border: 4px solid var(--bg); object-fit: cover;
+}
+.about__photos img:nth-child(1) { width: 130px; height: 110px; object-position: 60% 30%; }
+.about__photos img:nth-child(2) { width: 150px; height: 130px; margin-left: -24px; position: relative; z-index: 1; object-position: 70% center; }
+.about__photos img:nth-child(3) { width: 130px; height: 110px; margin-left: -24px; object-position: center 25%; }
+
+/* ── PRODUCTS ── */
+.products { padding-bottom: 100px; }
+.products__header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 32px; flex-wrap: wrap; margin-bottom: 40px;
+}
+.products__header h2 { margin: 18px 0 0; font-size: 48px; font-weight: 400; letter-spacing: -0.02em; }
+.products__header p  { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 380px; }
+.products__grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.product-card {
+  background: var(--white); border-radius: var(--r-card); padding: 10px 10px 20px;
+  display: block; transition: transform .2s;
+}
+.product-card:hover { transform: translateY(-4px); }
+.product-card img { width: 100%; height: 200px; border-radius: var(--r-img); object-fit: cover; }
+.product-card__body {
+  padding: 16px 10px 0; display: flex; justify-content: space-between; gap: 12px;
+}
+.product-card h3 { margin: 0 0 4px; font-size: 20px; font-weight: 500; }
+.product-card p  { margin: 0; font-size: 13px; color: var(--muted); }
+.product-card__arrow {
+  flex: none; width: 36px; height: 36px; border-radius: 99px;
+  background: var(--bg); display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.products__spare {
+  margin-top: 16px; background: var(--dark); color: var(--white);
+  border-radius: var(--r-card); padding: 28px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 24px; flex-wrap: wrap;
+}
+.products__spare-left { display: flex; gap: 20px; align-items: center; }
+.products__spare h3   { margin: 0 0 4px; font-size: 22px; font-weight: 500; }
+.products__spare p    { margin: 0; font-size: 14px; color: var(--pale); }
+
+/* ── SERVICES ── */
+.services { padding-bottom: 110px; }
+.services__header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 32px; flex-wrap: wrap; margin-bottom: 40px;
+}
+.services__header h2 { margin: 18px 0 0; font-size: 48px; font-weight: 400; letter-spacing: -0.02em; max-width: 620px; }
+.services__header p  { margin: 0; font-size: 14px; line-height: 1.6; color: var(--muted); max-width: 380px; }
+.services__grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
+}
+.service-step { border-top: 2px solid var(--dark); padding-top: 22px; }
+.service-step:last-child { border-top-color: var(--green); }
+.service-step__num { margin-bottom: 40px; font-size: 14px; color: var(--light); }
+.service-step h3   { margin: 0 0 8px; font-size: 22px; font-weight: 500; }
+.service-step p    { font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+/* ── WHY US ── */
+.why {
+  background: var(--dark); color: var(--cream); border-radius: var(--r-section);
+  padding: 72px 48px; margin: 0 16px;
+}
+.why__inner { max-width: 1200px; margin: 0 auto; }
+.why__header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 32px; flex-wrap: wrap; margin-bottom: 40px;
+}
+.why__header h2 {
+  margin: 18px 0 0; font-size: 48px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.05;
+}
+.why__header p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--pale); max-width: 380px; }
+.why .tag { background: rgba(255,255,255,.1); color: var(--cream); }
+.why .tag .dot { background: var(--green); }
+.why__grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.why__tall {
+  grid-row: span 2; background: var(--card); border-radius: var(--r-card);
+  padding: 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+}
+.why__tall-num { font-size: 64px; font-weight: 500; letter-spacing: -0.03em; line-height: 1; }
+.why__tall h3  { margin: 10px 0 6px; font-size: 18px; font-weight: 500; }
+.why__tall p   { font-size: 14px; line-height: 1.55; color: var(--pale); }
+.why__tall-map {
+  height: 240px; border-radius: var(--r-img); background: #16352F;
+  display: flex; align-items: center; justify-content: center;
+}
+.why__tall-map img { height: 200px; width: auto; }
+.why__card {
+  background: var(--card); border-radius: var(--r-card); padding: 26px;
+}
+.why__card .icon-circle { margin-bottom: 22px; }
+.why__card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 500; }
+.why__card p  { margin: 0; font-size: 14px; line-height: 1.55; color: var(--pale); }
+.why__card--accent {
+  background: var(--green); color: var(--dark); border-radius: var(--r-card);
+  padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px;
+}
+.why__card--accent .why__tall-num { font-size: 56px; }
+.why__card--accent p { color: var(--dark); }
+
+/* ── TESTIMONIAL ── */
+.testimonial { padding: 110px 0; }
+.testimonial__inner {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center;
+}
+.testimonial img {
+  width: 100%; height: 460px; border-radius: 24px; object-fit: cover; object-position: 55% 30%;
+}
+.testimonial figure { margin: 0; }
+.testimonial blockquote {
+  margin: 28px 0; font-size: 32px; line-height: 1.3; font-weight: 400; letter-spacing: -0.01em;
+}
+.testimonial figcaption { display: flex; gap: 14px; align-items: center; }
+.testimonial__avatar {
+  width: 52px; height: 52px; border-radius: 99px; background: var(--green); color: var(--dark);
+  display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600;
+}
+.testimonial figcaption p:first-of-type { font-size: 16px; font-weight: 500; }
+.testimonial figcaption p:last-of-type  { margin-top: 2px; font-size: 13px; color: var(--muted); }
+
+/* ── QUOTE / CONTACT ── */
+.quote {
+  background: var(--white); border-radius: var(--r-section);
+  padding: 64px 48px 32px; margin: 0 16px 16px;
+}
+.quote__inner { max-width: 1200px; margin: 0 auto; }
+.quote__grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px;
+}
+.quote h2 {
+  margin: 0 0 16px; font-size: 52px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.05;
+}
+.quote > .quote__inner > .quote__grid > div:first-child > p:first-of-type {
+  margin-bottom: 32px; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 440px;
+}
+.quote__info { display: flex; flex-direction: column; gap: 14px; font-size: 15px; }
+.quote__info span { color: var(--light); display: inline-block; width: 90px; }
+.quote__form {
+  background: var(--bg); border-radius: 22px; padding: 28px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+}
+.quote__form label { font-size: 12px; color: var(--muted); display: block; }
+.quote__form input,
+.quote__form select,
+.quote__form textarea {
+  margin-top: 6px; width: 100%; border: 0; border-radius: 12px; padding: 14px;
+  font: 400 15px 'Outfit', sans-serif; background: var(--white);
+  color: var(--dark); outline: none;
+}
+.quote__form textarea { resize: none; }
+.quote__form .full { grid-column: span 2; }
+.quote__form button {
+  grid-column: span 2; font: 500 15px 'Outfit', sans-serif;
+  background: var(--dark); color: var(--white); border: 0;
+  border-radius: var(--r-pill); padding: 17px; cursor: pointer;
+  transition: opacity .2s;
+}
+.quote__form button:hover { opacity: .85; }
+
+/* ── FOOTER ── */
+.footer {
+  margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 20px; flex-wrap: wrap; font-size: 13px; color: var(--muted);
+}
+.footer__logo { height: 44px; width: auto; }
+.footer__links { display: flex; gap: 24px; flex-wrap: wrap; }
+.footer p { margin: 0; }
+
+/* ── Mobile nav overlay ── */
+.nav-overlay {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(8,26,22,.92); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  color: var(--white); font-size: 20px;
+}
+.nav-overlay.open { display: flex; }
+.nav-overlay__close {
+  position: absolute; top: 20px; right: 20px; width: 44px; height: 44px;
+  border-radius: 99px; border: 0; background: var(--green);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+
+/* ════════════════════════════
+   RESPONSIVE
+   ════════════════════════════ */
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .hero { min-height: 680px; margin: 10px; }
+  .hero__nav-wrap { padding: 16px; }
+  .hero__stat { display: none; }
+  .hero__card-float { display: none; }
+  .hero__bottom h1 { font-size: 52px; }
+  .hero__bottom { flex-direction: column; align-items: flex-start; }
+
+  .about__text { font-size: 32px; }
+  .about__row { flex-direction: column; align-items: flex-start; }
+
+  .products__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .why { padding: 56px 32px; margin: 0 10px; }
+  .why__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .why__tall { grid-row: span 1; }
+
+  .testimonial__inner { grid-template-columns: 1fr; gap: 32px; }
+  .testimonial img { height: 300px; }
+
+  .quote { padding: 48px 32px 24px; margin: 0 10px 10px; }
+  .quote__grid { grid-template-columns: 1fr; gap: 40px; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+  .hero { min-height: 780px; margin: 8px; border-radius: 24px; }
+  .hero__slide { padding: 14px; }
+  .hero__nav-wrap { padding: 14px; }
+  .hero__overlay {
+    background: linear-gradient(180deg, rgba(8,26,22,.4) 0%, rgba(8,26,22,.1) 28%, rgba(8,26,22,.6) 55%, rgba(8,26,22,.92) 100%);
+  }
+  .nav { padding: 6px; }
+  .nav__logo { padding: 7px 14px; margin-left: 0; }
+  .nav__logo img { height: 28px; }
+  .nav__links { display: none; }
+  .nav__right .nav__lang { padding: 0 6px; font-size: 12px; }
+  .nav__right .btn-pill { display: none; }
+  .nav__burger { display: flex; }
+
+  .hero__bottom h1 { font-size: 44px; }
+  .hero__bottom > div:first-child > p { font-size: 15px; }
+  .hero__cta { flex-direction: column; width: 100%; }
+  .hero__cta .btn-pill { width: 100%; }
+
+  /* Stat badge on mobile */
+  .hero__stat {
+    display: block; position: relative; left: auto; top: auto;
+    width: 190px; margin-top: 24px; padding: 14px 16px; border-radius: 16px;
+  }
+  .hero__stat-number { font-size: 24px; }
+  .hero__stat-desc { font-size: 12px; }
+
+  .wrapper { padding: 0 16px; }
+
+  .about { padding: 64px 0 56px; }
+  .about__text { font-size: 26px; }
+  .about__photos img:nth-child(1) { width: 110px; height: 96px; }
+  .about__photos img:nth-child(2) { width: 130px; height: 116px; margin-left: -20px; }
+  .about__photos img:nth-child(3) { width: 110px; height: 96px; margin-left: -20px; }
+  .about__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 16px; margin-top: 32px; }
+  .about__stat-num { font-size: 40px; }
+  .about__stat-label { font-size: 12px; }
+
+  .products { padding: 0 0 64px; }
+  .products__header h2 { font-size: 34px; }
+  .products__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-card { padding: 6px 6px 14px; border-radius: 16px; }
+  .product-card img { height: 100px; border-radius: 11px; }
+  .product-card__body { padding: 12px 6px 0; }
+  .product-card h3 { font-size: 15px; }
+  .product-card p  { font-size: 11px; }
+  .product-card__arrow { display: none; }
+  .products__spare { flex-direction: column; padding: 20px; border-radius: 16px; }
+  .products__spare .btn-outline { width: 100%; text-align: center; }
+
+  .services { padding-bottom: 64px; }
+  .services__header h2 { font-size: 34px; }
+  .services__grid { grid-template-columns: 1fr; gap: 0; }
+  .service-step {
+    border-top: 1px solid var(--dark); padding: 18px 0;
+    display: flex; gap: 18px;
+  }
+  .service-step:last-child { border-top: 2px solid var(--green); padding-bottom: 0; }
+  .service-step__num { margin-bottom: 0; flex: 0 0 28px; font-size: 13px; }
+  .service-step h3 { font-size: 19px; margin-bottom: 4px; }
+  .service-step p  { font-size: 13px; }
+
+  .why { padding: 48px 14px 14px; border-radius: 24px; margin: 0 8px; }
+  .why__header h2 { font-size: 34px; }
+  .why__grid { grid-template-columns: 1fr; }
+  .why__tall { grid-row: span 1; flex-direction: row; gap: 16px; padding: 20px; align-items: center; }
+  .why__tall-map { display: none; }
+  .why__tall-num { font-size: 44px; }
+  .why__tall h3  { font-size: 14px; }
+  .why__tall p   { font-size: 12px; }
+  .why__tall .why__tall-map + div { display: none; }  /* hide map on mobile */
+  .why__small-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .why__card { border-radius: 18px; padding: 18px; }
+  .why__card .icon-circle { width: 38px; height: 38px; margin-bottom: 16px; }
+  .why__card h3 { font-size: 15px; }
+  .why__card p  { font-size: 12px; }
+  .why__card--accent { border-radius: 18px; padding: 18px; }
+  .why__card--accent .why__tall-num { font-size: 38px; }
+  .why__card--accent h3 { font-size: 15px; }
+  .why__card--accent p  { font-size: 12px; }
+
+  .testimonial { padding: 64px 0; }
+  .testimonial img { height: 260px; border-radius: 20px; }
+  .testimonial blockquote { font-size: 22px; margin: 20px 0 22px; }
+  .testimonial__avatar { width: 48px; height: 48px; font-size: 15px; }
+
+  .quote { padding: 40px 16px 24px; margin: 0 8px 8px; border-radius: 24px; }
+  .quote h2 { font-size: 34px; }
+  .quote__form { grid-template-columns: 1fr; padding: 16px; border-radius: 18px; }
+  .quote__form .full { grid-column: span 1; }
+  .quote__form button { grid-column: span 1; }
+  .quote__info { display: none; }
+  .quote__mobile-buttons {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px;
+  }
+  .quote__contact-mobile {
+    margin-top: 36px; padding: 28px 4px 0; border-top: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 16px; font-size: 14px;
+  }
+  .quote__contact-mobile img { height: 40px; width: auto; }
+  .quote__contact-mobile .label { display: block; font-size: 12px; color: var(--light); }
+
+  .footer { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .footer__links { display: none; }
+}
+
+/* Desktop-only: hide mobile-specific elements */
+@media (min-width: 641px) {
+  .mobile-only { display: none !important; }
+}
+@media (max-width: 640px) {
+  .desktop-only { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile Nav Overlay -->
+<div class="nav-overlay" id="navOverlay">
+  <button class="nav-overlay__close" onclick="document.getElementById('navOverlay').classList.remove('open')" aria-label="Close menu">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+  </button>
+  <a href="#about" onclick="document.getElementById('navOverlay').classList.remove('open')">About</a>
+  <a href="#products" onclick="document.getElementById('navOverlay').classList.remove('open')">Products</a>
+  <a href="#services" onclick="document.getElementById('navOverlay').classList.remove('open')">Services</a>
+  <a href="#why" onclick="document.getElementById('navOverlay').classList.remove('open')">Why us</a>
+  <a href="#contact" onclick="document.getElementById('navOverlay').classList.remove('open')">Contact</a>
+  <a href="#quote" class="btn-pill btn-green" onclick="document.getElementById('navOverlay').classList.remove('open')">Get a quote</a>
+</div>
+
+<!-- ═══ HERO SLIDER ═══ -->
+<section class="hero">
+
+  <!-- Nav (stays above all slides) -->
+  <div class="hero__nav-wrap">
+    <nav class="nav glass">
+      <a href="#" class="nav__logo" aria-label="FB Solutions — home">
+        <img src="images/logo.png" alt="FB Solutions — Empowering your growth">
+      </a>
+      <div class="nav__links desktop-only">
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why us</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav__right">
+        <span class="nav__lang">EN · FR</span>
+        <a href="#quote" class="btn-pill btn-green desktop-only">Get a quote</a>
+        <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Open menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Slides -->
+  <div class="hero__slides">
+
+    <!-- Slide 1 -->
+    <div class="hero__slide active" data-slide="0">
+      <img class="hero__bg" src="images/hero-bg.jpg" alt="Fresh tropical fruit — pineapple, mango, strawberries, citrus">
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <!-- Floating stat card -->
+      <div class="hero__stat glass">
+        <p class="hero__stat-label">● Based in Douala</p>
+        <p class="hero__stat-number">10+ years</p>
+        <p class="hero__stat-desc">serving food &amp; beverage producers across Central Africa</p>
+      </div>
+
+      <!-- Floating product card (desktop only) -->
+      <div class="hero__card-float glass desktop-only">
+        <img src="images/hero-card-fruit.jpg" alt="Strawberries and melon">
+        <h3>Flavors &amp; concentrates</h3>
+        <p>Industrial-grade ingredients, delivered locally.</p>
+      </div>
+
+      <!-- Bottom content -->
+      <div class="hero__bottom">
+        <div>
+          <h1>Ingredients that keep your lines running</h1>
+          <p>Raw materials, machinery spare parts and technical support for food &amp; beverage manufacturers in Central Africa.</p>
+        </div>
+        <div class="hero__cta">
+          <a href="#quote" class="btn-pill btn-primary">Get a quote</a>
+          <a href="#products" class="btn-pill btn-outline glass">Our products</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="hero__slide" data-slide="1">
+      <img class="hero__bg" src="images/hero-slide2.png" alt="Quality control engineer inspecting beverage production line" style="object-position: center 30%">
+      <div class="hero__overlay" aria-hidden="true"></div>
+
+      <!-- Floating stat card -->
+      <div class="hero__stat glass">
+        <p class="hero__stat-label">● Based in Douala</p>
+        <p class="hero__stat-number">10+ years</p>
+        <p class="hero__stat-desc">serving food &amp; beverage producers across Central Africa</p>
+      </div>
+
+      <!-- Floating product card (desktop only) -->
+      <div class="hero__card-float glass desktop-only">
+        <img src="images/hero-card-fruit.jpg" alt="Strawberries and melon">
+        <h3>Flavors &amp; concentrates</h3>
+        <p>Industrial-grade ingredients, delivered locally.</p>
+      </div>
+
+      <!-- Bottom content -->
+      <div class="hero__bottom">
+        <div>
+          <h1>Empower local Manufacturers</h1>
+          <p>A leading Supplier of quality material solutions &amp; food and beverage industry.</p>
+        </div>
+        <div class="hero__cta">
+          <a href="#quote" class="btn-pill btn-primary">Get a quote</a>
+          <a href="#about" class="btn-pill btn-outline glass">Learn more</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Dots navigation -->
+  <div class="hero__dots">
+    <button class="hero__dot active" data-goto="0" aria-label="Slide 1"></button>
+    <button class="hero__dot" data-goto="1" aria-label="Slide 2"></button>
+  </div>
+
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" class="about wrapper">
+  <span class="tag"><span class="dot"></span>Who we are</span>
+  <p class="about__text">
+    FB Solutions supplies the food &amp; beverage industry from Douala, Cameroon.
+    <span>Quality raw materials, genuine spare parts and hands-on expertise — from product formulation to factory start-up.</span>
+  </p>
+  <div class="about__row">
+    <div class="about__stats">
+      <div><p class="about__stat-num">10+</p><p class="about__stat-label">Years of experience</p></div>
+      <div><p class="about__stat-num">5+</p><p class="about__stat-label">Countries served</p></div>
+      <div><p class="about__stat-num">30+</p><p class="about__stat-label">Industrial clients</p></div>
+      <div><p class="about__stat-num">24/7</p><p class="about__stat-label">Technical support</p></div>
+    </div>
+    <div class="about__photos">
+      <img src="images/about-operator.jpg" alt="Factory operator with tablet">
+      <img src="images/hero-bg.jpg" alt="Tropical fruit">
+      <img src="images/about-women.jpg" alt="Two women carrying fresh produce">
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRODUCTS ═══ -->
+<section id="products" class="products wrapper">
+  <div class="products__header">
+    <div>
+      <span class="tag"><span class="dot"></span>Products</span>
+      <h2>What we supply</h2>
+    </div>
+    <p>Ingredients and inputs for industrial production, sourced through our global network and stocked close to your plant.</p>
+  </div>
+  <div class="products__grid">
+    <a href="#" class="product-card">
+      <img src="images/product-flavors.jpg" alt="Flavors">
+      <div class="product-card__body">
+        <div><h3>Flavors</h3><p>A wide range for industrial production</p></div>
+        <span class="product-card__arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+    <a href="#" class="product-card">
+      <img src="images/product-sweeteners.jpg" alt="Sweeteners and starches">
+      <div class="product-card__body">
+        <div><h3>Sweeteners &amp; starches</h3><p>Consistent quality, batch after batch</p></div>
+        <span class="product-card__arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+    <a href="#" class="product-card">
+      <img src="images/product-concentrates.jpg" alt="Fruit concentrates and pulps">
+      <div class="product-card__body">
+        <div><h3>Concentrates &amp; pulps</h3><p>Fruit and vegetable bases</p></div>
+        <span class="product-card__arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+    <a href="#" class="product-card">
+      <img src="images/product-fats.jpg" alt="Fats and oils">
+      <div class="product-card__body">
+        <div><h3>Fats &amp; oils</h3><p>High-performance, food grade</p></div>
+        <span class="product-card__arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+    <a href="#" class="product-card">
+      <img src="images/product-additives.jpg" alt="Food additives">
+      <div class="product-card__body">
+        <div><h3>Food additives</h3><p>Preservatives, stabilisers and more</p></div>
+        <span class="product-card__arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+    <a href="#" class="product-card">
+      <img src="images/product-chemicals.jpg" alt="Industrial chemicals">
+      <div class="product-card__body">
+        <div><h3>Industrial chemicals</h3><p>ENA 96%, caustic soda, soda ash, sodium sulphate, calcium hypochlorite</p></div>
+        <span class="product-card__arrow" aria-hidden="true">↗</span>
+      </div>
+    </a>
+  </div>
+  <div class="products__spare">
+    <div class="products__spare-left">
+      <span class="icon-circle" style="background: var(--green)" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.6"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg>
+      </span>
+      <div>
+        <h3>Machinery spare parts</h3>
+        <p>Genuine parts that meet manufacturer standards and protect your warranty.</p>
+      </div>
+    </div>
+    <a href="#quote" class="btn-pill btn-outline">Find a part</a>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services" class="services wrapper">
+  <div class="services__header">
+    <div>
+      <span class="tag"><span class="dot"></span>Services</span>
+      <h2>From the first recipe to the first bottle</h2>
+    </div>
+    <p>Our network supports you at every stage of production — so you avoid costly mistakes and launch faster.</p>
+  </div>
+  <div class="services__grid">
+    <div class="service-step">
+      <p class="service-step__num">01</p>
+      <div><h3>Sourcing</h3><p>Quality raw materials from our global network, at competitive prices.</p></div>
+    </div>
+    <div class="service-step">
+      <p class="service-step__num">02</p>
+      <div><h3>Formulation</h3><p>Technical guidance to develop and refine your products.</p></div>
+    </div>
+    <div class="service-step">
+      <p class="service-step__num">03</p>
+      <div><h3>Factory set-up</h3><p>Equipment and spare parts to build or upgrade your lines.</p></div>
+    </div>
+    <div class="service-step">
+      <p class="service-step__num">04</p>
+      <div><h3>Production start-up</h3><p>On-site support until your production runs smoothly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section id="why" class="why">
+  <div class="why__inner">
+    <div class="why__header">
+      <div>
+        <span class="tag"><span class="dot"></span>Why FB Solutions</span>
+        <h2>Local presence,<br>global network</h2>
+      </div>
+      <p>A physical office in Douala, not just an email address — with the reach of an international supply network.</p>
+    </div>
+
+    <!-- Desktop layout -->
+    <div class="why__grid desktop-only">
+      <div class="why__tall">
+        <div>
+          <p class="why__tall-num">5+</p>
+          <h3>Countries across Central Africa</h3>
+          <p>Served from our base in Akwa-Ngodi, Douala — the economic heart of the region.</p>
+        </div>
+        <div class="why__tall-map">
+          <img src="images/map-africa.png" alt="" aria-hidden="true">
+        </div>
+      </div>
+      <div class="why__card">
+        <span class="icon-circle" style="background: var(--green)" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.7"><path d="M4 12l5 5L20 6"></path></svg>
+        </span>
+        <h3>Complete solutions</h3>
+        <p>Raw materials, spare parts and technical support from one partner.</p>
+      </div>
+      <div class="why__card">
+        <span class="icon-circle" style="background: var(--cream)" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.7"><path d="M12 3v18M17 7H9.5a3 3 0 000 6h5a3 3 0 010 6H6"></path></svg>
+        </span>
+        <h3>Competitive pricing</h3>
+        <p>Regional market knowledge and flexible payment options.</p>
+      </div>
+      <div class="why__card">
+        <span class="icon-circle" style="background: var(--cream)" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.7"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path></svg>
+        </span>
+        <h3>Warranty-safe parts</h3>
+        <p>Parts that meet manufacturer standards, so your warranty stays valid.</p>
+      </div>
+      <div class="why__card--accent">
+        <p class="why__tall-num">24/7</p>
+        <div>
+          <h3 style="font-size:18px;font-weight:500;margin:0 0 6px">Experts on call</h3>
+          <p style="font-size:14px;line-height:1.55">Years of food &amp; beverage experience, any day, any time.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile layout -->
+    <div class="mobile-only" style="display:flex;flex-direction:column;gap:10px">
+      <div class="why__tall" style="flex-direction:row;gap:16px;padding:20px;align-items:center;grid-row:auto">
+        <img src="images/map-africa.png" alt="" aria-hidden="true" style="height:96px;width:auto">
+        <div>
+          <p class="why__tall-num" style="font-size:44px">5+</p>
+          <h3 style="font-size:14px">Countries across Central Africa</h3>
+          <p style="margin-top:2px;font-size:12px;color:var(--pale)">From Akwa-Ngodi, Douala</p>
+        </div>
+      </div>
+      <div class="why__small-grid">
+        <div class="why__card">
+          <span class="icon-circle" style="background:var(--green);width:38px;height:38px;margin-bottom:16px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 12l5 5L20 6"></path></svg>
+          </span>
+          <h3>Complete solutions</h3>
+          <p>Materials, parts and support from one partner.</p>
+        </div>
+        <div class="why__card">
+          <span class="icon-circle" style="background:var(--cream);width:38px;height:38px;margin-bottom:16px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M12 3v18M17 7H9.5a3 3 0 000 6h5a3 3 0 010 6H6"></path></svg>
+          </span>
+          <h3>Competitive pricing</h3>
+          <p>Flexible payment options.</p>
+        </div>
+        <div class="why__card">
+          <span class="icon-circle" style="background:var(--cream);width:38px;height:38px;margin-bottom:16px">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path></svg>
+          </span>
+          <h3>Warranty-safe parts</h3>
+          <p>Meet manufacturer standards.</p>
+        </div>
+        <div class="why__card--accent">
+          <p class="why__tall-num" style="font-size:38px">24/7</p>
+          <div>
+            <h3 style="font-size:15px;font-weight:500;margin:0 0 4px">Experts on call</h3>
+            <p style="font-size:12px;line-height:1.45">Any day, any time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIAL ═══ -->
+<section class="testimonial wrapper">
+  <div class="testimonial__inner">
+    <img src="images/about-operator.jpg" alt="Factory operator checking production on a tablet">
+    <figure>
+      <span class="tag"><span class="dot"></span>Client stories</span>
+      <blockquote>"[Citation réelle de Vishal Visani — à faire valider : service, honnêteté et fiabilité de FB Solutions.]"</blockquote>
+      <figcaption>
+        <span class="testimonial__avatar" aria-hidden="true">VV</span>
+        <div>
+          <p>Vishal Visani</p>
+          <p>CEO, African Foods &amp; Beverages</p>
+        </div>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═══ QUOTE / CONTACT ═══ -->
+<section id="contact" class="quote">
+  <div class="quote__inner">
+    <div class="quote__grid">
+      <div>
+        <h2>Need a price for your next batch?</h2>
+        <p style="margin-bottom:32px;font-size:15px;line-height:1.6;color:var(--muted);max-width:440px">Tell us what you produce and what you need. We reply with a detailed, no-obligation quote.</p>
+        <div class="quote__info desktop-only">
+          <p><span>Visit</span>Akwa-Ngodi, Douala, Cameroon</p>
+          <p><span>Call</span><a href="tel:+237678067848">+237 6 78 06 78 48</a></p>
+          <p><span>Email</span><a href="mailto:info@f-bsolutions.com">info@f-bsolutions.com</a></p>
+          <p><span>Hours</span>Mon–Fri, 8:00–18:00</p>
+        </div>
+      </div>
+      <form class="quote__form" onsubmit="return false">
+        <label>Full name<input type="text" name="name" placeholder=""></label>
+        <label>Company<input type="text" name="company" placeholder=""></label>
+        <label class="desktop-only">Email<input type="email" name="email" placeholder=""></label>
+        <label class="mobile-only">Phone or email<input type="text" name="contact" placeholder=""></label>
+        <label>Product category
+          <select name="category">
+            <option>Flavors</option>
+            <option>Sweeteners &amp; starches</option>
+            <option>Concentrates &amp; pulps</option>
+            <option>Fats &amp; oils</option>
+            <option>Food additives</option>
+            <option>Industrial chemicals</option>
+            <option>Spare parts</option>
+          </select>
+        </label>
+        <label class="full">Your needs (product, volume, frequency)<textarea rows="4" name="needs"></textarea></label>
+        <button type="submit" class="full">Request a quote</button>
+      </form>
+    </div>
+
+    <!-- Mobile buttons + contact -->
+    <div class="quote__mobile-buttons mobile-only">
+      <a href="tel:+237678067848" class="btn-pill btn-green">Call us</a>
+      <a href="mailto:info@f-bsolutions.com" class="btn-pill" style="border:1px solid var(--dark)">Email us</a>
+    </div>
+
+    <!-- Mobile contact info -->
+    <div class="quote__contact-mobile mobile-only">
+      <img src="images/logo.png" alt="FB Solutions — Empowering your growth">
+      <p><span class="label">Visit</span>Akwa-Ngodi, Douala, Cameroon</p>
+      <p><span class="label">Call</span><a href="tel:+237678067848">+237 6 78 06 78 48</a></p>
+      <p><span class="label">Email</span><a href="mailto:info@f-bsolutions.com">info@f-bsolutions.com</a></p>
+      <p><span class="label">Hours</span>Mon–Fri, 8:00–18:00</p>
+      <p style="margin-top:12px;font-size:11px;color:var(--muted)">© 2026 FB Solutions · Designed by New Wave Conception</p>
+    </div>
+
+    <!-- Desktop footer -->
+    <div class="footer desktop-only">
+      <img class="footer__logo" src="images/logo.png" alt="FB Solutions — Empowering your growth">
+      <div class="footer__links">
+        <a href="#about">About</a>
+        <a href="#products">Products</a>
+        <a href="#services">Services</a>
+        <a href="#">Blog</a>
+        <a href="#">Privacy policy</a>
+      </div>
+      <p>© 2026 FB Solutions · Designed by New Wave Conception</p>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const slides = document.querySelectorAll('.hero__slide');
+  const dots = document.querySelectorAll('.hero__dot');
+  let current = 0;
+  let timer;
+
+  function goTo(i) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = i % slides.length;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  function next() { goTo(current + 1); }
+
+  function startTimer() { timer = setInterval(next, 6000); }
+  function resetTimer() { clearInterval(timer); startTimer(); }
+
+  dots.forEach(function(dot) {
+    dot.addEventListener('click', function() {
+      goTo(parseInt(this.dataset.goto));
+      resetTimer();
+    });
+  });
+
+  startTimer();
+})();
+</script>
+</body>
+</html>

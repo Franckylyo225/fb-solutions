@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — FB Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #EFEEEA; color: #0B2B25; font: 300 16px/1.5 'Outfit', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; transition: opacity .2s; }
+a:hover { opacity: .8; }
+img { display: block; max-width: 100%; height: auto; }
+button { cursor: pointer; }
+
+:root {
+  --dark:   #0B2B25;
+  --green:  #92CD3F;
+  --bg:     #EFEEEA;
+  --card:   #12382F;
+  --white:  #FFFFFF;
+  --muted:  #5A5D55;
+  --light:  #8E918A;
+  --pale:   #B9CCC5;
+  --cream:  #F1F1EC;
+  --border: #E2E0D9;
+  --r-sm:   16px;
+  --r-md:   24px;
+  --r-lg:   28px;
+  --r-pill: 999px;
+}
+
+/* ── Nav ── */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 48px; height: 56px;
+  background: rgba(239,238,234,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.nav__logo { display: flex; align-items: center; }
+.nav__logo img { height: 34px; width: auto; }
+.nav__links { display: flex; gap: 32px; }
+.nav__links a.active { opacity: .6; }
+.nav__dropdown { position: relative; }
+.nav__dropdown > a::after { content: ''; }
+.nav__dropdown-menu {
+  display: none; position: absolute; top: 100%; left: -16px;
+  padding-top: 12px; z-index: 200;
+}
+.nav__dropdown:hover .nav__dropdown-menu { display: flex; flex-direction: column; }
+.nav__dropdown-inner {
+  background: var(--white); border-radius: 16px; padding: 12px 0;
+  min-width: 220px; box-shadow: 0 12px 32px rgba(0,0,0,.12);
+}
+.nav__dropdown-inner a {
+  display: block; padding: 10px 20px; font-size: 14px; color: var(--dark);
+  text-decoration: none; transition: background .15s;
+}
+.nav__dropdown-inner a:hover { background: rgba(146,205,63,.1); }
+.nav__right { display: flex; gap: 10px; align-items: center; }
+.nav__lang { font-size: 13px; opacity: .85; }
+.nav__burger {
+  display: none; width: 44px; height: 44px; border-radius: var(--r-pill);
+  border: 0; background: var(--green); align-items: center; justify-content: center;
+}
+.btn-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: var(--r-pill); font: 500 14px/1 'Outfit', sans-serif;
+  letter-spacing: .01em; transition: transform .2s, box-shadow .2s;
+}
+.btn-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.08); opacity: 1; }
+.btn-green { background: var(--green); color: var(--dark); }
+
+/* ── Mobile nav overlay ── */
+.nav-overlay {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(8,26,22,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+}
+.nav-overlay.open { display: flex; }
+.nav-overlay__close {
+  position: absolute; top: 16px; right: 20px; width: 44px; height: 44px;
+  border: 0; border-radius: 50%; background: rgba(255,255,255,.12);
+  display: flex; align-items: center; justify-content: center;
+}
+.nav-overlay a { font: 400 22px/1 'Outfit', sans-serif; color: var(--white); }
+.nav-overlay .btn-pill { margin-top: 12px; font-size: 16px; padding: 14px 32px; }
+
+/* ── 404 Content ── */
+.error-page {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 56px 24px 80px; text-align: center;
+}
+.error-page__code {
+  font-size: clamp(120px, 20vw, 240px); font-weight: 600; line-height: 1;
+  color: var(--green); letter-spacing: -0.04em;
+  animation: popIn .8s cubic-bezier(.16,1,.3,1) both;
+}
+.error-page__title {
+  font-size: clamp(24px, 4vw, 40px); font-weight: 500; margin-top: 8px;
+  animation: fadeUp .8s .15s cubic-bezier(.16,1,.3,1) both;
+}
+.error-page__text {
+  font-size: 17px; color: var(--muted); max-width: 480px; margin-top: 16px;
+  animation: fadeUp .8s .3s cubic-bezier(.16,1,.3,1) both;
+}
+.error-page__actions {
+  display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp .8s .45s cubic-bezier(.16,1,.3,1) both;
+}
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 28px; border-radius: var(--r-pill); font: 500 15px/1 'Outfit', sans-serif;
+  border: 1.5px solid var(--border); color: var(--dark); background: transparent;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+.btn-outline:hover { background: var(--white); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,0,0,.06); opacity: 1; }
+.btn-green-lg { padding: 14px 32px; font-size: 15px; }
+
+/* ── Illustration: animated gears ── */
+.error-page__illustration {
+  position: relative; width: 180px; height: 180px; margin-bottom: 24px;
+  animation: fadeUp .6s cubic-bezier(.16,1,.3,1) both;
+}
+.gear {
+  position: absolute; border-radius: 50%;
+  border: 3px dashed var(--pale);
+}
+.gear--lg {
+  width: 140px; height: 140px; top: 20px; left: 20px;
+  animation: spin 20s linear infinite;
+}
+.gear--sm {
+  width: 70px; height: 70px; top: 0; right: 0;
+  animation: spin 12s linear infinite reverse;
+}
+.gear__center {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 16px; height: 16px; border-radius: 50%; background: var(--green);
+}
+.gear--sm .gear__center { width: 10px; height: 10px; }
+
+/* ── Footer ── */
+.site-footer {
+  background: var(--dark); color: rgba(255,255,255,.75); padding: 56px 48px 0; border-radius: var(--r-lg) var(--r-lg) 0 0;
+}
+.footer__grid {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 48px; max-width: 1200px; margin: 0 auto;
+}
+.footer__brand img { height: 44px; width: auto; max-width: none; margin-bottom: 16px; }
+.footer__brand p { font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
+.footer__socials { display: flex; gap: 10px; }
+.footer__socials a {
+  width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.08);
+  display: flex; align-items: center; justify-content: center; transition: background .2s;
+}
+.footer__socials a:hover { background: var(--green); opacity: 1; }
+.footer__col h4 { color: var(--white); font-size: 15px; font-weight: 500; margin-bottom: 20px; }
+.footer__col a { display: block; font-size: 14px; padding: 5px 0; transition: color .2s; }
+.footer__col a:hover { color: var(--green); opacity: 1; }
+.footer__col .footer__contact-item { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin-bottom: 12px; }
+.footer__col .footer__contact-item svg { flex-shrink: 0; margin-top: 2px; }
+.footer__bottom {
+  margin-top: 48px; padding: 20px 0; border-top: 1px solid rgba(255,255,255,.08);
+  display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+  max-width: 1200px; margin-left: auto; margin-right: auto;
+}
+.footer__bottom a { color: var(--green); }
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 1024px) {
+  .nav { padding: 10px 24px; }
+  .nav__links { display: none; }
+  .nav__right .btn-pill { display: none; }
+  .nav__burger { display: flex; }
+  .site-footer { padding: 40px 24px 0; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 640px) {
+  .footer__grid { grid-template-columns: 1fr; gap: 28px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Mobile overlay -->
+<div class="nav-overlay" id="navOverlay">
+  <button class="nav-overlay__close" onclick="document.getElementById('navOverlay').classList.remove('open')" aria-label="Close menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <a href="/" onclick="document.getElementById('navOverlay').classList.remove('open')">Home</a>
+  <a href="/about" onclick="document.getElementById('navOverlay').classList.remove('open')">About</a>
+  <a href="/services" onclick="document.getElementById('navOverlay').classList.remove('open')">Services</a>
+  <a href="/flavors" onclick="document.getElementById('navOverlay').classList.remove('open')">Flavors</a>
+  <a href="/sweeteners-starches" onclick="document.getElementById('navOverlay').classList.remove('open')">Sweeteners &amp; Starches</a>
+  <a href="/concentrates-pulps" onclick="document.getElementById('navOverlay').classList.remove('open')">Concentrates &amp; Pulps</a>
+  <a href="/fats-oils" onclick="document.getElementById('navOverlay').classList.remove('open')">Fats &amp; Oils</a>
+  <a href="/food-additives" onclick="document.getElementById('navOverlay').classList.remove('open')">Food Additives</a>
+  <a href="/others-products" onclick="document.getElementById('navOverlay').classList.remove('open')">Industrial Chemicals</a>
+  <a href="/spare-parts" onclick="document.getElementById('navOverlay').classList.remove('open')">Spare Parts</a>
+  <a href="/blog" onclick="document.getElementById('navOverlay').classList.remove('open')">Blog</a>
+  <a href="/contact" onclick="document.getElementById('navOverlay').classList.remove('open')">Contact</a>
+  <a href="/contact" class="btn-pill btn-green" onclick="document.getElementById('navOverlay').classList.remove('open')">Get a quote</a>
+</div>
+
+<nav class="nav">
+  <a href="/" class="nav__logo" aria-label="FB Solutions — home">
+    <img src="images/logo.png" alt="FB Solutions">
+  </a>
+  <div class="nav__links desktop-only">
+    <a href="/">Home</a>
+    <a href="/about">About</a>
+    <div class="nav__dropdown">
+      <a href="/services">Services ▾</a>
+      <div class="nav__dropdown-menu">
+        <div class="nav__dropdown-inner">
+          <a href="/flavors">Flavors</a>
+          <a href="/sweeteners-starches">Sweeteners &amp; Starches</a>
+          <a href="/concentrates-pulps">Concentrates &amp; Pulps</a>
+          <a href="/fats-oils">Fats &amp; Oils</a>
+          <a href="/food-additives">Food Additives</a>
+          <a href="/others-products">Industrial Chemicals</a>
+          <a href="/spare-parts">Spare Parts</a>
+        </div>
+      </div>
+    </div>
+    <a href="/blog">Blog</a>
+    <a href="/contact">Contact</a>
+  </div>
+  <div class="nav__right">
+    <span class="nav__lang">EN · FR</span>
+    <a href="/contact" class="btn-pill btn-green desktop-only">Get a quote</a>
+    <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Open menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- 404 Content -->
+<main class="error-page">
+  <div class="error-page__illustration">
+    <div class="gear gear--lg"><div class="gear__center"></div></div>
+    <div class="gear gear--sm"><div class="gear__center"></div></div>
+  </div>
+  <div class="error-page__code">404</div>
+  <h1 class="error-page__title">Page not found</h1>
+  <p class="error-page__text">The page you're looking for doesn't exist or has been moved. Let's get you back on track.</p>
+  <div class="error-page__actions">
+    <a href="/" class="btn-pill btn-green btn-green-lg">Back to homepage</a>
+    <a href="/contact" class="btn-outline">Contact us</a>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="footer__grid">
+    <div class="footer__brand">
+      <img src="images/logo-color.png" alt="FB Solutions">
+      <p>Your trusted partner for food &amp; beverage raw materials, machinery spare parts and technical support in Central Africa.</p>
+      <div class="footer__socials">
+        <a href="#" aria-label="LinkedIn"><svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
+        <a href="#" aria-label="WhatsApp"><svg width="16" height="16" fill="#fff" viewBox="0 0 24 24"><path d="M17.47 14.38l-2.07-.99c-.23-.11-.49-.06-.67.12l-.9 1.08c-.16.19-.42.26-.65.16-1.28-.54-3.52-2.49-4.26-3.67-.13-.21-.1-.48.08-.66l.93-1c.17-.18.2-.45.07-.66l-1.17-1.98c-.15-.25-.44-.36-.72-.28-.8.24-1.69.84-1.83 1.75-.25 1.56.4 3.5 2.07 5.37 2.03 2.28 4.47 3.78 6.07 3.78.78 0 1.6-.6 2.04-1.3.16-.25.1-.57-.13-.74l-1.86-1.18z"/><path d="M12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.44 1.28 4.9L2 22l5.1-1.28A9.95 9.95 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.63 0-3.15-.49-4.42-1.33l-.31-.19-3.03.76.76-3.03-.19-.31A7.96 7.96 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer__col">
+      <h4>Services</h4>
+      <a href="/flavors">Flavors</a>
+      <a href="/sweeteners-starches">Sweeteners &amp; Starches</a>
+      <a href="/concentrates-pulps">Concentrates &amp; Pulps</a>
+      <a href="/fats-oils">Fats &amp; Oils</a>
+      <a href="/food-additives">Food Additives</a>
+      <a href="/others-products">Industrial Chemicals</a>
+      <a href="/spare-parts">Spare Parts</a>
+    </div>
+    <div class="footer__col">
+      <h4>Company</h4>
+      <a href="/about">About us</a>
+      <a href="/services">Our services</a>
+      <a href="/blog">Blog</a>
+      <a href="#">Privacy policy</a>
+    </div>
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <div class="footer__contact-item">
+        <svg width="16" height="16" fill="none" stroke="#B9CCC5" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span>1420, Rue du Commandant Fuller,<br>Akwa, Douala, Cameroun</span>
+      </div>
+      <div class="footer__contact-item">
+        <svg width="16" height="16" fill="none" stroke="#B9CCC5" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.11 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.37 1.61.7 2.36a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.75.33 1.55.57 2.36.7A2 2 0 0122 16.92z"/></svg>
+        <span>+237 6XX XXX XXX</span>
+      </div>
+      <div class="footer__contact-item">
+        <svg width="16" height="16" fill="none" stroke="#B9CCC5" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>info@f-bsolutions.com</span>
+      </div>
+      <div class="footer__contact-item">
+        <svg width="16" height="16" fill="none" stroke="#B9CCC5" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>Mon – Fri: 8:00 – 17:00</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>&copy; 2024 FB Solutions. All rights reserved.</span>
+    <span>Designed by <a href="https://newwaveconception.com" target="_blank" rel="noopener">New Wave Conception</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

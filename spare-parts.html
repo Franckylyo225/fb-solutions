@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog — FB Solutions</title>
-<meta name="description" content="Industry insights, product updates and expert advice from FB Solutions.">
+<title>Machinery Spare Parts — FB Solutions</title>
+<meta name="description" content="Genuine machinery spare parts for food and beverage production lines — FB Solutions, Douala.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -243,31 +243,31 @@ button { cursor: pointer; }
 <!-- Nav -->
 <div class="site-nav">
   <nav class="nav glass">
-    <a href="../" class="nav__logo" aria-label="FB Solutions — home">
-      <img src="../images/logo.png" alt="FB Solutions">
+    <a href="/" class="nav__logo" aria-label="FB Solutions — home">
+      <img src="images/logo.png" alt="FB Solutions">
     </a>
       <div class="nav__links desktop-only">
-        <a href="../">Home</a>
-        <a href="../about/">About</a>
+        <a href="/">Home</a>
+        <a href="/about">About</a>
         <div class="nav__dropdown">
-          <a href="../services/">Services ▾</a>
+          <a href="/services" class="active">Services ▾</a>
           <div class="nav__dropdown-menu">
             <div class="nav__dropdown-inner">
-              <a href="../flavors/">Flavors</a>
-              <a href="../sweeteners-starches/">Sweeteners &amp; Starches</a>
-              <a href="../concentrates-pulps/">Concentrates &amp; Pulps</a>
-              <a href="../fats-oils/">Fats &amp; Oils</a>
-              <a href="../food-additives/">Food Additives</a>
-              <a href="../others-products/">Industrial Chemicals</a>
-              <a href="../spare-parts/">Spare Parts</a>
+              <a href="/flavors">Flavors</a>
+              <a href="/sweeteners-starches">Sweeteners &amp; Starches</a>
+              <a href="/concentrates-pulps">Concentrates &amp; Pulps</a>
+              <a href="/fats-oils">Fats &amp; Oils</a>
+              <a href="/food-additives">Food Additives</a>
+              <a href="/others-products">Industrial Chemicals</a>
+              <a href="/spare-parts">Spare Parts</a>
             </div>
           </div>
         </div>
-        <a href="../blog/" class="active">Blog</a>
-        <a href="../contact/">Contact</a>
+        <a href="/blog">Blog</a>
+        <a href="/contact">Contact</a>
       </div>
     <div class="nav__right">
-      <a href="../contact/" class="btn-pill btn-green desktop-only">Get a quote</a>
+      <a href="/contact" class="btn-pill btn-green desktop-only">Get a quote</a>
       <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Open menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
       </button>
@@ -280,71 +280,76 @@ button { cursor: pointer; }
   <button class="nav-overlay__close" onclick="document.getElementById('navOverlay').classList.remove('open')" aria-label="Close menu">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
   </button>
-  <a href="../" onclick="document.getElementById('navOverlay').classList.remove('open')">Home</a>
-  <a href="../about/" onclick="document.getElementById('navOverlay').classList.remove('open')">About</a>
-  <a href="../services/" onclick="document.getElementById('navOverlay').classList.remove('open')">Services</a>
-  <a href="../flavors/" onclick="document.getElementById('navOverlay').classList.remove('open')">Flavors</a>
-  <a href="../sweeteners-starches/" onclick="document.getElementById('navOverlay').classList.remove('open')">Sweeteners &amp; Starches</a>
-  <a href="../concentrates-pulps/" onclick="document.getElementById('navOverlay').classList.remove('open')">Concentrates &amp; Pulps</a>
-  <a href="../fats-oils/" onclick="document.getElementById('navOverlay').classList.remove('open')">Fats &amp; Oils</a>
-  <a href="../food-additives/" onclick="document.getElementById('navOverlay').classList.remove('open')">Food Additives</a>
-  <a href="../others-products/" onclick="document.getElementById('navOverlay').classList.remove('open')">Industrial Chemicals</a>
-  <a href="../spare-parts/" onclick="document.getElementById('navOverlay').classList.remove('open')">Spare Parts</a>
-  <a href="../blog/" onclick="document.getElementById('navOverlay').classList.remove('open')">Blog</a>
-  <a href="../contact/" onclick="document.getElementById('navOverlay').classList.remove('open')">Contact</a>
-  <a href="../contact/" class="btn-pill btn-green" onclick="document.getElementById('navOverlay').classList.remove('open')">Get a quote</a>
+  <a href="/" onclick="document.getElementById('navOverlay').classList.remove('open')">Home</a>
+  <a href="/about" onclick="document.getElementById('navOverlay').classList.remove('open')">About</a>
+  <a href="/services" onclick="document.getElementById('navOverlay').classList.remove('open')">Services</a>
+  <a href="/flavors" onclick="document.getElementById('navOverlay').classList.remove('open')">Flavors</a>
+  <a href="/sweeteners-starches" onclick="document.getElementById('navOverlay').classList.remove('open')">Sweeteners &amp; Starches</a>
+  <a href="/concentrates-pulps" onclick="document.getElementById('navOverlay').classList.remove('open')">Concentrates &amp; Pulps</a>
+  <a href="/fats-oils" onclick="document.getElementById('navOverlay').classList.remove('open')">Fats &amp; Oils</a>
+  <a href="/food-additives" onclick="document.getElementById('navOverlay').classList.remove('open')">Food Additives</a>
+  <a href="/others-products" onclick="document.getElementById('navOverlay').classList.remove('open')">Industrial Chemicals</a>
+  <a href="/spare-parts" onclick="document.getElementById('navOverlay').classList.remove('open')">Spare Parts</a>
+  <a href="/blog" onclick="document.getElementById('navOverlay').classList.remove('open')">Blog</a>
+  <a href="/contact" onclick="document.getElementById('navOverlay').classList.remove('open')">Contact</a>
+  <a href="/contact" class="btn-pill btn-green" onclick="document.getElementById('navOverlay').classList.remove('open')">Get a quote</a>
 </div>
 
 
 <!-- Hero -->
 <section class="page-hero">
-  <p class="page-hero__crumb"><a href="../">Home</a><span>›</span>Blog</p>
-  <h1>Blog</h1>
-  <p class="subtitle">Industry insights, product updates and expert advice from our team.</p>
+  <p class="page-hero__crumb"><a href="/">Home</a><span>›</span><a href="/services">Services</a><span>›</span>Machinery Spare Parts</p>
+  <h1>Machinery Spare Parts</h1>
 </section>
 
-<!-- Coming soon -->
-<section class="blog-coming wrapper">
-  <h2 data-reveal>Coming soon</h2>
-  <p data-reveal>Stay tuned — we are preparing articles to help you make better decisions for your production lines.</p>
+<!-- Product intro -->
+<section class="wrapper">
+  <div class="product-intro">
+    <img src="images/about-operator.jpg" alt="Machinery Spare Parts" data-reveal>
+    <div data-reveal>
+      <h2>Machinery Spare Parts</h2>
+      <p>Genuine machinery spare parts that meet manufacturer standards and protect your warranty. We source directly from equipment makers to ensure quality, compatibility, and long service life for your production lines.</p>
+      <a href="/contact" class="btn-pill btn-green" style="margin-top:28px">Request a quote</a>
+    </div>
+  </div>
 
-  <div class="blog-grid">
-    <div class="blog-card" data-reveal>
-      <div>
-        <h3>How to choose the right flavor for your beverage</h3>
-        <p>A practical guide to selecting industrial-grade flavors that match your target market.</p>
-      </div>
-      <span class="tag-soon">Coming soon</span>
+  <!-- Features -->
+  <div class="features-grid">
+    <div class="feature-card" data-reveal>
+      <div class="icon-wrap">🔬</div>
+      <h3>OEM Parts</h3>
+      <p>Original manufacturer parts for guaranteed compatibility.</p>
     </div>
-    <div class="blog-card" data-reveal>
-      <div>
-        <h3>Understanding food-grade certifications</h3>
-        <p>What CODEX, ISO 22000 and HACCP mean for your raw material sourcing.</p>
-      </div>
-      <span class="tag-soon">Coming soon</span>
+    <div class="feature-card" data-reveal>
+      <div class="icon-wrap">⚙️</div>
+      <h3>Warranty Protection</h3>
+      <p>Keep your equipment warranty valid with certified parts.</p>
     </div>
-    <div class="blog-card" data-reveal>
-      <div>
-        <h3>Maintaining your production line</h3>
-        <p>When to replace spare parts and how genuine OEM parts protect your investment.</p>
-      </div>
-      <span class="tag-soon">Coming soon</span>
+    <div class="feature-card" data-reveal>
+      <div class="icon-wrap">📦</div>
+      <h3>Equipment Compatibility</h3>
+      <p>Parts matched to your specific machines and production lines.</p>
+    </div>
+    <div class="feature-card" data-reveal>
+      <div class="icon-wrap">✓</div>
+      <h3>Fast Delivery</h3>
+      <p>Regional stock and logistics to minimise your downtime.</p>
     </div>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta-banner" data-reveal>
-  <h2>Have a topic in mind?</h2>
-  <p>Tell us what you would like to read about — we write for manufacturers like you.</p>
-  <a href="../contact/" class="btn-pill btn-green">Suggest a topic</a>
+  <h2>Interested in this product?</h2>
+  <p>Tell us what you need — we reply with a detailed, no-obligation quote.</p>
+  <a href="/contact" class="btn-pill btn-green">Get a quote</a>
 </section>
 
 <!-- Footer -->
 <footer class="site-footer" data-reveal>
   <div class="footer__top">
     <div class="footer__brand">
-      <img src="../images/logo-color.png" alt="FB Solutions — Empowering your growth">
+      <img src="images/logo-color.png" alt="FB Solutions — Empowering your growth">
       <p>Quality raw materials, genuine spare parts and hands-on expertise for the food &amp; beverage industry in Central Africa.</p>
       <div class="footer__socials">
         <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
@@ -355,20 +360,20 @@ button { cursor: pointer; }
     <div class="footer__col">
       <h4>Services</h4>
       <ul>
-        <li><a href="../services/">Sourcing</a></li>
-        <li><a href="../services/">Formulation</a></li>
-        <li><a href="../services/">Factory set-up</a></li>
-        <li><a href="../services/">Production start-up</a></li>
-        <li><a href="../spare-parts/">Spare parts</a></li>
+        <li><a href="/services">Sourcing</a></li>
+        <li><a href="/services">Formulation</a></li>
+        <li><a href="/services">Factory set-up</a></li>
+        <li><a href="/services">Production start-up</a></li>
+        <li><a href="/spare-parts">Spare parts</a></li>
       </ul>
     </div>
     <div class="footer__col">
       <h4>Company</h4>
       <ul>
-        <li><a href="../about/">About us</a></li>
-        <li><a href="../services/">Products</a></li>
+        <li><a href="/about">About us</a></li>
+        <li><a href="/services">Products</a></li>
         <li><a href="index.html#why">Why us</a></li>
-        <li><a href="../blog/">Blog</a></li>
+        <li><a href="/blog">Blog</a></li>
         <li><a href="#">Privacy policy</a></li>
       </ul>
     </div>

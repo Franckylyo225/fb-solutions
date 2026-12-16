@@ -162,7 +162,11 @@ button { cursor: pointer; }
   margin: 28px 0 0; font-size: 44px; line-height: 1.2; font-weight: 400;
   letter-spacing: -0.015em; max-width: 1080px;
 }
-.about__text span { color: var(--light); }
+.about__text span.gray-part { color: var(--light); }
+.about__text .word {
+  color: var(--light); transition: color .3s;
+}
+.about__text .word.lit { color: var(--dark); }
 .about__row {
   margin-top: 56px; display: flex; justify-content: space-between;
   align-items: flex-end; gap: 32px; flex-wrap: wrap;
@@ -730,7 +734,7 @@ button { cursor: pointer; }
   <span class="tag" data-reveal><span class="dot"></span>Who we are</span>
   <p class="about__text" data-reveal>
     FB Solutions supplies the food &amp; beverage industry from Douala, Cameroon.
-    <span>Quality raw materials, genuine spare parts and hands-on expertise — from product formulation to factory start-up.</span>
+    <span class="gray-part">Quality raw materials, genuine spare parts and hands-on expertise — from product formulation to factory start-up.</span>
   </p>
   <div class="about__row" data-reveal>
     <div class="about__stats">
@@ -1139,6 +1143,42 @@ button { cursor: pointer; }
   } else {
     reveals.forEach(function(el) { el.classList.add('revealed'); });
   }
+
+  /* ── Scroll-driven text reveal on About ── */
+  (function() {
+    var el = document.querySelector('.about__text');
+    if (!el) return;
+
+    var html = el.innerHTML;
+    var wrapped = html.replace(/([^\s<>]+)/g, '<span class="word">$1</span>');
+    el.innerHTML = wrapped;
+
+    var words = el.querySelectorAll('.word');
+    if (!words.length) return;
+
+    function update() {
+      var rect = el.getBoundingClientRect();
+      var winH = window.innerHeight;
+      var start = winH * 0.85;
+      var end = winH * 0.25;
+      var range = start - end;
+
+      words.forEach(function(w, i) {
+        var wordRect = w.getBoundingClientRect();
+        var wordCenter = wordRect.top + wordRect.height / 2;
+        var progress = (start - wordCenter) / range;
+        progress = Math.max(0, Math.min(1, progress));
+        if (progress > 0.3) {
+          w.classList.add('lit');
+        } else {
+          w.classList.remove('lit');
+        }
+      });
+    }
+
+    window.addEventListener('scroll', update, { passive: true });
+    update();
+  })();
 
   /* ── Counter animation on stat numbers ── */
   function animateCount(el) {

@@ -109,9 +109,34 @@ button { cursor: pointer; }
   display: flex; align-items: center; justify-content: center; cursor: pointer;
 }
 
+/* ── Partner block ── */
+.partner-block { text-align: center; padding: 80px 0 40px; }
+.partner-block__tagline {
+  font-size: clamp(24px, 3vw, 36px); font-weight: 500; max-width: 640px;
+  margin: 0 auto 36px; line-height: 1.3;
+}
+.partner-block__logo-wrap {
+  background: var(--dark); border-radius: var(--r-md); display: inline-flex;
+  padding: 28px 48px; margin-bottom: 32px;
+}
+.partner-block__logo { height: 40px; width: auto; }
+.partner-block__quote {
+  max-width: 700px; margin: 0 auto; font-size: 16px; line-height: 1.7;
+  color: var(--muted); font-style: italic; padding: 0 20px;
+  border-left: 3px solid var(--green);
+}
+.partner-block__quote p { margin: 0; }
+.btn-outline-light {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: var(--r-pill); font: 500 14px/1 'Outfit', sans-serif;
+  border: 1.5px solid rgba(255,255,255,.3); color: var(--white); background: transparent;
+  transition: background .2s, transform .2s;
+}
+.btn-outline-light:hover { background: rgba(255,255,255,.1); transform: translateY(-1px); opacity: 1; }
+
 /* ── Product page ── */
 .product-intro {
-  padding: 80px 0 60px;
+  padding: 40px 0 60px;
   display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
 }
 .product-intro img {
@@ -305,47 +330,57 @@ button { cursor: pointer; }
   <h1>Arômes</h1>
 </section>
 
-<!-- Product intro -->
+<!-- Partenaire intro -->
 <section class="wrapper">
-  <div class="product-intro">
-    <img src="../images/product-flavors.jpg" alt="Arômes" data-reveal>
-    <div data-reveal>
-      <h2>Arômes</h2>
-      <p>Nous proposons une large gamme d'arômes de qualité pour la production industrielle agroalimentaire. Grâce à notre partenariat exclusif avec Takasago, leader mondial de l'aromatique, nous offrons des solutions aromatiques complexes qui subliment vos produits alimentaires et boissons.</p>
-      <a href="/fr/contact" class="btn-pill btn-green" style="margin-top:28px">Demander un devis</a>
+  <div class="partner-block" data-reveal>
+    <h2 class="partner-block__tagline">Notre partenaire exclusif pour tous vos arômes alimentaires et boissons.</h2>
+    <div class="partner-block__logo-wrap">
+      <img src="../images/takasago-logo.png" alt="Takasago" class="partner-block__logo">
     </div>
+    <blockquote class="partner-block__quote">
+      <p>Les arômes sont des mélanges complexes de composants aromatiques. Lorsque ces arômes s'harmonisent avec le goût et la texture, ils créent une expérience véritablement délicieuse. Les arômes ajoutent du piquant aux catégories alimentaires et de boissons du quotidien — des produits laitiers, confiseries et boulangeries aux boissons, plats salés et bien plus encore.</p>
+    </blockquote>
+    <a href="https://www.takasago.com/en" target="_blank" rel="noopener" class="btn-pill btn-green" style="margin-top:28px">Visiter le site Takasago →</a>
   </div>
 
-  <!-- Features -->
+  <!-- Image produit -->
+  <div class="product-intro" data-reveal>
+    <img src="../images/product-flavors.jpg" alt="Arômes par FB Solutions">
+  </div>
+
+  <!-- Caractéristiques -->
   <div class="features-grid">
     <div class="feature-card" data-reveal>
       <div class="icon-wrap">🔬</div>
       <h3>Arômes naturels &amp; artificiels</h3>
-      <p>Portefeuille complet de profils aromatiques pour chaque application.</p>
+      <p>Portefeuille complet de profils aromatiques pour chaque application — boissons, produits laitiers, boulangerie, confiserie et salé.</p>
     </div>
     <div class="feature-card" data-reveal>
       <div class="icon-wrap">⚙️</div>
       <h3>Formulations sur mesure</h3>
-      <p>Mélanges personnalisés développés selon vos spécifications exactes.</p>
+      <p>Mélanges personnalisés développés avec Takasago selon vos spécifications exactes et préférences gustatives régionales.</p>
     </div>
     <div class="feature-card" data-reveal>
       <div class="icon-wrap">📦</div>
       <h3>Qualité industrielle</h3>
-      <p>Approvisionnement en volumes élevés pour répondre aux exigences de la production continue.</p>
+      <p>Approvisionnement en volumes élevés pour répondre aux exigences des lignes de production continue.</p>
     </div>
     <div class="feature-card" data-reveal>
       <div class="icon-wrap">✓</div>
       <h3>Normes qualité internationales</h3>
-      <p>Sourcés et testés selon les normes internationales de sécurité alimentaire.</p>
+      <p>Sourcés et testés selon les normes internationales de sécurité alimentaire via le réseau qualité mondial de Takasago.</p>
     </div>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta-banner" data-reveal>
-  <h2>Intéressé par ce produit ?</h2>
+  <h2>Intéressé par nos arômes ?</h2>
   <p>Dites-nous ce dont vous avez besoin — nous vous répondons avec un devis détaillé, sans engagement.</p>
-  <a href="/fr/contact" class="btn-pill btn-green">Demander un devis</a>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+    <a href="/fr/contact" class="btn-pill btn-green">Demander un devis</a>
+    <a href="https://www.takasago.com/en" target="_blank" rel="noopener" class="btn-pill btn-outline-light">Découvrir Takasago →</a>
+  </div>
 </section>
 
 <!-- Footer -->

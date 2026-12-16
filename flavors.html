@@ -110,9 +110,34 @@ button { cursor: pointer; }
   display: flex; align-items: center; justify-content: center; cursor: pointer;
 }
 
+/* ── Partner block ── */
+.partner-block { text-align: center; padding: 80px 0 40px; }
+.partner-block__tagline {
+  font-size: clamp(24px, 3vw, 36px); font-weight: 500; max-width: 640px;
+  margin: 0 auto 36px; line-height: 1.3;
+}
+.partner-block__logo-wrap {
+  background: var(--dark); border-radius: var(--r-md); display: inline-flex;
+  padding: 28px 48px; margin-bottom: 32px;
+}
+.partner-block__logo { height: 40px; width: auto; }
+.partner-block__quote {
+  max-width: 700px; margin: 0 auto; font-size: 16px; line-height: 1.7;
+  color: var(--muted); font-style: italic; padding: 0 20px;
+  border-left: 3px solid var(--green);
+}
+.partner-block__quote p { margin: 0; }
+.btn-outline-light {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: var(--r-pill); font: 500 14px/1 'Outfit', sans-serif;
+  border: 1.5px solid rgba(255,255,255,.3); color: var(--white); background: transparent;
+  transition: background .2s, transform .2s;
+}
+.btn-outline-light:hover { background: rgba(255,255,255,.1); transform: translateY(-1px); opacity: 1; }
+
 /* ── Product page ── */
 .product-intro {
-  padding: 80px 0 60px;
+  padding: 40px 0 60px;
   display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
 }
 .product-intro img {
@@ -307,15 +332,22 @@ button { cursor: pointer; }
   <h1>Flavors</h1>
 </section>
 
-<!-- Product intro -->
+<!-- Partner intro -->
 <section class="wrapper">
-  <div class="product-intro">
-    <img src="images/product-flavors.jpg" alt="Flavors" data-reveal>
-    <div data-reveal>
-      <h2>Flavors</h2>
-      <p>We offer a wide range of quality flavors for industrial food and beverage production. Through our exclusive partnership with Takasago, a global leader in flavoring, we deliver complex aroma solutions that bring zest to everyday meals and beverages.</p>
-      <a href="/contact" class="btn-pill btn-green" style="margin-top:28px">Request a quote</a>
+  <div class="partner-block" data-reveal>
+    <h2 class="partner-block__tagline">Our exclusive partner for any food and beverages flavor.</h2>
+    <div class="partner-block__logo-wrap">
+      <img src="images/takasago-logo.png" alt="Takasago" class="partner-block__logo">
     </div>
+    <blockquote class="partner-block__quote">
+      <p>Flavors are complex mixtures made from aromatic components. When these aromas harmonize with taste and texture, they create a truly delicious experience. Flavors add zest to everyday food and beverage categories — from dairy, confectionery and bakery to beverages, savory dishes and beyond.</p>
+    </blockquote>
+    <a href="https://www.takasago.com/en" target="_blank" rel="noopener" class="btn-pill btn-green" style="margin-top:28px">Visit the Takasago website →</a>
+  </div>
+
+  <!-- Product image -->
+  <div class="product-intro" data-reveal>
+    <img src="images/product-flavors.jpg" alt="Flavors by FB Solutions">
   </div>
 
   <!-- Features -->
@@ -323,31 +355,34 @@ button { cursor: pointer; }
     <div class="feature-card" data-reveal>
       <div class="icon-wrap">🔬</div>
       <h3>Natural &amp; Artificial Flavors</h3>
-      <p>Complete portfolio of flavor profiles for every application.</p>
+      <p>Complete portfolio of flavor profiles for every application — beverages, dairy, bakery, confectionery and savory.</p>
     </div>
     <div class="feature-card" data-reveal>
       <div class="icon-wrap">⚙️</div>
       <h3>Custom Formulations</h3>
-      <p>Tailored blends developed to match your exact specifications.</p>
+      <p>Tailored blends developed with Takasago to match your exact specifications and regional taste preferences.</p>
     </div>
     <div class="feature-card" data-reveal>
       <div class="icon-wrap">📦</div>
       <h3>Industrial Grade</h3>
-      <p>High-volume supply that meets the demands of continuous production.</p>
+      <p>High-volume supply that meets the demands of continuous production lines.</p>
     </div>
     <div class="feature-card" data-reveal>
       <div class="icon-wrap">✓</div>
       <h3>Global Quality Standards</h3>
-      <p>Sourced and tested to international food safety norms.</p>
+      <p>Sourced and tested to international food safety norms through Takasago's worldwide quality network.</p>
     </div>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta-banner" data-reveal>
-  <h2>Interested in this product?</h2>
+  <h2>Interested in our flavors?</h2>
   <p>Tell us what you need — we reply with a detailed, no-obligation quote.</p>
-  <a href="/contact" class="btn-pill btn-green">Get a quote</a>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+    <a href="/contact" class="btn-pill btn-green">Get a quote</a>
+    <a href="https://www.takasago.com/en" target="_blank" rel="noopener" class="btn-pill btn-outline-light">Discover Takasago →</a>
+  </div>
 </section>
 
 <!-- Footer -->

@@ -1140,6 +1140,41 @@ button { cursor: pointer; }
     reveals.forEach(function(el) { el.classList.add('revealed'); });
   }
 
+  /* ── Counter animation on stat numbers ── */
+  function animateCount(el) {
+    var text = el.textContent.trim();
+    var suffix = text.replace(/[\d,]/g, '');
+    var target = parseInt(text.replace(/[^\d]/g, ''), 10);
+    if (isNaN(target)) return;
+
+    var duration = 1800;
+    var start = null;
+    el.textContent = '0' + suffix;
+
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = Math.round(eased * target);
+      el.textContent = current.toLocaleString('en') + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var statNums = document.querySelectorAll('.about__stat-num');
+  if ('IntersectionObserver' in window && statNums.length) {
+    var statsObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          animateCount(e.target);
+          statsObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    statNums.forEach(function(el) { statsObserver.observe(el); });
+  }
+
   /* ── Smooth parallax on hero ── */
   var heroBg = document.querySelector('.hero__slide.active .hero__bg');
   if (heroBg && window.innerWidth > 640) {

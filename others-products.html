@@ -112,34 +112,24 @@ button { cursor: pointer; }
   display: flex; align-items: center; justify-content: center; cursor: pointer;
 }
 
-/* ── Product page ── */
-.product-intro {
-  padding: 80px 0 60px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
-}
-.product-intro img {
-  width: 100%; height: 400px; border-radius: var(--r-card); object-fit: cover;
-}
-.product-intro h2 {
-  font-size: 36px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 20px;
-}
-.product-intro p { font-size: 16px; line-height: 1.65; color: var(--muted); }
-
-.features-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-  padding-bottom: 80px;
-}
-.feature-card {
-  background: var(--white); border-radius: var(--r-card); padding: 32px 24px;
-  text-align: center;
-}
-.feature-card .icon-wrap {
-  width: 56px; height: 56px; border-radius: 99px; background: var(--green);
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 20px; font-size: 24px;
-}
-.feature-card h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
-.feature-card p { font-size: 13px; color: var(--muted); }
+/* ── Product catalog ── */
+.catalog { padding: 80px 0; }
+.catalog-intro { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.catalog-intro h2 { font-size: 40px; font-weight: 400; margin-bottom: 16px; }
+.catalog-intro p { font-size: 16px; color: var(--muted); line-height: 1.6; }
+.catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.catalog-item { background: var(--white); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); transition: box-shadow .3s; }
+.catalog-item[open] { box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+.catalog-item summary { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; font-size: 17px; font-weight: 500; cursor: pointer; list-style: none; color: var(--dark); }
+.catalog-item summary::-webkit-details-marker { display: none; }
+.catalog-item summary::after { content: ''; width: 10px; height: 10px; border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(45deg); transition: transform .3s; flex-shrink: 0; }
+.catalog-item[open] summary::after { transform: rotate(-135deg); }
+.catalog-item__body { padding: 0 24px 24px; }
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table tr { border-top: 1px solid var(--border); }
+.spec-table td { padding: 10px 0; font-size: 14px; }
+.spec-table td:first-child { color: var(--muted); width: 45%; }
+.spec-table td:last-child { font-weight: 500; color: var(--dark); }
 
 .cta-banner {
   background: var(--dark); color: var(--cream); border-radius: var(--r-section);
@@ -212,9 +202,7 @@ button { cursor: pointer; }
 @media (max-width: 1024px) {
   .page-hero { padding: 56px 36px 48px; margin: 10px; }
   .page-hero h1 { font-size: 42px; }
-  .product-intro { grid-template-columns: 1fr; gap: 32px; }
-  .product-intro img { height: 300px; }
-  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .catalog-grid { gap: 12px; }
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
   .site-footer { margin: 10px; padding: 56px 36px 32px; }
   .footer__top { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -228,10 +216,8 @@ button { cursor: pointer; }
   .nav { padding: 6px; }
   .nav__logo { padding: 7px 14px; margin-left: 0; }
   .nav__logo img { height: 28px; }
-  .product-intro { padding: 56px 0 40px; }
-  .product-intro img { height: 240px; }
-  .product-intro h2 { font-size: 28px; }
-  .features-grid { grid-template-columns: 1fr; }
+  .catalog-grid { grid-template-columns: 1fr; }
+  .catalog-intro h2 { font-size: 30px; }
   .cta-banner { padding: 40px 20px; margin: 0 8px 8px; border-radius: 24px; }
   .cta-banner h2 { font-size: 28px; }
   .blog-grid { grid-template-columns: 1fr; }
@@ -312,39 +298,76 @@ button { cursor: pointer; }
   <h1>Industrial Chemicals</h1>
 </section>
 
-<!-- Product intro -->
-<section class="wrapper">
-  <div class="product-intro">
-    <img src="images/product-chemicals.jpg" alt="Industrial Chemicals" data-reveal>
-    <div data-reveal>
-      <h2>Industrial Chemicals</h2>
-      <p>A range of industrial chemicals for the food and beverage sector: ENA 96% (Ethyl Neutral Alcohol), caustic soda, soda ash, sodium sulphate, and calcium hypochlorite. Reliable supply for your production needs.</p>
-      <a href="/contact" class="btn-pill btn-green" style="margin-top:28px">Request a quote</a>
-    </div>
+<!-- Catalog -->
+<section class="catalog wrapper">
+  <div class="catalog-intro" data-reveal>
+    <h2>Our product catalog</h2>
+    <p>Browse our full range of industrial chemicals. Click a product to see detailed specifications.</p>
   </div>
 
-  <!-- Features -->
-  <div class="features-grid">
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">🔬</div>
-      <h3>ENA 96%</h3>
-      <p>High-purity ethyl neutral alcohol for beverage manufacturing.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">⚙️</div>
-      <h3>Caustic Soda</h3>
-      <p>Essential for cleaning, sanitation and process applications.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">📦</div>
-      <h3>Soda Ash</h3>
-      <p>Used in water treatment and glass manufacturing.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">✓</div>
-      <h3>Calcium Hypochlorite</h3>
-      <p>Effective water purification and sanitation agent.</p>
-    </div>
+  <div class="catalog-grid">
+
+    <details class="catalog-item" data-reveal>
+      <summary>Ethyl Neutral Alcohol 96% (ENA)</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Grade</td><td>Food / Non-Food</td></tr>
+          <tr><td>Purity</td><td>96.2% min</td></tr>
+          <tr><td>Packaging</td><td>250 L Drum / 1,000 L IBC</td></tr>
+          <tr><td>Loading 20&prime; FCL</td><td>20,000 L</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item" data-reveal>
+      <summary>Caustic Soda</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Form</td><td>Pearls</td></tr>
+          <tr><td>Origin</td><td>China</td></tr>
+          <tr><td>Packaging</td><td>25 Kg Bag</td></tr>
+          <tr><td>Loading 20&prime; FCL</td><td>27.00 MT</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item" data-reveal>
+      <summary>Soda Ash</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Type</td><td>Light</td></tr>
+          <tr><td>Purity</td><td>99.2% min</td></tr>
+          <tr><td>Origin</td><td>China</td></tr>
+          <tr><td>Packaging</td><td>40 Kg Bag</td></tr>
+          <tr><td>Loading 20&prime; FCL</td><td>21.00 MT</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item" data-reveal>
+      <summary>Sodium Sulphate</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Type</td><td>Anhydrous</td></tr>
+          <tr><td>Origin</td><td>China</td></tr>
+          <tr><td>Packaging</td><td>50 Kg Bag</td></tr>
+          <tr><td>Loading 20&prime; FCL</td><td>27.00 MT</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item" data-reveal>
+      <summary>Calcium Hypochlorite</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Purity</td><td>99.2% min</td></tr>
+          <tr><td>Origin</td><td>China</td></tr>
+          <tr><td>Packaging</td><td>40 Kg Bag</td></tr>
+          <tr><td>Loading 20&prime; FCL</td><td>21.00 MT</td></tr>
+        </table>
+      </div>
+    </details>
+
   </div>
 </section>
 

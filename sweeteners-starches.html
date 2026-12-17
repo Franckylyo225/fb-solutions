@@ -148,6 +148,25 @@ button { cursor: pointer; }
 .cta-banner h2 { font-size: 36px; font-weight: 400; margin-bottom: 20px; }
 .cta-banner p { font-size: 16px; color: var(--pale); margin-bottom: 28px; }
 
+/* ── Product catalog ── */
+.products-catalog { padding: 80px 0 60px; }
+.catalog-intro { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.catalog-intro h2 { font-size: 40px; font-weight: 400; margin-bottom: 16px; }
+.catalog-intro p { font-size: 16px; color: var(--muted); line-height: 1.6; }
+.catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.catalog-item { background: var(--white); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); transition: box-shadow .3s; }
+.catalog-item[open] { box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+.catalog-item summary { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; font-size: 17px; font-weight: 500; cursor: pointer; list-style: none; color: var(--dark); }
+.catalog-item summary::-webkit-details-marker { display: none; }
+.catalog-item summary::after { content: ''; width: 10px; height: 10px; border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(45deg); transition: transform .3s; flex-shrink: 0; }
+.catalog-item[open] summary::after { transform: rotate(-135deg); }
+.catalog-item__body { padding: 0 24px 24px; }
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table tr { border-top: 1px solid var(--border); }
+.spec-table td { padding: 10px 0; font-size: 14px; }
+.spec-table td:first-child { color: var(--muted); width: 45%; }
+.spec-table td:last-child { font-weight: 500; color: var(--dark); }
+
 /* ── Blog ── */
 .blog-coming { padding: 80px 0; text-align: center; }
 .blog-coming h2 { font-size: 36px; font-weight: 400; margin-bottom: 16px; }
@@ -215,6 +234,7 @@ button { cursor: pointer; }
   .product-intro { grid-template-columns: 1fr; gap: 32px; }
   .product-intro img { height: 300px; }
   .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .catalog-grid { gap: 12px; }
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
   .site-footer { margin: 10px; padding: 56px 36px 32px; }
   .footer__top { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -232,6 +252,9 @@ button { cursor: pointer; }
   .product-intro img { height: 240px; }
   .product-intro h2 { font-size: 28px; }
   .features-grid { grid-template-columns: 1fr; }
+  .catalog-grid { grid-template-columns: 1fr; }
+  .catalog-intro h2 { font-size: 30px; }
+  .products-catalog { padding: 56px 0 40px; }
   .cta-banner { padding: 40px 20px; margin: 0 8px 8px; border-radius: 24px; }
   .cta-banner h2 { font-size: 28px; }
   .blog-grid { grid-template-columns: 1fr; }
@@ -318,33 +341,69 @@ button { cursor: pointer; }
     <img src="images/product-sweeteners.jpg" alt="Sweeteners & Starches" data-reveal>
     <div data-reveal>
       <h2>Sweeteners &amp; Starches</h2>
-      <p>Quality sweeteners and starches sourced through our global network. We provide consistent quality, batch after batch, for your industrial productions — from glucose syrups and dextrose to modified starches.</p>
+      <p>Quality sweeteners and starches sourced through our global network. We provide consistent quality, batch after batch, for your industrial productions — from glucose syrups and corn starch to high fructose corn syrup.</p>
       <a href="/contact" class="btn-pill btn-green" style="margin-top:28px">Request a quote</a>
     </div>
   </div>
+</section>
 
-  <!-- Features -->
-  <div class="features-grid">
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">🔬</div>
-      <h3>Glucose Syrups</h3>
-      <p>Reliable sweetening agents for beverages and confectionery.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">⚙️</div>
-      <h3>Modified Starches</h3>
-      <p>Functional ingredients that improve texture and stability.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">📦</div>
-      <h3>Dextrose</h3>
-      <p>High-purity dextrose for fermentation and food processing.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">✓</div>
-      <h3>Consistent Quality</h3>
-      <p>Rigorous testing ensures uniform results every batch.</p>
-    </div>
+<!-- Product catalog -->
+<section class="products-catalog wrapper" data-reveal>
+  <div class="catalog-intro">
+    <h2>Our product range</h2>
+    <p>We supply a comprehensive range of sweeteners and starches for the food and beverage industry. Click on each product to view detailed specifications.</p>
+  </div>
+
+  <div class="catalog-grid">
+    <details class="catalog-item">
+      <summary>Glucose</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Brix</td><td>Min 83° – 85°</td></tr>
+          <tr><td>Origins</td><td>Egypt, Turkey, Russia</td></tr>
+          <tr><td>Packaging</td><td>300 – 320 Kg Drum</td></tr>
+          <tr><td>Loading 20′ FCL</td><td>24 – 25.6 MT</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item">
+      <summary>Maltodextrin</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Dextrose Equivalent (DE)</td><td>15 – 20</td></tr>
+          <tr><td>Origins</td><td>Turkey, China</td></tr>
+          <tr><td>Packaging</td><td>25 Kg Craft Bag</td></tr>
+          <tr><td>Loading 20′ FCL</td><td>17 – 27 MT</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item">
+      <summary>Corn Starch</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Grade</td><td>Natural Corn Starch</td></tr>
+          <tr><td>Origins</td><td>Turkey, Russia</td></tr>
+          <tr><td>Packaging</td><td>25 Kg Paper Bag</td></tr>
+          <tr><td>Loading 20′ FCL</td><td>19.8 – 21 MT</td></tr>
+          <tr><td>Loading 40′ FCL</td><td>27 MT</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item">
+      <summary>High Fructose Corn Syrup (HFCS)</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Brix</td><td>74.8° – 75.8°</td></tr>
+          <tr><td>Grade</td><td>F55</td></tr>
+          <tr><td>Origin</td><td>Turkey</td></tr>
+          <tr><td>Packaging</td><td>25 Kg Container – 300 Kg Drum</td></tr>
+          <tr><td>Loading 20′ FCL</td><td>19.8 – 21 MT</td></tr>
+        </table>
+      </div>
+    </details>
   </div>
 </section>
 

@@ -148,21 +148,31 @@ button { cursor: pointer; }
 .cta-banner h2 { font-size: 36px; font-weight: 400; margin-bottom: 20px; }
 .cta-banner p { font-size: 16px; color: var(--pale); margin-bottom: 28px; }
 
-/* ── Blog ── */
-.blog-coming { padding: 80px 0; text-align: center; }
-.blog-coming h2 { font-size: 36px; font-weight: 400; margin-bottom: 16px; }
-.blog-coming > p { font-size: 16px; color: var(--muted); margin-bottom: 48px; }
-.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
-.blog-card {
-  background: var(--white); border-radius: var(--r-card); padding: 32px 24px;
-  min-height: 200px; display: flex; flex-direction: column; justify-content: space-between;
-}
-.blog-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 12px; }
-.blog-card p { font-size: 14px; color: var(--light); }
-.blog-card .tag-soon {
-  display: inline-block; background: var(--bg); color: var(--muted);
-  border-radius: var(--r-pill); padding: 6px 14px; font-size: 12px; margin-top: 16px;
-}
+/* ── Catalog ── */
+.catalog { padding: 80px 0; }
+.catalog-intro { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.catalog-intro h2 { font-size: 40px; font-weight: 400; margin-bottom: 16px; }
+.catalog-intro p { font-size: 16px; color: var(--muted); line-height: 1.6; }
+.catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.catalog-item { background: var(--white); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); transition: box-shadow .3s; }
+.catalog-item[open] { box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+.catalog-item summary { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; font-size: 17px; font-weight: 500; cursor: pointer; list-style: none; color: var(--dark); }
+.catalog-item summary::-webkit-details-marker { display: none; }
+.catalog-item summary::after { content: ''; width: 10px; height: 10px; border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(45deg); transition: transform .3s; flex-shrink: 0; }
+.catalog-item[open] summary::after { transform: rotate(-135deg); }
+.catalog-item__body { padding: 0 24px 24px; }
+.catalog-item__sub { margin-bottom: 16px; }
+.catalog-item__sub:last-child { margin-bottom: 0; }
+.catalog-item__sub h4 { font-size: 15px; font-weight: 500; color: var(--dark); margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table tr { border-top: 1px solid var(--border); }
+.spec-table td { padding: 10px 0; font-size: 14px; }
+.spec-table td:first-child { color: var(--muted); width: 45%; }
+.spec-table td:last-child { font-weight: 500; color: var(--dark); }
+.catalog-item__compact { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.catalog-item__compact-row { background: var(--bg); border-radius: 10px; padding: 12px 16px; }
+.catalog-item__compact-row strong { display: block; font-size: 14px; font-weight: 500; color: var(--dark); margin-bottom: 2px; }
+.catalog-item__compact-row span { font-size: 12px; color: var(--muted); }
 
 /* ── Footer ── */
 .site-footer {
@@ -215,7 +225,7 @@ button { cursor: pointer; }
   .product-intro { grid-template-columns: 1fr; gap: 32px; }
   .product-intro img { height: 300px; }
   .features-grid { grid-template-columns: repeat(2, 1fr); }
-  .blog-grid { grid-template-columns: repeat(2, 1fr); }
+  .catalog-grid { gap: 12px; }
   .site-footer { margin: 10px; padding: 56px 36px 32px; }
   .footer__top { grid-template-columns: 1fr 1fr; gap: 36px; }
 }
@@ -234,7 +244,9 @@ button { cursor: pointer; }
   .features-grid { grid-template-columns: 1fr; }
   .cta-banner { padding: 40px 20px; margin: 0 8px 8px; border-radius: 24px; }
   .cta-banner h2 { font-size: 28px; }
-  .blog-grid { grid-template-columns: 1fr; }
+  .catalog-grid { grid-template-columns: 1fr; }
+  .catalog-intro h2 { font-size: 30px; }
+  .catalog-item__compact { grid-template-columns: 1fr; }
   .site-footer { margin: 8px; padding: 40px 20px 28px; border-radius: 24px; }
   .footer__top { grid-template-columns: 1fr; gap: 32px; }
   .footer__bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
@@ -318,33 +330,147 @@ button { cursor: pointer; }
     <img src="images/product-additives.jpg" alt="Food Additives" data-reveal>
     <div data-reveal>
       <h2>Food Additives</h2>
-      <p>Quality food additives for your industrial productions — preservatives, stabilisers, emulsifiers, and more. We source from trusted suppliers to ensure compliance with food safety regulations.</p>
+      <p>Quality food additives for your industrial productions — flavor enhancers, acids, emulsifiers, food colors and more. We source from trusted suppliers to ensure compliance with food safety regulations.</p>
       <a href="/contact" class="btn-pill btn-green" style="margin-top:28px">Request a quote</a>
     </div>
   </div>
+</section>
 
-  <!-- Features -->
-  <div class="features-grid">
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">🔬</div>
-      <h3>Preservatives</h3>
-      <p>Extend shelf life while maintaining product quality.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">⚙️</div>
-      <h3>Stabilisers</h3>
-      <p>Improve texture, consistency and mouthfeel in finished products.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">📦</div>
-      <h3>Emulsifiers</h3>
-      <p>Create stable mixtures in sauces, dairy and baked goods.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">✓</div>
-      <h3>Regulatory Compliance</h3>
-      <p>All products comply with CODEX and regional standards.</p>
-    </div>
+<!-- Catalog -->
+<section class="catalog wrapper">
+  <div class="catalog-intro" data-reveal>
+    <h2>Our product catalog</h2>
+    <p>Browse our full range of food additives. Click a category to see detailed specifications for each product.</p>
+  </div>
+
+  <div class="catalog-grid">
+
+    <!-- Flavor Enhancers -->
+    <details class="catalog-item" data-reveal>
+      <summary>Flavor Enhancers</summary>
+      <div class="catalog-item__body">
+        <div class="catalog-item__sub">
+          <h4>MSG (Monosodium Glutamate)</h4>
+          <table class="spec-table">
+            <tr><td>Mesh</td><td>20–80</td></tr>
+            <tr><td>Origin</td><td>China</td></tr>
+            <tr><td>Packaging</td><td>25 Kg Bag</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>25 MT</td></tr>
+          </table>
+        </div>
+        <div class="catalog-item__sub">
+          <h4>I+G (Disodium 5′-Ribonucleotide)</h4>
+          <table class="spec-table">
+            <tr><td>Mesh</td><td>80</td></tr>
+            <tr><td>Origin</td><td>China</td></tr>
+            <tr><td>Packaging</td><td>10 Kg Carton</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>14.00 MT</td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- Acids -->
+    <details class="catalog-item" data-reveal>
+      <summary>Acids</summary>
+      <div class="catalog-item__body">
+        <div class="catalog-item__sub">
+          <h4>Citric Acid Anhydrous</h4>
+          <table class="spec-table">
+            <tr><td>Mesh</td><td>8–30, 40–100</td></tr>
+            <tr><td>Origin</td><td>China</td></tr>
+            <tr><td>Packaging</td><td>25 Kg Bag</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>25.00 MT</td></tr>
+          </table>
+        </div>
+        <div class="catalog-item__sub">
+          <h4>Citric Acid Monohydrate</h4>
+          <table class="spec-table">
+            <tr><td>Mesh</td><td>10–40, 40–100</td></tr>
+            <tr><td>Origin</td><td>China</td></tr>
+            <tr><td>Packaging</td><td>25 Kg Bag</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>25.00 MT</td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- Emulsifiers -->
+    <details class="catalog-item" data-reveal>
+      <summary>Emulsifiers</summary>
+      <div class="catalog-item__body">
+        <div class="catalog-item__sub">
+          <h4>Soy Lecithin — Liquid</h4>
+          <table class="spec-table">
+            <tr><td>Origins</td><td>China, India</td></tr>
+            <tr><td>Packaging</td><td>240 Kg Drum</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>19.20 MT</td></tr>
+          </table>
+        </div>
+        <div class="catalog-item__sub">
+          <h4>Soy Lecithin — Powder</h4>
+          <table class="spec-table">
+            <tr><td>Origin</td><td>China</td></tr>
+            <tr><td>Packaging</td><td>10 Kg Bag</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>4.20 MT</td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- Food Colors -->
+    <details class="catalog-item" data-reveal>
+      <summary>Food Colors</summary>
+      <div class="catalog-item__body">
+        <div class="catalog-item__sub">
+          <h4>Caramel</h4>
+          <table class="spec-table">
+            <tr><td>Type</td><td>Liquid / Powder</td></tr>
+            <tr><td>Origins</td><td>China, India</td></tr>
+            <tr><td>Packaging</td><td>25 Kg Bag / 10 Kg Carton / IBC</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>25 MT (liquid), 20 MT (powder)</td></tr>
+          </table>
+        </div>
+        <div class="catalog-item__compact">
+          <div class="catalog-item__compact-row"><strong>Beta Carotene</strong><span>Natural/Synthetic · India · 25 Kg Drum</span></div>
+          <div class="catalog-item__compact-row"><strong>Curcuma</strong><span>Natural/Synthetic · India · 25 Kg Drum</span></div>
+          <div class="catalog-item__compact-row"><strong>Ponceau 4R</strong><span>Natural/Synthetic · India · 25 Kg Drum</span></div>
+          <div class="catalog-item__compact-row"><strong>Quinoline Yellow</strong><span>Liquid/Powder · India · 25 Kg Drum/Bag</span></div>
+          <div class="catalog-item__compact-row"><strong>Sunset Yellow</strong><span>Natural/Synthetic · India · 25 Kg Drum</span></div>
+          <div class="catalog-item__compact-row"><strong>Silicon Dioxide</strong><span>China · 25 Kg Drum · 4.2 MT (20′)–9.9 MT (40′)</span></div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Other Additives -->
+    <details class="catalog-item" data-reveal>
+      <summary>Other Additives</summary>
+      <div class="catalog-item__body">
+        <div class="catalog-item__compact">
+          <div class="catalog-item__compact-row"><strong>Mustard Powder</strong><span>Natural/Synthetic · India · 25 Kg Bag</span></div>
+          <div class="catalog-item__compact-row"><strong>Gum Base</strong><span>Italy · 25 Kg Carton · 19.5 MT</span></div>
+        </div>
+        <div class="catalog-item__sub" style="margin-top:16px">
+          <h4>Ammonium Bi-Carbonate</h4>
+          <table class="spec-table">
+            <tr><td>Grade</td><td>Food / Non-Food</td></tr>
+            <tr><td>Origin</td><td>China</td></tr>
+            <tr><td>Packaging</td><td>25 Kg Bag</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>27.00 MT</td></tr>
+          </table>
+        </div>
+        <div class="catalog-item__sub">
+          <h4>Sodium Bi-Carbonate</h4>
+          <table class="spec-table">
+            <tr><td>Grade</td><td>Food / Non-Food</td></tr>
+            <tr><td>Origin</td><td>China</td></tr>
+            <tr><td>Packaging</td><td>25 Kg Bag</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>27.00 MT</td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
   </div>
 </section>
 

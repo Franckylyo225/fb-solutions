@@ -112,34 +112,27 @@ button { cursor: pointer; }
   display: flex; align-items: center; justify-content: center; cursor: pointer;
 }
 
-/* ── Product page ── */
-.product-intro {
-  padding: 80px 0 60px;
-  display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center;
-}
-.product-intro img {
-  width: 100%; height: 400px; border-radius: var(--r-card); object-fit: cover;
-}
-.product-intro h2 {
-  font-size: 36px; font-weight: 500; letter-spacing: -0.02em; margin-bottom: 20px;
-}
-.product-intro p { font-size: 16px; line-height: 1.65; color: var(--muted); }
-
-.features-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-  padding-bottom: 80px;
-}
-.feature-card {
-  background: var(--white); border-radius: var(--r-card); padding: 32px 24px;
-  text-align: center;
-}
-.feature-card .icon-wrap {
-  width: 56px; height: 56px; border-radius: 99px; background: var(--green);
-  display: flex; align-items: center; justify-content: center;
-  margin: 0 auto 20px; font-size: 24px;
-}
-.feature-card h3 { font-size: 16px; font-weight: 500; margin-bottom: 8px; }
-.feature-card p { font-size: 13px; color: var(--muted); }
+/* ── Catalog ── */
+.products-catalog { padding: 80px 0; }
+.catalog-intro { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.catalog-intro h2 { font-size: 40px; font-weight: 400; margin-bottom: 16px; }
+.catalog-intro p { font-size: 16px; color: var(--muted); line-height: 1.6; }
+.catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.catalog-item { background: var(--white); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); transition: box-shadow .3s; }
+.catalog-item[open] { box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+.catalog-item summary { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; font-size: 17px; font-weight: 500; cursor: pointer; list-style: none; color: var(--dark); }
+.catalog-item summary::-webkit-details-marker { display: none; }
+.catalog-item summary::after { content: ''; width: 10px; height: 10px; border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(45deg); transition: transform .3s; flex-shrink: 0; }
+.catalog-item[open] summary::after { transform: rotate(-135deg); }
+.catalog-item__body { padding: 0 24px 24px; }
+.catalog-item__sub { margin-bottom: 16px; }
+.catalog-item__sub:last-child { margin-bottom: 0; }
+.catalog-item__sub h4 { font-size: 15px; font-weight: 500; color: var(--dark); margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table tr { border-top: 1px solid var(--border); }
+.spec-table td { padding: 10px 0; font-size: 14px; }
+.spec-table td:first-child { color: var(--muted); width: 45%; }
+.spec-table td:last-child { font-weight: 500; color: var(--dark); }
 
 .cta-banner {
   background: var(--dark); color: var(--cream); border-radius: var(--r-section);
@@ -212,9 +205,7 @@ button { cursor: pointer; }
 @media (max-width: 1024px) {
   .page-hero { padding: 56px 36px 48px; margin: 10px; }
   .page-hero h1 { font-size: 42px; }
-  .product-intro { grid-template-columns: 1fr; gap: 32px; }
-  .product-intro img { height: 300px; }
-  .features-grid { grid-template-columns: repeat(2, 1fr); }
+  .catalog-grid { gap: 12px; }
   .blog-grid { grid-template-columns: repeat(2, 1fr); }
   .site-footer { margin: 10px; padding: 56px 36px 32px; }
   .footer__top { grid-template-columns: 1fr 1fr; gap: 36px; }
@@ -228,10 +219,8 @@ button { cursor: pointer; }
   .nav { padding: 6px; }
   .nav__logo { padding: 7px 14px; margin-left: 0; }
   .nav__logo img { height: 28px; }
-  .product-intro { padding: 56px 0 40px; }
-  .product-intro img { height: 240px; }
-  .product-intro h2 { font-size: 28px; }
-  .features-grid { grid-template-columns: 1fr; }
+  .catalog-grid { grid-template-columns: 1fr; }
+  .catalog-intro h2 { font-size: 30px; }
   .cta-banner { padding: 40px 20px; margin: 0 8px 8px; border-radius: 24px; }
   .cta-banner h2 { font-size: 28px; }
   .blog-grid { grid-template-columns: 1fr; }
@@ -312,39 +301,100 @@ button { cursor: pointer; }
   <h1>Concentrates &amp; Pulps</h1>
 </section>
 
-<!-- Product intro -->
-<section class="wrapper">
-  <div class="product-intro">
-    <img src="images/product-concentrates.jpg" alt="Concentrates & Pulps" data-reveal>
-    <div data-reveal>
-      <h2>Concentrates &amp; Pulps</h2>
-      <p>Quality fruit and vegetable concentrates and pulps for the food and beverage industry. From tropical fruits to citrus bases, our products meet industrial standards for consistency and taste.</p>
-      <a href="/contact" class="btn-pill btn-green" style="margin-top:28px">Request a quote</a>
-    </div>
+<!-- Product catalog -->
+<section class="products-catalog wrapper">
+  <div class="catalog-intro" data-reveal>
+    <h2>Our Concentrates &amp; Pulps</h2>
+    <p>High-quality fruit concentrates and pulps sourced from trusted origins, with consistent Brix levels and color profiles for industrial food &amp; beverage production.</p>
   </div>
 
-  <!-- Features -->
-  <div class="features-grid">
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">🔬</div>
-      <h3>Tropical Fruit Concentrates</h3>
-      <p>Mango, passion fruit, guava and more — sourced at peak ripeness.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">⚙️</div>
-      <h3>Citrus Bases</h3>
-      <p>Orange, lemon and grapefruit concentrates for juices and flavoring.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">📦</div>
-      <h3>Vegetable Pulps</h3>
-      <p>Tomato and mixed vegetable bases for sauces and soups.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">✓</div>
-      <h3>Industrial Volumes</h3>
-      <p>Bulk supply with consistent Brix levels and color profiles.</p>
-    </div>
+  <div class="catalog-grid">
+
+    <!-- Grape -->
+    <details class="catalog-item" data-reveal open>
+      <summary>Grape</summary>
+      <div class="catalog-item__body">
+        <div class="catalog-item__sub">
+          <h4>Red Grape Concentrate</h4>
+          <table class="spec-table">
+            <tr><td>Brix</td><td>65° – 68°</td></tr>
+            <tr><td>Color</td><td>500 – 800</td></tr>
+            <tr><td>Origins</td><td>Spain, Italy</td></tr>
+            <tr><td>Packaging</td><td>290 kg Drum</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>22.33 MT</td></tr>
+          </table>
+        </div>
+        <div class="catalog-item__sub">
+          <h4>White Grape Concentrate</h4>
+          <table class="spec-table">
+            <tr><td>Brix</td><td>65° – 68°</td></tr>
+            <tr><td>Color</td><td>500</td></tr>
+            <tr><td>Origins</td><td>Spain, Italy</td></tr>
+            <tr><td>Packaging</td><td>290 kg Drum</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>22.33 MT</td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- Mango -->
+    <details class="catalog-item" data-reveal>
+      <summary>Mango</summary>
+      <div class="catalog-item__body">
+        <div class="catalog-item__sub">
+          <h4>Alphonso Mango Pulp</h4>
+          <table class="spec-table">
+            <tr><td>Brix</td><td>Min 16°</td></tr>
+            <tr><td>Origin</td><td>India</td></tr>
+            <tr><td>Packaging</td><td>215 kg Aseptic Bag</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>17.20 MT</td></tr>
+          </table>
+        </div>
+        <div class="catalog-item__sub">
+          <h4>Totapuri Mango Pulp</h4>
+          <table class="spec-table">
+            <tr><td>Brix</td><td>Min 14°</td></tr>
+            <tr><td>Origin</td><td>India</td></tr>
+            <tr><td>Packaging</td><td>215 kg Aseptic Bag</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>17.20 MT</td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- Guava -->
+    <details class="catalog-item" data-reveal>
+      <summary>Guava</summary>
+      <div class="catalog-item__body">
+        <div class="catalog-item__sub">
+          <h4>White Guava Pulp</h4>
+          <table class="spec-table">
+            <tr><td>Brix</td><td>Min 8° – 12°</td></tr>
+            <tr><td>Origins</td><td>India, Egypt</td></tr>
+            <tr><td>Packaging</td><td>240 kg Drum</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>16.80 MT</td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
+    <!-- Tomato -->
+    <details class="catalog-item" data-reveal>
+      <summary>Tomato</summary>
+      <div class="catalog-item__body">
+        <div class="catalog-item__sub">
+          <h4>Tomato Concentrate</h4>
+          <table class="spec-table">
+            <tr><td>Brix</td><td>36° – 38°</td></tr>
+            <tr><td>Color</td><td>2.1 – 2.2</td></tr>
+            <tr><td>Origin</td><td>China</td></tr>
+            <tr><td>Packaging</td><td>250 kg Drum</td></tr>
+            <tr><td>Loading 20′ FCL</td><td>20 MT</td></tr>
+          </table>
+        </div>
+      </div>
+    </details>
+
   </div>
 </section>
 

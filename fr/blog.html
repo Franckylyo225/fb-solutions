@@ -151,20 +151,31 @@ button { cursor: pointer; }
 .cta-banner p { font-size: 16px; color: var(--pale); margin-bottom: 28px; }
 
 /* ── Blog ── */
-.blog-coming { padding: 80px 0; text-align: center; }
-.blog-coming h2 { font-size: 36px; font-weight: 400; margin-bottom: 16px; }
-.blog-coming > p { font-size: 16px; color: var(--muted); margin-bottom: 48px; }
-.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: left; }
+.blog-section { padding: 80px 0; }
+.blog-section > .blog-intro { text-align: center; margin-bottom: 48px; }
+.blog-section > .blog-intro h2 { font-size: 36px; font-weight: 400; margin-bottom: 12px; }
+.blog-section > .blog-intro p { font-size: 16px; color: var(--muted); }
+.blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .blog-card {
-  background: var(--white); border-radius: var(--r-card); padding: 32px 24px;
-  min-height: 200px; display: flex; flex-direction: column; justify-content: space-between;
+  background: var(--white); border-radius: var(--r-card); overflow: hidden;
+  transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s;
 }
-.blog-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 12px; }
-.blog-card p { font-size: 14px; color: var(--light); }
-.blog-card .tag-soon {
-  display: inline-block; background: var(--bg); color: var(--muted);
-  border-radius: var(--r-pill); padding: 6px 14px; font-size: 12px; margin-top: 16px;
+.blog-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
+.blog-card__img { width: 100%; height: 200px; object-fit: cover; }
+.blog-card__body { padding: 24px; }
+.blog-card__meta {
+  display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--light); margin-bottom: 14px;
 }
+.blog-card__cat {
+  display: inline-block; background: rgba(146,205,63,.12); color: var(--dark);
+  border-radius: var(--r-pill); padding: 4px 12px; font-size: 11px; font-weight: 500;
+}
+.blog-card h3 { font-size: 18px; font-weight: 500; margin-bottom: 10px; line-height: 1.35; }
+.blog-card__excerpt { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.blog-card__link {
+  font-size: 14px; font-weight: 500; color: var(--green); display: inline-flex; align-items: center; gap: 6px;
+}
+.blog-card__link:hover { opacity: 1; gap: 10px; }
 
 /* ── Footer ── */
 .site-footer {
@@ -280,33 +291,91 @@ button { cursor: pointer; }
   <p class="subtitle">Actualités du secteur, mises à jour produits et conseils d'experts de notre équipe.</p>
 </section>
 
-<!-- Coming soon -->
-<section class="blog-coming wrapper">
-  <h2 data-reveal>Bientôt disponible</h2>
-  <p data-reveal>Restez connectés — nous préparons des articles pour vous aider à prendre de meilleures décisions pour vos lignes de production.</p>
+<!-- Articles du blog -->
+<section class="blog-section wrapper">
+  <div class="blog-intro" data-reveal>
+    <h2>Derniers articles</h2>
+    <p>Actualités du secteur, mises à jour produits et conseils d'experts pour les industriels agroalimentaires.</p>
+  </div>
 
   <div class="blog-grid">
-    <div class="blog-card" data-reveal>
-      <div>
-        <h3>Comment choisir le bon arôme pour votre boisson</h3>
-        <p>Un guide pratique pour sélectionner des arômes de qualité industrielle adaptés à votre marché cible.</p>
+    <article class="blog-card" data-reveal>
+      <img src="../images/product-flavors.jpg" alt="Sélection d'arômes" class="blog-card__img">
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat">Arômes</span>
+          <span>10 déc. 2024</span>
+        </div>
+        <h3>Comment choisir le bon arôme pour votre ligne de boissons</h3>
+        <p class="blog-card__excerpt">Guide pratique pour sélectionner des arômes de qualité industrielle adaptés à votre marché cible et vos exigences de production.</p>
+        <span class="blog-card__link">Lire la suite →</span>
       </div>
-      <span class="tag-soon">Bientôt disponible</span>
-    </div>
-    <div class="blog-card" data-reveal>
-      <div>
-        <h3>Comprendre les certifications alimentaires</h3>
-        <p>Ce que signifient CODEX, ISO 22000 et HACCP pour l'approvisionnement de vos matières premières.</p>
+    </article>
+
+    <article class="blog-card" data-reveal>
+      <img src="../images/product-additives.jpg" alt="Certifications alimentaires" class="blog-card__img">
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat">Qualité</span>
+          <span>28 nov. 2024</span>
+        </div>
+        <h3>Comprendre les certifications alimentaires : CODEX, ISO 22000 &amp; HACCP</h3>
+        <p class="blog-card__excerpt">Ce que ces normes signifient pour votre approvisionnement en matières premières et comment elles protègent votre marque.</p>
+        <span class="blog-card__link">Lire la suite →</span>
       </div>
-      <span class="tag-soon">Bientôt disponible</span>
-    </div>
-    <div class="blog-card" data-reveal>
-      <div>
-        <h3>Entretenir votre ligne de production</h3>
-        <p>Quand remplacer les pièces détachées et comment les pièces OEM d'origine protègent votre investissement.</p>
+    </article>
+
+    <article class="blog-card" data-reveal>
+      <img src="../images/product-chemicals.jpg" alt="Maintenance ligne de production" class="blog-card__img">
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat">Pièces détachées</span>
+          <span>15 nov. 2024</span>
+        </div>
+        <h3>Entretenir votre ligne de production : quand remplacer les pièces</h3>
+        <p class="blog-card__excerpt">Comment les pièces OEM d'origine protègent votre investissement et réduisent les arrêts coûteux.</p>
+        <span class="blog-card__link">Lire la suite →</span>
       </div>
-      <span class="tag-soon">Bientôt disponible</span>
-    </div>
+    </article>
+
+    <article class="blog-card" data-reveal>
+      <img src="../images/product-sweeteners.jpg" alt="Alternatives édulcorants" class="blog-card__img">
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat">Ingrédients</span>
+          <span>30 oct. 2024</span>
+        </div>
+        <h3>Édulcorants naturels vs artificiels : faire le bon choix</h3>
+        <p class="blog-card__excerpt">Comparez coût, profil gustatif et exigences réglementaires des édulcorants sur le marché d'Afrique centrale.</p>
+        <span class="blog-card__link">Lire la suite →</span>
+      </div>
+    </article>
+
+    <article class="blog-card" data-reveal>
+      <img src="../images/product-concentrates.jpg" alt="Approvisionnement concentrés de fruits" class="blog-card__img">
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat">Approvisionnement</span>
+          <span>12 oct. 2024</span>
+        </div>
+        <h3>Sourcing de concentrés de fruits en Afrique : défis et solutions</h3>
+        <p class="blog-card__excerpt">Comment sécuriser des chaînes d'approvisionnement fiables pour la production de jus et pulpes sur le continent.</p>
+        <span class="blog-card__link">Lire la suite →</span>
+      </div>
+    </article>
+
+    <article class="blog-card" data-reveal>
+      <img src="../images/product-fats.jpg" alt="Huiles et graisses alimentaires" class="blog-card__img">
+      <div class="blog-card__body">
+        <div class="blog-card__meta">
+          <span class="blog-card__cat">Industrie</span>
+          <span>25 sept. 2024</span>
+        </div>
+        <h3>Le rôle des huiles &amp; graisses dans l'industrie alimentaire moderne</h3>
+        <p class="blog-card__excerpt">De l'huile de palme au beurre de karité — comprendre quelles matières grasses conviennent à votre formulation.</p>
+        <span class="blog-card__link">Lire la suite →</span>
+      </div>
+    </article>
   </div>
 </section>
 

@@ -62,15 +62,14 @@ button { cursor: pointer; }
 .wrapper { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 
 /* ── NAV ── */
-.page-header {
-  position: relative; border-radius: var(--r-section);
-  margin: 16px; padding: 24px; overflow: hidden;
-  background: linear-gradient(180deg, rgba(11,43,37,.85) 0%, rgba(11,43,37,.92) 100%), url('../images/page-hero-bg.jpg') center/cover no-repeat;
+.site-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px;
 }
 .nav {
-  position: relative; border-radius: var(--r-pill);
+  border-radius: var(--r-pill);
   padding: 10px 10px 10px 24px; display: flex; align-items: center;
   justify-content: space-between; gap: 20px; color: var(--white); font-size: 14px;
+  max-width: 1240px; margin: 0 auto;
 }
 .nav__logo {
   background: var(--white); border-radius: var(--r-pill);
@@ -79,26 +78,6 @@ button { cursor: pointer; }
 .nav__logo img { height: 38px; width: auto; }
 .nav__links { display: flex; gap: 32px; }
 .nav__links a.active { opacity: .6; }
-      <div class="nav__links desktop-only">
-        <a href="/fr">Accueil</a>
-        <a href="/fr/about">À propos</a>
-        <div class="nav__dropdown">
-          <a href="/fr/services">Services ▾</a>
-          <div class="nav__dropdown-menu">
-            <div class="nav__dropdown-inner">
-              <a href="/fr/flavors">Arômes</a>
-              <a href="/fr/sweeteners-starches">Édulcorants &amp; Amidons</a>
-              <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
-              <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
-              <a href="/fr/food-additives">Additifs alimentaires</a>
-              <a href="/fr/others-products">Produits chimiques industriels</a>
-              <a href="/fr/spare-parts">Pièces détachées</a>
-            </div>
-          </div>
-        </div>
-        <a href="/fr/blog">Blog</a>
-        <a href="/fr/contact" class="active">Contact</a>
-      </div>
 .nav__dropdown { position: relative; }
 .nav__dropdown-menu {
   display: none; position: absolute; top: 100%; left: -16px; padding-top: 12px; z-index: 100;
@@ -120,20 +99,40 @@ button { cursor: pointer; }
   border: 0; background: var(--green); align-items: center; justify-content: center;
 }
 
-/* ── HERO BANNER ── */
-.hero-banner {
-  padding: 100px 24px 56px; text-align: center; color: var(--white);
+/* ── Mobile nav overlay ── */
+.nav-overlay {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(8,26,22,.92); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  overflow-y: auto; padding: 80px 20px 40px;
+  color: var(--white); font-size: 20px;
 }
-.hero-banner h1 {
-  font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1;
-  margin-bottom: 16px;
+.nav-overlay.open { display: flex; }
+.nav-overlay__close {
+  position: absolute; top: 20px; right: 20px; width: 44px; height: 44px;
+  border-radius: 99px; border: 0; background: var(--green);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
 }
-.breadcrumb {
-  font-size: 14px; color: var(--pale);
+
+/* ── PAGE HERO ── */
+.page-hero {
+  color: var(--white); border-radius: var(--r-section);
+  margin: 16px; padding: 160px 56px 72px; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(11,43,37,.85) 0%, rgba(11,43,37,.92) 100%), url('../images/page-hero-bg.jpg') center/cover no-repeat;
 }
-.breadcrumb a { color: var(--pale); }
-.breadcrumb a:hover { color: var(--white); opacity: 1; }
-.breadcrumb span { color: var(--green); }
+.page-hero__breadcrumb {
+  font-size: 13px; color: var(--pale); margin-bottom: 16px;
+}
+.page-hero__breadcrumb a { color: var(--green); }
+.page-hero h1 {
+  font-size: 64px; font-weight: 500; letter-spacing: -0.03em; line-height: 1;
+  opacity: 0; transform: translateY(32px);
+  animation: heroTitleIn 1s .3s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes heroTitleIn {
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* ── CONTACT SECTION ── */
 .contact { padding: 80px 0 64px; }
@@ -264,17 +263,12 @@ button { cursor: pointer; }
 [data-reveal="right"] { transform: translateX(48px) translateY(0); }
 [data-reveal].revealed { opacity: 1; transform: translateY(0) translateX(0) scale(1); }
 
-/* Hero entrance */
-.hero-banner h1 { opacity: 0; transform: translateY(32px); animation: fadeUp .8s .3s cubic-bezier(.16,1,.3,1) forwards; }
-.breadcrumb { opacity: 0; animation: fadeUp .6s .5s cubic-bezier(.16,1,.3,1) forwards; }
-@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-  [data-reveal], .hero-banner h1, .breadcrumb {
+  [data-reveal], .page-hero h1 {
     opacity: 1 !important; transform: none !important;
   }
 }
@@ -287,7 +281,7 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 640px) {
-  .page-header { margin: 8px; border-radius: 24px; padding: 14px; }
+  .site-nav { padding: 8px; }
   .nav { padding: 6px; }
   .nav__logo { padding: 7px 14px; margin-left: 0; }
   .nav__logo img { height: 28px; }
@@ -296,8 +290,8 @@ button { cursor: pointer; }
   .nav__right .btn-pill { display: none; }
   .nav__burger { display: flex; }
 
-  .hero-banner { padding: 56px 16px 40px; }
-  .hero-banner h1 { font-size: 36px; }
+  .page-hero { margin: 8px; padding: 120px 24px 48px; border-radius: 24px; }
+  .page-hero h1 { font-size: 36px; }
 
   .contact { padding: 48px 0 40px; }
   .contact__left h2 { font-size: 30px; }
@@ -347,17 +341,17 @@ button { cursor: pointer; }
   <a href="/fr/contact">Contact</a>
   <a href="/fr/contact" class="btn-pill btn-green" style="margin-top:8px">Demander un devis</a>
 </div>
-<!-- ═══ HEADER ═══ -->
-<header class="page-header">
+<!-- ═══ NAV ═══ -->
+<div class="site-nav">
   <nav class="nav glass">
-    <a href="/fr" class="nav__logo" aria-label="FB Solutions — accueil">
+    <a href="/fr/" class="nav__logo" aria-label="FB Solutions — accueil">
       <img src="../images/logo.png" alt="FB Solutions — Empowering your growth">
     </a>
       <div class="nav__links desktop-only">
-        <a href="/fr">Accueil</a>
+        <a href="/fr/">Accueil</a>
         <a href="/fr/about">À propos</a>
         <div class="nav__dropdown">
-          <a href="/fr/services">Services ▾</a>
+          <a href="/fr/services">Nos services ▾</a>
           <div class="nav__dropdown-menu">
             <div class="nav__dropdown-inner">
               <a href="/fr/flavors">Arômes</a>
@@ -365,7 +359,7 @@ button { cursor: pointer; }
               <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
               <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
               <a href="/fr/food-additives">Additifs alimentaires</a>
-              <a href="/fr/others-products">Produits chimiques industriels</a>
+              <a href="/fr/others-products">Produits chimiques</a>
               <a href="/fr/spare-parts">Pièces détachées</a>
             </div>
           </div>
@@ -374,19 +368,20 @@ button { cursor: pointer; }
         <a href="/fr/contact" class="active">Contact</a>
       </div>
     <div class="nav__right">
-      <span class="nav__lang desktop-only"><a href="/contact">EN</a> · FR</span>
+      <span class="nav__lang"><a href="/contact">EN</a> · FR</span>
       <a href="/fr/contact" class="btn-pill btn-green desktop-only">Demander un devis</a>
       <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Ouvrir le menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
       </button>
     </div>
   </nav>
+</div>
 
-  <div class="hero-banner">
-    <h1>Contactez-nous</h1>
-    <p class="breadcrumb"><a href="/fr">Accueil</a> &nbsp;/&nbsp; <span>Contact</span></p>
-  </div>
-</header>
+<!-- ═══ HERO ═══ -->
+<section class="page-hero">
+  <p class="page-hero__breadcrumb"><a href="/fr/">Accueil</a> › Contact</p>
+  <h1>Contactez-nous</h1>
+</section>
 
 <!-- ═══ CONTACT ═══ -->
 <section class="contact wrapper">

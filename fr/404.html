@@ -34,14 +34,20 @@ button { cursor: pointer; }
 }
 
 /* ── Nav ── */
-.nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 48px; height: 56px;
-  background: rgba(239,238,234,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(0,0,0,.06);
+.site-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px;
 }
-.nav__logo { display: flex; align-items: center; }
+.nav {
+  border-radius: 999px;
+  padding: 10px 10px 10px 24px; display: flex; align-items: center;
+  justify-content: space-between; gap: 20px; color: var(--dark); font-size: 14px;
+  max-width: 1240px; margin: 0 auto;
+  background: rgba(239,238,234,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.nav__logo {
+  background: var(--white); border-radius: 999px;
+  padding: 8px 18px; margin-left: -14px;
+}
 .nav__logo img { height: 38px; width: auto; }
 .nav__links { display: flex; gap: 32px; }
 .nav__links a.active { opacity: .6; }
@@ -230,7 +236,8 @@ button { cursor: pointer; }
   <a href="/fr/contact">Contact</a>
   <a href="/fr/contact" class="btn-pill btn-green" style="margin-top:8px">Demander un devis</a>
 </div>
-<nav class="nav">
+<div class="site-nav">
+<nav class="nav glass">
   <a href="/fr" class="nav__logo" aria-label="FB Solutions — accueil">
     <img src="../images/logo.png" alt="FB Solutions">
   </a>
@@ -262,6 +269,7 @@ button { cursor: pointer; }
     </button>
   </div>
 </nav>
+</div>
 
 <!-- 404 Content -->
 <main class="error-page">

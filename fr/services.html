@@ -62,14 +62,14 @@ button { cursor: pointer; }
 .wrapper { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
 
 /* ── NAV ── */
-.page-header {
-  position: relative; background: var(--dark); border-radius: var(--r-section);
-  margin: 16px; padding: 24px; overflow: hidden;
+.site-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px;
 }
 .nav {
-  position: relative; border-radius: var(--r-pill);
+  border-radius: var(--r-pill);
   padding: 10px 10px 10px 24px; display: flex; align-items: center;
   justify-content: space-between; gap: 20px; color: var(--white); font-size: 14px;
+  max-width: 1240px; margin: 0 auto;
 }
 .nav__logo {
   background: var(--white); border-radius: var(--r-pill);
@@ -94,26 +94,6 @@ button { cursor: pointer; }
   text-decoration: none; transition: background .15s;
 }
 .nav__dropdown-inner a:hover { background: rgba(146,205,63,.1); }
-      <div class="nav__links desktop-only">
-        <a href="/fr">Accueil</a>
-        <a href="/fr/about">À propos</a>
-        <div class="nav__dropdown">
-          <a href="/fr/services" class="active">Services ▾</a>
-          <div class="nav__dropdown-menu">
-            <div class="nav__dropdown-inner">
-              <a href="/fr/flavors">Arômes</a>
-              <a href="/fr/sweeteners-starches">Édulcorants &amp; Amidons</a>
-              <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
-              <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
-              <a href="/fr/food-additives">Additifs alimentaires</a>
-              <a href="/fr/others-products">Produits chimiques industriels</a>
-              <a href="/fr/spare-parts">Pièces détachées</a>
-            </div>
-          </div>
-        </div>
-        <a href="/fr/blog">Blog</a>
-        <a href="/fr/contact">Contact</a>
-      </div>
 .nav__right { display: flex; gap: 10px; align-items: center; }
 .nav__lang { font-size: 13px; opacity: .85; }
 .nav__burger {
@@ -121,23 +101,43 @@ button { cursor: pointer; }
   border: 0; background: var(--green); align-items: center; justify-content: center;
 }
 
+/* ── Mobile nav overlay ── */
+.nav-overlay {
+  display: none; position: fixed; inset: 0; z-index: 9999;
+  background: rgba(8,26,22,.92); backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  overflow-y: auto; padding: 80px 20px 40px;
+  color: var(--white); font-size: 20px;
+}
+.nav-overlay.open { display: flex; }
+.nav-overlay__close {
+  position: absolute; top: 20px; right: 20px; width: 44px; height: 44px;
+  border-radius: 99px; border: 0; background: var(--green);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+
 /* ── PAGE HERO ── */
 .page-hero {
-  margin-top: 56px; padding-bottom: 32px; color: var(--white);
+  color: var(--white); border-radius: var(--r-section);
+  margin: 16px; padding: 160px 56px 72px; position: relative; overflow: hidden;
   background: linear-gradient(180deg, rgba(11,43,37,.85) 0%, rgba(11,43,37,.92) 100%), url('../images/page-hero-bg.jpg') center/cover no-repeat;
 }
 .page-hero__breadcrumb {
-  display: flex; gap: 8px; font-size: 13px; color: var(--pale); margin-bottom: 20px;
+  font-size: 13px; color: var(--pale); margin-bottom: 16px;
 }
-.page-hero__breadcrumb a { color: var(--pale); }
-.page-hero__breadcrumb a:hover { color: var(--white); }
-.page-hero__breadcrumb span { opacity: .5; }
+.page-hero__breadcrumb a { color: var(--green); }
 .page-hero h1 {
-  font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05;
-  margin-bottom: 16px;
+  font-size: 64px; font-weight: 500; letter-spacing: -0.03em; line-height: 1;
+  opacity: 0; transform: translateY(32px);
+  animation: heroTitleIn 1s .3s cubic-bezier(.16,1,.3,1) forwards;
 }
 .page-hero p {
   font-size: 18px; line-height: 1.5; color: var(--pale); max-width: 620px;
+  margin-top: 16px;
+}
+@keyframes heroTitleIn {
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* ── SERVICES GRID ── */
@@ -269,7 +269,7 @@ button { cursor: pointer; }
 
 /* ── Tablet ── */
 @media (max-width: 1024px) {
-  .page-header { margin: 10px; }
+  .page-hero { margin: 10px; padding: 140px 40px 56px; }
   .page-hero h1 { font-size: 42px; }
   .services-section__header h2 { font-size: 36px; }
   .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -281,7 +281,7 @@ button { cursor: pointer; }
 
 /* ── Mobile ── */
 @media (max-width: 640px) {
-  .page-header { margin: 8px; border-radius: 24px; padding: 14px; }
+  .site-nav { padding: 8px; }
   .nav { padding: 6px; }
   .nav__logo { padding: 7px 14px; margin-left: 0; }
   .nav__logo img { height: 28px; }
@@ -290,7 +290,7 @@ button { cursor: pointer; }
   .nav__right .btn-pill { display: none; }
   .nav__burger { display: flex; }
 
-  .page-hero { margin-top: 40px; }
+  .page-hero { margin: 8px; padding: 120px 24px 48px; border-radius: 24px; }
   .page-hero h1 { font-size: 36px; }
   .page-hero p { font-size: 15px; }
 
@@ -347,17 +347,17 @@ button { cursor: pointer; }
   <a href="/fr/contact">Contact</a>
   <a href="/fr/contact" class="btn-pill btn-green" style="margin-top:8px">Demander un devis</a>
 </div>
-<!-- ═══ HEADER + HERO ═══ -->
-<header class="page-header">
+<!-- ═══ NAV ═══ -->
+<div class="site-nav">
   <nav class="nav glass">
-    <a href="/fr" class="nav__logo" aria-label="FB Solutions — accueil">
+    <a href="/fr/" class="nav__logo" aria-label="FB Solutions — accueil">
       <img src="../images/logo.png" alt="FB Solutions — Empowering your growth">
     </a>
       <div class="nav__links desktop-only">
-        <a href="/fr">Accueil</a>
+        <a href="/fr/">Accueil</a>
         <a href="/fr/about">À propos</a>
         <div class="nav__dropdown">
-          <a href="/fr/services" class="active">Services ▾</a>
+          <a href="/fr/services" class="active">Nos services ▾</a>
           <div class="nav__dropdown-menu">
             <div class="nav__dropdown-inner">
               <a href="/fr/flavors">Arômes</a>
@@ -365,7 +365,7 @@ button { cursor: pointer; }
               <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
               <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
               <a href="/fr/food-additives">Additifs alimentaires</a>
-              <a href="/fr/others-products">Produits chimiques industriels</a>
+              <a href="/fr/others-products">Produits chimiques</a>
               <a href="/fr/spare-parts">Pièces détachées</a>
             </div>
           </div>
@@ -381,17 +381,14 @@ button { cursor: pointer; }
       </button>
     </div>
   </nav>
+</div>
 
-  <div class="page-hero wrapper">
-    <div class="page-hero__breadcrumb">
-      <a href="/fr">Accueil</a>
-      <span>›</span>
-      <span>Services</span>
-    </div>
-    <h1>Nos services</h1>
-    <p>Un fournisseur de référence en solutions de matières premières de qualité pour l'industrie agroalimentaire en Afrique centrale.</p>
-  </div>
-</header>
+<!-- ═══ HERO ═══ -->
+<section class="page-hero">
+  <p class="page-hero__breadcrumb"><a href="/fr/">Accueil</a> › Nos services</p>
+  <h1>Nos services</h1>
+  <p>Un fournisseur de référence en solutions de matières premières de qualité pour l'industrie agroalimentaire en Afrique centrale.</p>
+</section>
 
 <!-- ═══ SERVICES GRID ═══ -->
 <section class="services-section wrapper">

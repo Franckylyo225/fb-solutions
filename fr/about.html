@@ -94,26 +94,6 @@ button { cursor: pointer; }
   text-decoration: none; transition: background .15s;
 }
 .nav__dropdown-inner a:hover { background: rgba(146,205,63,.1); }
-      <div class="nav__links desktop-only">
-        <a href="/fr">Accueil</a>
-        <a href="/fr/about" class="active">À propos</a>
-        <div class="nav__dropdown">
-          <a href="/fr/services">Services ▾</a>
-          <div class="nav__dropdown-menu">
-            <div class="nav__dropdown-inner">
-              <a href="/fr/flavors">Arômes</a>
-              <a href="/fr/sweeteners-starches">Édulcorants &amp; Amidons</a>
-              <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
-              <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
-              <a href="/fr/food-additives">Additifs alimentaires</a>
-              <a href="/fr/others-products">Produits chimiques industriels</a>
-              <a href="/fr/spare-parts">Pièces détachées</a>
-            </div>
-          </div>
-        </div>
-        <a href="/fr/blog">Blog</a>
-        <a href="/fr/contact">Contact</a>
-      </div>
 .nav__right { display: flex; gap: 10px; align-items: center; }
 .nav__lang { font-size: 13px; opacity: .85; }
 .nav__burger {
@@ -390,7 +370,8 @@ button { cursor: pointer; }
 </div>
 <!-- ═══ NAV ═══ -->
 <header class="site-nav">
-  <nav class="nav glass">
+  <div class="site-nav">
+<nav class="nav glass">
     <a href="/fr" class="nav__logo" aria-label="FB Solutions — accueil">
       <img src="../images/logo.png" alt="FB Solutions — Empowering your growth">
     </a>

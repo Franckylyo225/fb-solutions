@@ -271,6 +271,39 @@ button { cursor: pointer; }
   <a href="/contact">Contact</a>
   <a href="/contact" class="btn-pill btn-green" style="margin-top:8px">Get a quote</a>
 </div>
+<nav class="nav glass">
+    <a href="/" class="nav__logo" aria-label="FB Solutions — home">
+      <img src="images/logo.png" alt="FB Solutions — Empowering your growth">
+    </a>
+      <div class="nav__links desktop-only">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <div class="nav__dropdown">
+          <a href="/services" class="active">Services ▾</a>
+          <div class="nav__dropdown-menu">
+            <div class="nav__dropdown-inner">
+              <a href="/flavors">Flavors</a>
+              <a href="/sweeteners-starches">Sweeteners &amp; Starches</a>
+              <a href="/concentrates-pulps">Concentrates &amp; Pulps</a>
+              <a href="/fats-oils">Fats &amp; Oils</a>
+              <a href="/food-additives">Food Additives</a>
+              <a href="/others-products">Industrial Chemicals</a>
+              <a href="/spare-parts">Spare Parts</a>
+            </div>
+          </div>
+        </div>
+        <a href="/blog">Blog</a>
+        <a href="/contact">Contact</a>
+      </div>
+    <div class="nav__right">
+      <span class="nav__lang">EN · <a href="/fr/concentrates-pulps">FR</a></span>
+      <a href="/contact" class="btn-pill btn-green desktop-only">Get a quote</a>
+      <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
+      </button>
+    </div>
+  </nav>
+
 <!-- Hero -->
 <section class="page-hero">
   <p class="page-hero__crumb"><a href="/">Home</a><span>›</span><a href="/services">Services</a><span>›</span>Concentrates &amp; Pulps</p>

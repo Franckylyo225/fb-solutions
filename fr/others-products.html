@@ -270,6 +270,39 @@ button { cursor: pointer; }
   <a href="/fr/contact">Contact</a>
   <a href="/fr/contact" class="btn-pill btn-green" style="margin-top:8px">Demander un devis</a>
 </div>
+<nav class="nav glass">
+    <a href="/fr/" class="nav__logo" aria-label="FB Solutions — accueil">
+      <img src="../images/logo.png" alt="FB Solutions — Empowering your growth">
+    </a>
+      <div class="nav__links desktop-only">
+        <a href="/fr/">Accueil</a>
+        <a href="/fr/about">À propos</a>
+        <div class="nav__dropdown">
+          <a href="/fr/services" class="active">Nos services ▾</a>
+          <div class="nav__dropdown-menu">
+            <div class="nav__dropdown-inner">
+              <a href="/fr/flavors">Arômes</a>
+              <a href="/fr/sweeteners-starches">Édulcorants &amp; Amidons</a>
+              <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
+              <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
+              <a href="/fr/food-additives">Additifs alimentaires</a>
+              <a href="/fr/others-products">Produits chimiques</a>
+              <a href="/fr/spare-parts">Pièces détachées</a>
+            </div>
+          </div>
+        </div>
+        <a href="/fr/blog">Blog</a>
+        <a href="/fr/contact">Contact</a>
+      </div>
+    <div class="nav__right">
+      <span class="nav__lang"><a href="/others-products">EN</a> · FR</span>
+      <a href="/fr/contact" class="btn-pill btn-green desktop-only">Demander un devis</a>
+      <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Ouvrir le menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
+      </button>
+    </div>
+  </nav>
+
 <!-- Hero -->
 <section class="page-hero">
   <p class="page-hero__crumb"><a href="/fr">Accueil</a><span>›</span><a href="/fr/services">Services</a><span>›</span>Produits chimiques industriels</p>

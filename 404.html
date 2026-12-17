@@ -79,7 +79,8 @@ button { cursor: pointer; }
 .nav-overlay {
   display: none; position: fixed; inset: 0; z-index: 9999;
   background: rgba(8,26,22,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  flex-direction: column; align-items: center; justify-content: center; gap: 32px;
+  flex-direction: column; align-items: center; justify-content: center; gap: 24px;
+  overflow-y: auto; padding: 80px 20px 40px;
 }
 .nav-overlay.open { display: flex; }
 .nav-overlay__close {
@@ -203,25 +204,31 @@ button { cursor: pointer; }
 <body>
 
 <!-- Mobile overlay -->
+<!-- Mobile Nav Overlay -->
 <div class="nav-overlay" id="navOverlay">
   <button class="nav-overlay__close" onclick="document.getElementById('navOverlay').classList.remove('open')" aria-label="Close menu">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
   </button>
-  <a href="/" onclick="document.getElementById('navOverlay').classList.remove('open')">Home</a>
-  <a href="/about" onclick="document.getElementById('navOverlay').classList.remove('open')">About</a>
-  <a href="/services" onclick="document.getElementById('navOverlay').classList.remove('open')">Services</a>
-  <a href="/flavors" onclick="document.getElementById('navOverlay').classList.remove('open')">Flavors</a>
-  <a href="/sweeteners-starches" onclick="document.getElementById('navOverlay').classList.remove('open')">Sweeteners &amp; Starches</a>
-  <a href="/concentrates-pulps" onclick="document.getElementById('navOverlay').classList.remove('open')">Concentrates &amp; Pulps</a>
-  <a href="/fats-oils" onclick="document.getElementById('navOverlay').classList.remove('open')">Fats &amp; Oils</a>
-  <a href="/food-additives" onclick="document.getElementById('navOverlay').classList.remove('open')">Food Additives</a>
-  <a href="/others-products" onclick="document.getElementById('navOverlay').classList.remove('open')">Industrial Chemicals</a>
-  <a href="/spare-parts" onclick="document.getElementById('navOverlay').classList.remove('open')">Spare Parts</a>
-  <a href="/blog" onclick="document.getElementById('navOverlay').classList.remove('open')">Blog</a>
-  <a href="/contact" onclick="document.getElementById('navOverlay').classList.remove('open')">Contact</a>
-  <a href="/contact" class="btn-pill btn-green" onclick="document.getElementById('navOverlay').classList.remove('open')">Get a quote</a>
+  <a href="/">Home</a>
+  <a href="/about">About</a>
+  <div class="nav-overlay__group">
+    <button class="nav-overlay__toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+      Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="nav-overlay__sub">
+      <a href="/flavors">Flavors</a>
+      <a href="/sweeteners-starches">Sweeteners &amp; Starches</a>
+      <a href="/concentrates-pulps">Concentrates &amp; Pulps</a>
+      <a href="/fats-oils">Fats &amp; Oils</a>
+      <a href="/food-additives">Food Additives</a>
+      <a href="/others-products">Industrial Chemicals</a>
+      <a href="/spare-parts">Spare Parts</a>
+    </div>
+  </div>
+  <a href="/blog">Blog</a>
+  <a href="/contact">Contact</a>
+  <a href="/contact" class="btn-pill btn-green" style="margin-top:8px">Get a quote</a>
 </div>
-
 <nav class="nav">
   <a href="/" class="nav__logo" aria-label="FB Solutions — home">
     <img src="images/logo.png" alt="FB Solutions">

@@ -92,9 +92,7 @@ button { cursor: pointer; }
   background: linear-gradient(180deg, rgba(8,26,22,.45) 0%, rgba(8,26,22,.1) 32%, rgba(8,26,22,.82) 100%);
 }
 /* Nav stays above slider */
-.hero__nav-wrap {
-  position: absolute; top: 0; left: 0; right: 0; z-index: 10; padding: 24px;
-}
+
 /* Slider dots */
 .hero__dots {
   position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
@@ -107,41 +105,6 @@ button { cursor: pointer; }
 .hero__dot.active { background: var(--white); border-color: var(--white); width: 32px; }
 
 /* Nav */
-.nav {
-  position: relative; border-radius: var(--r-pill);
-  padding: 10px 10px 10px 24px; display: flex; align-items: center;
-  justify-content: space-between; gap: 20px; color: var(--white); font-size: 14px;
-}
-.nav__logo {
-  background: var(--white); border-radius: var(--r-pill);
-  padding: 8px 18px; margin-left: -14px;
-}
-.nav__logo img { height: 38px; width: auto; }
-.nav__links { display: flex; gap: 32px; }
-.nav__links a.active { opacity: .6; }
-.nav__dropdown { position: relative; }
-.nav__dropdown > a::after { content: ''; }
-.nav__dropdown-menu {
-  display: none; position: absolute; top: 100%; left: -16px;
-  padding-top: 12px; z-index: 200;
-}
-.nav__dropdown:hover .nav__dropdown-menu { display: flex; flex-direction: column; }
-.nav__dropdown-inner {
-  background: var(--white); border-radius: 16px; padding: 12px 0;
-  min-width: 220px; box-shadow: 0 12px 32px rgba(0,0,0,.12);
-}
-.nav__dropdown-inner a {
-  display: block; padding: 10px 20px; font-size: 14px; color: var(--dark);
-  text-decoration: none; transition: background .15s;
-}
-.nav__dropdown-inner a:hover { background: rgba(146,205,63,.1); }
-.nav__right { display: flex; gap: 10px; align-items: center; }
-.nav__lang { font-size: 13px; opacity: .85; }
-.nav__lang a { color: inherit; }
-.nav__burger {
-  display: none; width: 44px; height: 44px; border-radius: var(--r-pill);
-  border: 0; background: var(--green); align-items: center; justify-content: center;
-}
 
 /* Hero floating cards */
 .hero__stat {
@@ -402,7 +365,6 @@ button { cursor: pointer; }
   padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.12);
 }
 .footer__brand { display: flex; flex-direction: column; gap: 20px; }
-.footer__brand img { height: 44px; width: auto; max-width: none; }
 .footer__brand p { font-size: 14px; line-height: 1.6; color: var(--pale); max-width: 300px; }
 .footer__col h4 {
   font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em;
@@ -423,20 +385,6 @@ button { cursor: pointer; }
 .footer__socials a:hover { background: rgba(255,255,255,.1); opacity: 1; }
 
 /* ── Mobile nav overlay ── */
-.nav-overlay {
-  display: none; position: fixed; inset: 0; z-index: 9999;
-  background: rgba(8,26,22,.92); backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  flex-direction: column; align-items: center; justify-content: center; gap: 24px;
-  overflow-y: auto; padding: 80px 20px 40px;
-  color: var(--white); font-size: 20px;
-}
-.nav-overlay.open { display: flex; }
-.nav-overlay__close {
-  position: absolute; top: 20px; right: 20px; width: 44px; height: 44px;
-  border-radius: 99px; border: 0; background: var(--green);
-  display: flex; align-items: center; justify-content: center; cursor: pointer;
-}
 
 /* ════════════════════════════
    RESPONSIVE
@@ -445,7 +393,7 @@ button { cursor: pointer; }
 /* ── Tablet ── */
 @media (max-width: 1024px) {
   .hero { min-height: 680px; margin: 10px; }
-  .hero__nav-wrap { padding: 16px; }
+  .hero__dots { left: auto; right: 32px; transform: none; }
   .hero__stat { display: none; }
   .hero__card-float { display: none; }
   .hero__bottom h1 { font-size: 52px; }
@@ -474,18 +422,11 @@ button { cursor: pointer; }
 /* ── Mobile ── */
 @media (max-width: 640px) {
   .hero { min-height: 780px; margin: 8px; border-radius: 24px; }
-  .hero__slide { padding: 14px; }
-  .hero__nav-wrap { padding: 14px; }
+  .hero__slide { padding: 14px 14px 48px; }
+  .hero__dots { bottom: 20px; left: 50%; right: auto; transform: translateX(-50%); }
   .hero__overlay {
     background: linear-gradient(180deg, rgba(8,26,22,.4) 0%, rgba(8,26,22,.1) 28%, rgba(8,26,22,.6) 55%, rgba(8,26,22,.92) 100%);
   }
-  .nav { padding: 6px; }
-  .nav__logo { padding: 7px 14px; margin-left: 0; }
-  .nav__logo img { height: 28px; }
-  .nav__links { display: none; }
-  .nav__right .nav__lang { padding: 0 6px; font-size: 12px; }
-  .nav__right .btn-pill { display: none; }
-  .nav__burger { display: flex; }
 
   .hero__bottom h1 { font-size: 44px; }
   .hero__bottom > div:first-child > p { font-size: 15px; }
@@ -495,12 +436,11 @@ button { cursor: pointer; }
   /* Stat badge on mobile */
   .hero__stat {
     display: block; position: relative; left: auto; top: auto;
-    width: 190px; margin-top: 24px; padding: 14px 16px; border-radius: 16px;
+    width: 190px; margin-top: 72px; padding: 14px 16px; border-radius: 16px;
   }
   .hero__stat-number { font-size: 24px; }
   .hero__stat-desc { font-size: 12px; }
 
-  .wrapper { padding: 0 16px; }
 
   .about { padding: 64px 0 56px; }
   .about__text { font-size: 26px; }
@@ -599,7 +539,7 @@ button { cursor: pointer; }
 }
 
 /* Hero entrance sequence */
-.hero .nav { opacity: 0; transform: translateY(-20px); animation: heroNavIn .7s .3s cubic-bezier(.16,1,.3,1) forwards; }
+
 @keyframes heroNavIn { to { opacity: 1; transform: translateY(0); } }
 
 .hero__bottom h1 { opacity: 0; transform: translateY(32px); animation: heroTitleIn 1s .5s cubic-bezier(.16,1,.3,1) forwards; }
@@ -631,7 +571,7 @@ button { cursor: pointer; }
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-  [data-reveal], .hero .nav, .hero__bottom h1, .hero__bottom > div:first-child > p,
+  [data-reveal], .hero__bottom h1, .hero__bottom > div:first-child > p,
   .hero__cta, .hero__stat, .hero__card-float {
     opacity: 1 !important; transform: none !important;
   }
@@ -646,6 +586,7 @@ button { cursor: pointer; }
   .desktop-only { display: none !important; }
 }
 </style>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 
@@ -675,15 +616,11 @@ button { cursor: pointer; }
   <a href="/fr/contact">Contact</a>
   <a href="/fr/contact" class="btn-pill btn-green" style="margin-top:8px">Demander un devis</a>
 </div>
-<!-- ═══ HERO SLIDER ═══ -->
-<section class="hero">
-
-  <!-- Nav -->
-  <div class="hero__nav-wrap">
-    <nav class="nav glass">
-      <a href="/fr" class="nav__logo" aria-label="FB Solutions — accueil">
-        <img src="../images/logo.png" alt="FB Solutions — Propulsons votre croissance">
-      </a>
+<div class="site-nav">
+<nav class="nav">
+    <a href="/fr" class="nav__logo" aria-label="FB Solutions — accueil">
+      <img src="/images/logo.png" alt="FB Solutions">
+    </a>
       <div class="nav__links desktop-only">
         <a href="/fr" class="active">Accueil</a>
         <a href="/fr/about">À propos</a>
@@ -704,15 +641,18 @@ button { cursor: pointer; }
         <a href="/fr/blog">Blog</a>
         <a href="/fr/contact">Contact</a>
       </div>
-      <div class="nav__right">
-        <span class="nav__lang"><a href="/">EN</a> · FR</span>
-        <a href="/fr/contact" class="btn-pill btn-green desktop-only">Demander un devis</a>
-        <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Ouvrir le menu">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
-        </button>
-      </div>
-    </nav>
-  </div>
+    <div class="nav__right">
+      <span class="nav__lang"><a href="/">EN</a> · FR</span>
+      <a href="/fr/contact" class="btn-pill btn-green desktop-only">Demander un devis</a>
+      <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Ouvrir le menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- ═══ HERO SLIDER ═══ -->
+<section class="hero">
 
   <!-- Slides -->
   <div class="hero__slides">
@@ -743,7 +683,7 @@ button { cursor: pointer; }
           <p>Matières premières, pièces détachées et assistance technique pour les fabricants de l'industrie agroalimentaire en Afrique Centrale.</p>
         </div>
         <div class="hero__cta">
-          <a href="#quote" class="btn-pill btn-primary">Demander un devis</a>
+          <a href="#contact" class="btn-pill btn-primary">Demander un devis</a>
           <a href="#products" class="btn-pill btn-outline glass">Nos produits</a>
         </div>
       </div>
@@ -775,7 +715,7 @@ button { cursor: pointer; }
           <p>Un fournisseur de référence en solutions et matières premières pour l'industrie agroalimentaire.</p>
         </div>
         <div class="hero__cta">
-          <a href="#quote" class="btn-pill btn-primary">Demander un devis</a>
+          <a href="#contact" class="btn-pill btn-primary">Demander un devis</a>
           <a href="#about" class="btn-pill btn-outline glass">En savoir plus</a>
         </div>
       </div>
@@ -879,7 +819,7 @@ button { cursor: pointer; }
         <p>Pièces d'origine conformes aux normes du fabricant, pour préserver votre garantie.</p>
       </div>
     </div>
-    <a href="#quote" class="btn-pill btn-outline">Trouver une pièce</a>
+    <a href="#contact" class="btn-pill btn-outline">Trouver une pièce</a>
   </div>
   </div>
 </section>
@@ -1319,5 +1259,6 @@ button { cursor: pointer; }
 </script>
 <script src="/js/forms.js" defer></script>
 <script src="/js/testimonials.js" defer></script>
+<script src="/js/site.js" defer></script>
 </body>
 </html>

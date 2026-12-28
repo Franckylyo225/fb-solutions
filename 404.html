@@ -34,45 +34,7 @@ button { cursor: pointer; }
 }
 
 /* ── Nav ── */
-.site-nav {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px;
-}
-.nav {
-  border-radius: 999px;
-  padding: 10px 10px 10px 24px; display: flex; align-items: center;
-  justify-content: space-between; gap: 20px; color: var(--dark); font-size: 14px;
-  max-width: 1240px; margin: 0 auto;
-  background: rgba(239,238,234,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-}
-.nav__logo {
-  background: var(--white); border-radius: 999px;
-  padding: 8px 18px; margin-left: -14px;
-}
-.nav__logo img { height: 38px; width: auto; }
-.nav__links { display: flex; gap: 32px; }
-.nav__links a.active { opacity: .6; }
-.nav__dropdown { position: relative; }
-.nav__dropdown > a::after { content: ''; }
-.nav__dropdown-menu {
-  display: none; position: absolute; top: 100%; left: -16px;
-  padding-top: 12px; z-index: 200;
-}
-.nav__dropdown:hover .nav__dropdown-menu { display: flex; flex-direction: column; }
-.nav__dropdown-inner {
-  background: var(--white); border-radius: 16px; padding: 12px 0;
-  min-width: 220px; box-shadow: 0 12px 32px rgba(0,0,0,.12);
-}
-.nav__dropdown-inner a {
-  display: block; padding: 10px 20px; font-size: 14px; color: var(--dark);
-  text-decoration: none; transition: background .15s;
-}
-.nav__dropdown-inner a:hover { background: rgba(146,205,63,.1); }
-.nav__right { display: flex; gap: 10px; align-items: center; }
-.nav__lang { font-size: 13px; opacity: .85; }
-.nav__burger {
-  display: none; width: 44px; height: 44px; border-radius: var(--r-pill);
-  border: 0; background: var(--green); align-items: center; justify-content: center;
-}
+
 .btn-pill {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 10px 22px; border-radius: var(--r-pill); font: 500 14px/1 'Outfit', sans-serif;
@@ -82,20 +44,6 @@ button { cursor: pointer; }
 .btn-green { background: var(--green); color: var(--dark); }
 
 /* ── Mobile nav overlay ── */
-.nav-overlay {
-  display: none; position: fixed; inset: 0; z-index: 9999;
-  background: rgba(8,26,22,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  flex-direction: column; align-items: center; justify-content: center; gap: 24px;
-  overflow-y: auto; padding: 80px 20px 40px;
-}
-.nav-overlay.open { display: flex; }
-.nav-overlay__close {
-  position: absolute; top: 16px; right: 20px; width: 44px; height: 44px;
-  border: 0; border-radius: 50%; background: rgba(255,255,255,.12);
-  display: flex; align-items: center; justify-content: center;
-}
-.nav-overlay a { font: 400 22px/1 'Outfit', sans-serif; color: var(--white); }
-.nav-overlay .btn-pill { margin-top: 12px; font-size: 16px; padding: 14px 32px; }
 
 /* ── 404 Content ── */
 .error-page {
@@ -158,7 +106,6 @@ button { cursor: pointer; }
 .footer__grid {
   display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 48px; max-width: 1200px; margin: 0 auto;
 }
-.footer__brand img { height: 44px; width: auto; max-width: none; margin-bottom: 16px; }
 .footer__brand p { font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
 .footer__socials { display: flex; gap: 10px; }
 .footer__socials a {
@@ -195,10 +142,6 @@ button { cursor: pointer; }
 }
 
 @media (max-width: 1024px) {
-  .nav { padding: 10px 24px; }
-  .nav__links { display: none; }
-  .nav__right .btn-pill { display: none; }
-  .nav__burger { display: flex; }
   .site-footer { padding: 40px 24px 0; }
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }
 }
@@ -206,6 +149,7 @@ button { cursor: pointer; }
   .footer__grid { grid-template-columns: 1fr; gap: 28px; }
 }
 </style>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
 
@@ -235,39 +179,39 @@ button { cursor: pointer; }
   <a href="/contact">Contact</a>
   <a href="/contact" class="btn-pill btn-green" style="margin-top:8px">Get a quote</a>
 </div>
-<div class="site-nav">
-<nav class="nav glass">
-  <a href="/" class="nav__logo" aria-label="FB Solutions — home">
-    <img src="images/logo.png" alt="FB Solutions">
-  </a>
-  <div class="nav__links desktop-only">
-    <a href="/">Home</a>
-    <a href="/about">About</a>
-    <div class="nav__dropdown">
-      <a href="/services">Services ▾</a>
-      <div class="nav__dropdown-menu">
-        <div class="nav__dropdown-inner">
-          <a href="/flavors">Flavors</a>
-          <a href="/sweeteners-starches">Sweeteners &amp; Starches</a>
-          <a href="/concentrates-pulps">Concentrates &amp; Pulps</a>
-          <a href="/fats-oils">Fats &amp; Oils</a>
-          <a href="/food-additives">Food Additives</a>
-          <a href="/others-products">Industrial Chemicals</a>
-          <a href="/spare-parts">Spare Parts</a>
+<div class="site-nav site-nav--light">
+<nav class="nav">
+    <a href="/" class="nav__logo" aria-label="FB Solutions — home">
+      <img src="/images/logo.png" alt="FB Solutions">
+    </a>
+      <div class="nav__links desktop-only">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <div class="nav__dropdown">
+          <a href="/services">Services ▾</a>
+          <div class="nav__dropdown-menu">
+            <div class="nav__dropdown-inner">
+              <a href="/flavors">Flavors</a>
+              <a href="/sweeteners-starches">Sweeteners &amp; Starches</a>
+              <a href="/concentrates-pulps">Concentrates &amp; Pulps</a>
+              <a href="/fats-oils">Fats &amp; Oils</a>
+              <a href="/food-additives">Food Additives</a>
+              <a href="/others-products">Industrial Chemicals</a>
+              <a href="/spare-parts">Spare Parts</a>
+            </div>
+          </div>
         </div>
+        <a href="/blog">Blog</a>
+        <a href="/contact">Contact</a>
       </div>
+    <div class="nav__right">
+      <span class="nav__lang">EN · <a href="/fr">FR</a></span>
+      <a href="/contact" class="btn-pill btn-green desktop-only">Get a quote</a>
+      <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Open menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
+      </button>
     </div>
-    <a href="/blog">Blog</a>
-    <a href="/contact">Contact</a>
-  </div>
-  <div class="nav__right">
-    <span class="nav__lang">EN · <a href="/fr">FR</a></span>
-    <a href="/contact" class="btn-pill btn-green desktop-only">Get a quote</a>
-    <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Open menu">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
-    </button>
-  </div>
-</nav>
+  </nav>
 </div>
 
 <!-- 404 Content -->
@@ -322,7 +266,7 @@ button { cursor: pointer; }
       </div>
       <div class="footer__contact-item">
         <svg width="16" height="16" fill="none" stroke="#B9CCC5" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.11 2 2 0 014.11 2h3a2 2 0 012 1.72c.13.81.37 1.61.7 2.36a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.75.33 1.55.57 2.36.7A2 2 0 0122 16.92z"/></svg>
-        <span>+237 6XX XXX XXX</span>
+        <span><a href="tel:+237678067848">+237 6 78 06 78 48</a></span>
       </div>
       <div class="footer__contact-item">
         <svg width="16" height="16" fill="none" stroke="#B9CCC5" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -330,15 +274,16 @@ button { cursor: pointer; }
       </div>
       <div class="footer__contact-item">
         <svg width="16" height="16" fill="none" stroke="#B9CCC5" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-        <span>Mon – Fri: 8:00 – 17:00</span>
+        <span>Mon – Fri: 8:00 – 18:00</span>
       </div>
     </div>
   </div>
   <div class="footer__bottom">
-    <span>&copy; 2024 FB Solutions. All rights reserved.</span>
+    <span>&copy; 2026 FB Solutions. All rights reserved.</span>
     <span>Designed by <a href="https://nwc-agency.com" target="_blank" rel="noopener">New Wave Conception</a></span>
   </div>
 </footer>
 
+<script src="/js/site.js" defer></script>
 </body>
 </html>

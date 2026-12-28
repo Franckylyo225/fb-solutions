@@ -44,72 +44,19 @@ button { cursor: pointer; }
 .btn-outline { background: transparent; border: 1px solid rgba(255,255,255,.4); color: var(--white); }
 
 /* ── Page hero ── */
-.page-hero {
-  color: var(--white); border-radius: var(--r-section);
-  margin: 16px; padding: 72px 56px 56px; position: relative; overflow: hidden;
-  background: linear-gradient(180deg, rgba(11,43,37,.85) 0%, rgba(11,43,37,.92) 100%), url('../images/page-hero-bg.jpg') center/cover no-repeat;
-}
+
 .page-hero__crumb { font-size: 13px; color: var(--pale); margin-bottom: 16px; }
 .page-hero__crumb a { color: var(--green); }
 .page-hero__crumb span { margin: 0 6px; opacity: .5; }
-.page-hero h1 {
-  font-size: 56px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.05;
-}
 .page-hero p.subtitle {
   margin-top: 16px; font-size: 18px; line-height: 1.5; color: var(--pale); max-width: 600px;
 }
 
 /* ── Nav ── */
-.site-nav {
-  position: sticky; top: 0; z-index: 100; padding: 16px;
-}
-.nav {
-  border-radius: var(--r-pill); padding: 10px 10px 10px 24px;
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 20px; color: var(--dark); font-size: 14px;
-  background: rgba(255,255,255,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(0,0,0,.06);
-}
-.nav__logo { background: var(--white); border-radius: var(--r-pill); padding: 8px 18px; margin-left: -14px; }
-.nav__logo img { height: 38px; width: auto; }
-.nav__links { display: flex; gap: 32px; position: relative; }
-.nav__right { display: flex; gap: 10px; align-items: center; }
-.nav__burger {
-  display: none; width: 44px; height: 44px; border-radius: var(--r-pill);
-  border: 0; background: var(--green); align-items: center; justify-content: center;
-}
+
 /* Dropdown */
-.nav__dropdown { position: relative; }
-.nav__dropdown > a::after { content: ''; }
-.nav__dropdown-menu {
-  display: none; position: absolute; top: 100%; left: -16px;
-  padding-top: 12px; z-index: 200;
-}
-.nav__dropdown:hover .nav__dropdown-menu { display: flex; flex-direction: column; }
-.nav__dropdown-inner {
-  background: var(--white); border-radius: 16px; padding: 12px 0;
-  min-width: 220px; box-shadow: 0 12px 32px rgba(0,0,0,.12);
-}
-.nav__dropdown-inner a {
-  display: block; padding: 10px 20px; font-size: 14px; color: var(--dark);
-  text-decoration: none; transition: background .15s;
-}
-.nav__dropdown-inner a:hover { background: rgba(146,205,63,.1); }
 
 /* ── Mobile nav overlay ── */
-.nav-overlay {
-  display: none; position: fixed; inset: 0; z-index: 9999;
-  background: rgba(8,26,22,.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-  flex-direction: column; align-items: center; justify-content: center; gap: 24px;
-  overflow-y: auto; padding: 80px 20px 40px;
-  color: var(--white); font-size: 20px;
-}
-.nav-overlay.open { display: flex; }
-.nav-overlay__close {
-  position: absolute; top: 20px; right: 20px; width: 44px; height: 44px;
-  border-radius: 99px; border: 0; background: var(--green);
-  display: flex; align-items: center; justify-content: center; cursor: pointer;
-}
 
 /* ── Product page ── */
 .product-intro {
@@ -163,6 +110,25 @@ button { cursor: pointer; }
   border-radius: var(--r-pill); padding: 6px 14px; font-size: 12px; margin-top: 16px;
 }
 
+/* ── Catalogue ── */
+.catalog { padding: 80px 0; }
+.catalog-intro { text-align: center; max-width: 680px; margin: 0 auto 48px; }
+.catalog-intro h2 { font-size: 40px; font-weight: 400; margin-bottom: 16px; }
+.catalog-intro p { font-size: 16px; color: var(--muted); line-height: 1.6; }
+.catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.catalog-item { background: var(--white); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); transition: box-shadow .3s; }
+.catalog-item[open] { box-shadow: 0 8px 24px rgba(0,0,0,.06); }
+.catalog-item summary { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; font-size: 17px; font-weight: 500; cursor: pointer; list-style: none; color: var(--dark); }
+.catalog-item summary::-webkit-details-marker { display: none; }
+.catalog-item summary::after { content: ''; width: 10px; height: 10px; border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(45deg); transition: transform .3s; flex-shrink: 0; }
+.catalog-item[open] summary::after { transform: rotate(-135deg); }
+.catalog-item__body { padding: 0 24px 24px; }
+.spec-table { width: 100%; border-collapse: collapse; }
+.spec-table tr { border-top: 1px solid var(--border); }
+.spec-table td { padding: 10px 0; font-size: 14px; }
+.spec-table td:first-child { color: var(--muted); width: 45%; }
+.spec-table td:last-child { font-weight: 500; color: var(--dark); }
+
 /* ── Footer ── */
 .site-footer {
   background: var(--dark); color: var(--cream); border-radius: var(--r-section);
@@ -175,7 +141,6 @@ button { cursor: pointer; }
   padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.12);
 }
 .footer__brand { display: flex; flex-direction: column; gap: 20px; }
-.footer__brand img { height: 44px; width: auto; max-width: none; }
 .footer__brand p { font-size: 14px; line-height: 1.6; color: var(--pale); max-width: 300px; }
 .footer__col h4 {
   font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em;
@@ -209,8 +174,6 @@ button { cursor: pointer; }
 
 /* ── Responsive ── */
 @media (max-width: 1024px) {
-  .page-hero { padding: 56px 36px 48px; margin: 10px; }
-  .page-hero h1 { font-size: 42px; }
   .product-intro { grid-template-columns: 1fr; gap: 32px; }
   .product-intro img { height: 300px; }
   .features-grid { grid-template-columns: repeat(2, 1fr); }
@@ -219,14 +182,6 @@ button { cursor: pointer; }
   .footer__top { grid-template-columns: 1fr 1fr; gap: 36px; }
 }
 @media (max-width: 640px) {
-  .page-hero { padding: 40px 20px 36px; margin: 8px; border-radius: 24px; }
-  .page-hero h1 { font-size: 34px; }
-  .nav__links { display: none; }
-  .nav__right .btn-pill { display: none; }
-  .nav__burger { display: flex; }
-  .nav { padding: 6px; }
-  .nav__logo { padding: 7px 14px; margin-left: 0; }
-  .nav__logo img { height: 28px; }
   .product-intro { padding: 56px 0 40px; }
   .product-intro img { height: 240px; }
   .product-intro h2 { font-size: 28px; }
@@ -237,11 +192,18 @@ button { cursor: pointer; }
   .site-footer { margin: 8px; padding: 40px 20px 28px; border-radius: 24px; }
   .footer__top { grid-template-columns: 1fr; gap: 32px; }
   .footer__bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .wrapper { padding: 0 16px; }
 }
 @media (min-width: 641px) { .mobile-only { display: none !important; } }
 @media (max-width: 640px) { .desktop-only { display: none !important; } }
+@media (max-width: 1024px) {
+.catalog-grid { gap: 12px; }
+}
+@media (max-width: 640px) {
+.catalog-grid { grid-template-columns: 1fr; }
+.catalog-intro h2 { font-size: 30px; }
+}
 </style>
+<link rel="stylesheet" href="/css/site.css">
 
 </head>
 <body>
@@ -271,15 +233,15 @@ button { cursor: pointer; }
   <a href="/fr/contact" class="btn-pill btn-green" style="margin-top:8px">Demander un devis</a>
 </div>
 <div class="site-nav">
-<nav class="nav glass">
-    <a href="/fr/" class="nav__logo" aria-label="FB Solutions — accueil">
-      <img src="../images/logo.png" alt="FB Solutions — Empowering your growth">
+<nav class="nav">
+    <a href="/fr" class="nav__logo" aria-label="FB Solutions — accueil">
+      <img src="/images/logo.png" alt="FB Solutions">
     </a>
       <div class="nav__links desktop-only">
-        <a href="/fr/">Accueil</a>
+        <a href="/fr">Accueil</a>
         <a href="/fr/about">À propos</a>
         <div class="nav__dropdown">
-          <a href="/fr/services" class="active">Nos services ▾</a>
+          <a href="/fr/services" class="active">Services ▾</a>
           <div class="nav__dropdown-menu">
             <div class="nav__dropdown-inner">
               <a href="/fr/flavors">Arômes</a>
@@ -287,7 +249,7 @@ button { cursor: pointer; }
               <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
               <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
               <a href="/fr/food-additives">Additifs alimentaires</a>
-              <a href="/fr/others-products">Produits chimiques</a>
+              <a href="/fr/others-products">Produits chimiques industriels</a>
               <a href="/fr/spare-parts">Pièces détachées</a>
             </div>
           </div>
@@ -321,29 +283,78 @@ button { cursor: pointer; }
       <a href="/fr/contact" class="btn-pill btn-green" style="margin-top:28px">Demander un devis</a>
     </div>
   </div>
+</section>
 
-  <!-- Features -->
-  <div class="features-grid">
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">🔬</div>
-      <h3>ENA 96%</h3>
-      <p>Alcool éthylique neutre haute pureté pour la fabrication de boissons.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">⚙️</div>
-      <h3>Soude caustique</h3>
-      <p>Essentielle pour le nettoyage, l'assainissement et les procédés industriels.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">📦</div>
-      <h3>Carbonate de sodium</h3>
-      <p>Utilisé dans le traitement de l'eau et la fabrication du verre.</p>
-    </div>
-    <div class="feature-card" data-reveal>
-      <div class="icon-wrap">✓</div>
-      <h3>Hypochlorite de calcium</h3>
-      <p>Agent efficace de purification et d'assainissement de l'eau.</p>
-    </div>
+<!-- Catalogue -->
+<section class="catalog wrapper">
+  <div class="catalog-intro" data-reveal>
+    <h2>Notre catalogue</h2>
+    <p>Parcourez notre gamme de produits chimiques industriels. Cliquez sur un produit pour voir ses caractéristiques.</p>
+  </div>
+
+  <div class="catalog-grid">
+
+    <details class="catalog-item" data-reveal>
+      <summary>Alcool éthylique neutre 96 % (ENA)</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Qualité</td><td>Alimentaire / non alimentaire</td></tr>
+          <tr><td>Pureté</td><td>96,2 % min</td></tr>
+          <tr><td>Conditionnement</td><td>Fût de 250 L / IBC de 1 000 L</td></tr>
+          <tr><td>Chargement conteneur 20′</td><td>20 000 L</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item" data-reveal>
+      <summary>Soude caustique</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Forme</td><td>Perles</td></tr>
+          <tr><td>Origine</td><td>Chine</td></tr>
+          <tr><td>Conditionnement</td><td>Sac de 25 kg</td></tr>
+          <tr><td>Chargement conteneur 20′</td><td>27,00 t</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item" data-reveal>
+      <summary>Carbonate de sodium</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Type</td><td>Léger</td></tr>
+          <tr><td>Pureté</td><td>99,2 % min</td></tr>
+          <tr><td>Origine</td><td>Chine</td></tr>
+          <tr><td>Conditionnement</td><td>Sac de 40 kg</td></tr>
+          <tr><td>Chargement conteneur 20′</td><td>21,00 t</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item" data-reveal>
+      <summary>Sulfate de sodium</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Type</td><td>Anhydre</td></tr>
+          <tr><td>Origine</td><td>Chine</td></tr>
+          <tr><td>Conditionnement</td><td>Sac de 50 kg</td></tr>
+          <tr><td>Chargement conteneur 20′</td><td>27,00 t</td></tr>
+        </table>
+      </div>
+    </details>
+
+    <details class="catalog-item" data-reveal>
+      <summary>Hypochlorite de calcium</summary>
+      <div class="catalog-item__body">
+        <table class="spec-table">
+          <tr><td>Pureté</td><td>99,2 % min</td></tr>
+          <tr><td>Origine</td><td>Chine</td></tr>
+          <tr><td>Conditionnement</td><td>Sac de 40 kg</td></tr>
+          <tr><td>Chargement conteneur 20′</td><td>21,00 t</td></tr>
+        </table>
+      </div>
+    </details>
+
   </div>
 </section>
 
@@ -419,5 +430,6 @@ button { cursor: pointer; }
 })();
 </script>
 
+<script src="/js/site.js" defer></script>
 </body>
 </html>

@@ -48,6 +48,15 @@ function card(a, t) {
     </${tag}>`;
 }
 
+// Balises de partage (WhatsApp, LinkedIn, Facebook) : l'image de l'article, sinon celle du site.
+const social = (lang, origin, { title, description, image, type = 'website' }) => `<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="FB Solutions">
+<meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_GB'}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(description)}">
+<meta property="og:image" content="${esc(new URL(image || `/images/og-${lang}.jpg`, origin).href)}">
+<meta name="twitter:card" content="summary_large_image">`;
+
 function render(lang, { status = 200, title, description, head = '', langUrl, hero, main }) {
   const values = { TITLE: esc(title), DESCRIPTION: esc(description), HEAD: head, LANG_URL: langUrl, HERO: hero, MAIN: main };
   return new Response(TEMPLATES[lang].replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => values[key]), {
@@ -64,14 +73,14 @@ const listMain = (t, inner) => `<section class="blog-section wrapper">
   <div class="blog-grid">${inner}</div>
 </section>`;
 
-async function list(lang, t, other) {
+async function list(lang, t, other, origin) {
   const rows = await query(
     `select slug, image, published_on, category_${lang} as category, title_${lang} as title, excerpt_${lang} as excerpt,
             body_${lang} <> '' as has_body
      from articles where is_published and title_${lang} <> '' order by published_on desc, id desc`,
   );
   return render(lang, {
-    title: t.title, description: t.description, langUrl: other.blog, hero: hero(t, 'Blog', t.subtitle),
+    title: t.title, description: t.description, head: social(lang, origin, t), langUrl: other.blog, hero: hero(t, 'Blog', t.subtitle),
     main: listMain(t, rows.length ? rows.map(a => card(a, t)).join('\n') : `<p class="blog-empty">${t.empty}</p>`),
   });
 }
@@ -93,10 +102,7 @@ async function article(lang, t, other, slug, origin) {
   }
   return render(lang, {
     title: `${a.title} — FB Solutions`, description: a.excerpt,
-    head: `<meta property="og:type" content="article">
-<meta property="og:title" content="${esc(a.title)}">
-<meta property="og:description" content="${esc(a.excerpt)}">
-${a.image ? `<meta property="og:image" content="${esc(origin + a.image)}">` : ''}`,
+    head: social(lang, origin, { title: a.title, description: a.excerpt, image: a.image, type: 'article' }),
     langUrl: a.translated ? `${other.blog}/${a.slug}` : other.blog,
     hero: hero(t, a.title, a.excerpt, a.title),
     main: `<article class="article">
@@ -116,10 +122,11 @@ export async function GET(request) {
   const slug = pathSlug || url.searchParams.get('slug');
   const t = T[lang];
   const other = T[lang === 'en' ? 'fr' : 'en'];
+  const origin = `https://${request.headers.get('host')}`;
   try {
     return slug
-      ? await article(lang, t, other, slug, `https://${request.headers.get('host')}`)
-      : await list(lang, t, other);
+      ? await article(lang, t, other, slug, origin)
+      : await list(lang, t, other, origin);
   } catch (err) {
     console.error(err);
     return render(lang, {

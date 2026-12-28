@@ -325,8 +325,10 @@ button { cursor: pointer; }
 
 /* ── TESTIMONIAL ── */
 .testimonial { padding: 110px 0; }
-.testimonial__inner {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center;
+.testimonial__carousel { position: relative; overflow: hidden; }
+.testimonial__track { display: flex; transition: transform .5s cubic-bezier(.16,1,.3,1); }
+.testimonial__slide {
+  min-width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; align-items: center;
 }
 .testimonial img {
   width: 100%; height: 460px; border-radius: 24px; object-fit: cover; object-position: 55% 30%;
@@ -342,6 +344,12 @@ button { cursor: pointer; }
 }
 .testimonial figcaption p:first-of-type { font-size: 16px; font-weight: 500; }
 .testimonial figcaption p:last-of-type  { margin-top: 2px; font-size: 13px; color: var(--muted); }
+.testimonial__dots { display: flex; justify-content: center; gap: 10px; margin-top: 32px; }
+.testimonial__dot {
+  width: 10px; height: 10px; border-radius: 50%; border: 0; padding: 0;
+  background: var(--border); cursor: pointer; transition: background .3s, transform .3s;
+}
+.testimonial__dot.active { background: var(--green); transform: scale(1.3); }
 
 /* ── QUOTE / CONTACT ── */
 .quote {
@@ -453,7 +461,7 @@ button { cursor: pointer; }
   .why__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .why__tall { grid-row: span 1; }
 
-  .testimonial__inner { grid-template-columns: 1fr; gap: 32px; }
+  .testimonial__slide { grid-template-columns: 1fr; gap: 32px; }
   .testimonial img { height: 300px; }
 
   .quote { padding: 48px 32px 24px; margin: 0 10px 10px; }
@@ -1003,20 +1011,44 @@ button { cursor: pointer; }
 </section>
 
 <!-- ═══ TÉMOIGNAGE ═══ -->
-<section class="testimonial wrapper">
-  <div class="testimonial__inner" data-reveal>
-    <img src="../images/about-operator.jpg" alt="Opérateur en usine vérifiant la production sur une tablette">
-    <figure>
-      <span class="tag"><span class="dot"></span>Témoignages clients</span>
-      <blockquote>« [Citation réelle de Vishal Visani — à faire valider : service, honnêteté et fiabilité de FB Solutions.] »</blockquote>
-      <figcaption>
-        <span class="testimonial__avatar" aria-hidden="true">VV</span>
-        <div>
-          <p>Vishal Visani</p>
-          <p>PDG, African Foods &amp; Beverages</p>
-        </div>
-      </figcaption>
-    </figure>
+<section class="testimonial wrapper" data-reveal>
+  <div class="testimonial__carousel">
+    <div class="testimonial__track" id="testimonialTrack">
+      <!-- Slide 1 -->
+      <div class="testimonial__slide">
+        <img src="../images/about-operator.jpg" alt="Opératrice contrôlant la production en usine">
+        <figure>
+          <span class="tag"><span class="dot"></span>Témoignages clients</span>
+          <blockquote>« Le service, l'honnêteté et l'attitude positive de FBS font de notre collaboration un véritable plaisir. Il est rassurant de savoir que FBS est une source sur laquelle nous pouvons toujours compter. »</blockquote>
+          <figcaption>
+            <span class="testimonial__avatar" aria-hidden="true">VV</span>
+            <div>
+              <p>Vishal Visani</p>
+              <p>PDG, African Foods &amp; Beverages</p>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+      <!-- Slide 2 -->
+      <div class="testimonial__slide">
+        <img src="../images/about-women.jpg" alt="Contrôle qualité en production alimentaire">
+        <figure>
+          <span class="tag"><span class="dot"></span>Témoignages clients</span>
+          <blockquote>« FB Solutions est sans conteste le meilleur partenaire avec qui travailler. Leur souci du détail et leur service client ont été formidables ! »</blockquote>
+          <figcaption>
+            <span class="testimonial__avatar" aria-hidden="true">TS</span>
+            <div>
+              <p>Thomas Smith</p>
+              <p>Ingénieur industriel et PDG</p>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="testimonial__dots">
+      <button class="testimonial__dot active" data-tslide="0" aria-label="Témoignage 1"></button>
+      <button class="testimonial__dot" data-tslide="1" aria-label="Témoignage 2"></button>
+    </div>
   </div>
 </section>
 
@@ -1034,7 +1066,8 @@ button { cursor: pointer; }
           <p><span>Horaires</span>Lun – Ven, 8h00 – 18h00</p>
         </div>
       </div>
-      <form class="quote__form" onsubmit="return false">
+      <form class="quote__form" onsubmit="return false" data-contact-form="quote">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <label>Nom complet<input type="text" name="name" placeholder=""></label>
         <label>Entreprise<input type="text" name="company" placeholder=""></label>
         <label class="desktop-only">Email<input type="email" name="email" placeholder=""></label>
@@ -1284,5 +1317,7 @@ button { cursor: pointer; }
   }
 })();
 </script>
+<script src="/js/forms.js" defer></script>
+<script src="/js/testimonials.js" defer></script>
 </body>
 </html>

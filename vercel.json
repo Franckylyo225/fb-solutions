@@ -1,3 +1,22 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "regions": ["fra1"],
+  "functions": {
+    "api/blog.js": { "includeFiles": "api/_templates/**" }
+  },
+  "rewrites": [
+    { "source": "/blog", "destination": "/api/blog?lang=en" },
+    { "source": "/blog/:slug", "destination": "/api/blog?lang=en&slug=:slug" },
+    { "source": "/fr/blog", "destination": "/api/blog?lang=fr" },
+    { "source": "/fr/blog/:slug", "destination": "/api/blog?lang=fr&slug=:slug" }
+  ],
+  "headers": [
+    {
+      "source": "/admin",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+        { "key": "X-Frame-Options", "value": "DENY" }
+      ]
+    }
+  ]
 }

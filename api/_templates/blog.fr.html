@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Blog — FB Solutions</title>
-<meta name="description" content="Industry insights, product updates and expert advice from FB Solutions.">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+{{HEAD}}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -47,7 +48,7 @@ button { cursor: pointer; }
 .page-hero {
   color: var(--white); border-radius: var(--r-section);
   margin: 16px; padding: 72px 56px 56px; position: relative; overflow: hidden;
-  background: linear-gradient(180deg, rgba(11,43,37,.85) 0%, rgba(11,43,37,.92) 100%), url('images/page-hero-bg.jpg') center/cover no-repeat;
+  background: linear-gradient(180deg, rgba(11,43,37,.85) 0%, rgba(11,43,37,.92) 100%), url('/images/page-hero-bg.jpg') center/cover no-repeat;
 }
 .page-hero__crumb { font-size: 13px; color: var(--pale); margin-bottom: 16px; }
 .page-hero__crumb a { color: var(--green); }
@@ -73,7 +74,10 @@ button { cursor: pointer; }
 .nav__logo { background: var(--white); border-radius: var(--r-pill); padding: 8px 18px; margin-left: -14px; }
 .nav__logo img { height: 38px; width: auto; }
 .nav__links { display: flex; gap: 32px; position: relative; }
+.nav__links a.active { opacity: .6; }
 .nav__right { display: flex; gap: 10px; align-items: center; }
+.nav__lang { font-size: 13px; opacity: .85; }
+.nav__lang a { text-decoration: none; }
 .nav__burger {
   display: none; width: 44px; height: 44px; border-radius: var(--r-pill);
   border: 0; background: var(--green); align-items: center; justify-content: center;
@@ -158,9 +162,7 @@ button { cursor: pointer; }
   transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s;
 }
 .blog-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.1); }
-.blog-card__img {
-  width: 100%; height: 200px; object-fit: cover;
-}
+.blog-card__img { width: 100%; height: 200px; object-fit: cover; }
 .blog-card__body { padding: 24px; }
 .blog-card__meta {
   display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--light); margin-bottom: 14px;
@@ -175,6 +177,25 @@ button { cursor: pointer; }
   font-size: 14px; font-weight: 500; color: var(--green); display: inline-flex; align-items: center; gap: 6px;
 }
 .blog-card__link:hover { opacity: 1; gap: 10px; }
+
+/* ── Article ── */
+a.blog-card { display: block; }
+a.blog-card:hover { opacity: 1; }
+.blog-empty { grid-column: 1 / -1; text-align: center; color: var(--muted); padding: 40px 0; }
+.article { max-width: 760px; margin: 0 auto; padding: 64px 20px 80px; }
+.article__meta { display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--muted); margin-bottom: 28px; }
+.article__cover { width: 100%; max-height: 420px; object-fit: cover; border-radius: var(--r-card); margin-bottom: 36px; }
+.article__body { font-size: 18px; line-height: 1.7; overflow-wrap: anywhere; }
+.article__body > * + * { margin-top: 20px; }
+.article__body h2 { font-size: 28px; font-weight: 500; line-height: 1.25; margin-top: 40px; }
+.article__body h3 { font-size: 21px; font-weight: 500; line-height: 1.3; margin-top: 32px; }
+.article__body strong { font-weight: 600; }
+.article__body ul, .article__body ol { padding-left: 24px; }
+.article__body li + li { margin-top: 8px; }
+.article__body blockquote { border-left: 3px solid var(--green); padding-left: 20px; color: var(--muted); }
+.article__body a { text-decoration: underline; text-underline-offset: 3px; }
+.article__body img { border-radius: var(--r-img); }
+.article__back { display: inline-block; margin-top: 48px; font-weight: 500; font-size: 15px; }
 
 /* ── Footer ── */
 .site-footer {
@@ -258,60 +279,60 @@ button { cursor: pointer; }
 
 </head>
 <body>
-<!-- Mobile Nav Overlay -->
+<!-- Menu mobile -->
 <div class="nav-overlay" id="navOverlay">
-  <button class="nav-overlay__close" onclick="document.getElementById('navOverlay').classList.remove('open')" aria-label="Close menu">
+  <button class="nav-overlay__close" onclick="document.getElementById('navOverlay').classList.remove('open')" aria-label="Fermer le menu">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
   </button>
-  <a href="/">Home</a>
-  <a href="/about">About</a>
+  <a href="/fr">Accueil</a>
+  <a href="/fr/about">À propos</a>
   <div class="nav-overlay__group">
     <button class="nav-overlay__toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
       Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     <div class="nav-overlay__sub">
-      <a href="/flavors">Flavors</a>
-      <a href="/sweeteners-starches">Sweeteners &amp; Starches</a>
-      <a href="/concentrates-pulps">Concentrates &amp; Pulps</a>
-      <a href="/fats-oils">Fats &amp; Oils</a>
-      <a href="/food-additives">Food Additives</a>
-      <a href="/others-products">Industrial Chemicals</a>
-      <a href="/spare-parts">Spare Parts</a>
+      <a href="/fr/flavors">Arômes</a>
+      <a href="/fr/sweeteners-starches">Édulcorants &amp; Amidons</a>
+      <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
+      <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
+      <a href="/fr/food-additives">Additifs alimentaires</a>
+      <a href="/fr/others-products">Produits chimiques industriels</a>
+      <a href="/fr/spare-parts">Pièces détachées</a>
     </div>
   </div>
-  <a href="/blog">Blog</a>
-  <a href="/contact">Contact</a>
-  <a href="/contact" class="btn-pill btn-green" style="margin-top:8px">Get a quote</a>
+  <a href="/fr/blog">Blog</a>
+  <a href="/fr/contact">Contact</a>
+  <a href="/fr/contact" class="btn-pill btn-green" style="margin-top:8px">Demander un devis</a>
 </div>
 <div class="site-nav">
 <nav class="nav glass">
-    <a href="/" class="nav__logo" aria-label="FB Solutions — home">
-      <img src="images/logo.png" alt="FB Solutions — Empowering your growth">
+    <a href="/fr/" class="nav__logo" aria-label="FB Solutions — accueil">
+      <img src="/images/logo.png" alt="FB Solutions — Empowering your growth">
     </a>
       <div class="nav__links desktop-only">
-        <a href="/">Home</a>
-        <a href="/about">About</a>
+        <a href="/fr/">Accueil</a>
+        <a href="/fr/about">À propos</a>
         <div class="nav__dropdown">
-          <a href="/services">Services ▾</a>
+          <a href="/fr/services">Nos services ▾</a>
           <div class="nav__dropdown-menu">
             <div class="nav__dropdown-inner">
-              <a href="/flavors">Flavors</a>
-              <a href="/sweeteners-starches">Sweeteners &amp; Starches</a>
-              <a href="/concentrates-pulps">Concentrates &amp; Pulps</a>
-              <a href="/fats-oils">Fats &amp; Oils</a>
-              <a href="/food-additives">Food Additives</a>
-              <a href="/others-products">Industrial Chemicals</a>
-              <a href="/spare-parts">Spare Parts</a>
+              <a href="/fr/flavors">Arômes</a>
+              <a href="/fr/sweeteners-starches">Édulcorants &amp; Amidons</a>
+              <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
+              <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
+              <a href="/fr/food-additives">Additifs alimentaires</a>
+              <a href="/fr/others-products">Produits chimiques</a>
+              <a href="/fr/spare-parts">Pièces détachées</a>
             </div>
           </div>
         </div>
-        <a href="/blog" class="active">Blog</a>
-        <a href="/contact">Contact</a>
+        <a href="/fr/blog" class="active">Blog</a>
+        <a href="/fr/contact">Contact</a>
       </div>
     <div class="nav__right">
-      <span class="nav__lang">EN · <a href="/fr/blog">FR</a></span>
-      <a href="/contact" class="btn-pill btn-green desktop-only">Get a quote</a>
-      <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Open menu">
+      <span class="nav__lang"><a href="{{LANG_URL}}">EN</a> · FR</span>
+      <a href="/fr/contact" class="btn-pill btn-green desktop-only">Demander un devis</a>
+      <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Ouvrir le menu">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
       </button>
     </div>
@@ -319,113 +340,24 @@ button { cursor: pointer; }
 </div>
 
 <!-- Hero -->
-<section class="page-hero">
-  <p class="page-hero__crumb"><a href="/">Home</a><span>›</span>Blog</p>
-  <h1>Blog</h1>
-  <p class="subtitle">Industry insights, product updates and expert advice from our team.</p>
-</section>
+{{HERO}}
 
-<!-- Blog articles -->
-<section class="blog-section wrapper">
-  <div class="blog-intro" data-reveal>
-    <h2>Latest articles</h2>
-    <p>Industry insights, product updates and expert advice for food &amp; beverage manufacturers.</p>
-  </div>
-
-  <div class="blog-grid">
-    <article class="blog-card" data-reveal>
-      <img src="images/product-flavors.jpg" alt="Flavors selection" class="blog-card__img">
-      <div class="blog-card__body">
-        <div class="blog-card__meta">
-          <span class="blog-card__cat">Flavors</span>
-          <span>Dec 10, 2024</span>
-        </div>
-        <h3>How to choose the right flavor for your beverage line</h3>
-        <p class="blog-card__excerpt">A practical guide to selecting industrial-grade flavors that match your target market and production requirements.</p>
-        <span class="blog-card__link">Read more →</span>
-      </div>
-    </article>
-
-    <article class="blog-card" data-reveal>
-      <img src="images/product-additives.jpg" alt="Food certifications" class="blog-card__img">
-      <div class="blog-card__body">
-        <div class="blog-card__meta">
-          <span class="blog-card__cat">Quality</span>
-          <span>Nov 28, 2024</span>
-        </div>
-        <h3>Understanding food-grade certifications: CODEX, ISO 22000 &amp; HACCP</h3>
-        <p class="blog-card__excerpt">What these standards mean for your raw material sourcing and how they protect your brand.</p>
-        <span class="blog-card__link">Read more →</span>
-      </div>
-    </article>
-
-    <article class="blog-card" data-reveal>
-      <img src="images/product-chemicals.jpg" alt="Production line maintenance" class="blog-card__img">
-      <div class="blog-card__body">
-        <div class="blog-card__meta">
-          <span class="blog-card__cat">Spare Parts</span>
-          <span>Nov 15, 2024</span>
-        </div>
-        <h3>Maintaining your production line: when to replace spare parts</h3>
-        <p class="blog-card__excerpt">How genuine OEM parts protect your investment and reduce costly downtime.</p>
-        <span class="blog-card__link">Read more →</span>
-      </div>
-    </article>
-
-    <article class="blog-card" data-reveal>
-      <img src="images/product-sweeteners.jpg" alt="Sweeteners alternatives" class="blog-card__img">
-      <div class="blog-card__body">
-        <div class="blog-card__meta">
-          <span class="blog-card__cat">Ingredients</span>
-          <span>Oct 30, 2024</span>
-        </div>
-        <h3>Natural vs. artificial sweeteners: making the right choice</h3>
-        <p class="blog-card__excerpt">Compare cost, taste profile and regulatory requirements for the sweeteners on the Central African market.</p>
-        <span class="blog-card__link">Read more →</span>
-      </div>
-    </article>
-
-    <article class="blog-card" data-reveal>
-      <img src="images/product-concentrates.jpg" alt="Fruit concentrates sourcing" class="blog-card__img">
-      <div class="blog-card__body">
-        <div class="blog-card__meta">
-          <span class="blog-card__cat">Sourcing</span>
-          <span>Oct 12, 2024</span>
-        </div>
-        <h3>Sourcing fruit concentrates in Africa: challenges and solutions</h3>
-        <p class="blog-card__excerpt">How to secure reliable supply chains for juice and pulp production on the continent.</p>
-        <span class="blog-card__link">Read more →</span>
-      </div>
-    </article>
-
-    <article class="blog-card" data-reveal>
-      <img src="images/product-fats.jpg" alt="Fats and oils for food production" class="blog-card__img">
-      <div class="blog-card__body">
-        <div class="blog-card__meta">
-          <span class="blog-card__cat">Industry</span>
-          <span>Sep 25, 2024</span>
-        </div>
-        <h3>The role of fats &amp; oils in modern food manufacturing</h3>
-        <p class="blog-card__excerpt">From palm oil to shea butter — understanding which fats work best for your formulation.</p>
-        <span class="blog-card__link">Read more →</span>
-      </div>
-    </article>
-  </div>
-</section>
+<!-- Articles du blog -->
+{{MAIN}}
 
 <!-- CTA -->
 <section class="cta-banner" data-reveal>
-  <h2>Have a topic in mind?</h2>
-  <p>Tell us what you would like to read about — we write for manufacturers like you.</p>
-  <a href="/contact" class="btn-pill btn-green">Suggest a topic</a>
+  <h2>Vous avez un sujet en tête ?</h2>
+  <p>Dites-nous ce que vous aimeriez lire — nous écrivons pour des industriels comme vous.</p>
+  <a href="/fr/contact" class="btn-pill btn-green">Proposer un sujet</a>
 </section>
 
 <!-- Footer -->
 <footer class="site-footer" data-reveal>
   <div class="footer__top">
     <div class="footer__brand">
-      <img src="images/logo-color.png" alt="FB Solutions — Empowering your growth">
-      <p>Quality raw materials, genuine spare parts and hands-on expertise for the food &amp; beverage industry in Central Africa.</p>
+      <img src="/images/logo-color.png" alt="FB Solutions — Accélérer votre croissance">
+      <p>Matières premières de qualité, pièces détachées d'origine et expertise de terrain pour l'industrie agroalimentaire en Afrique Centrale.</p>
       <div class="footer__socials">
         <a href="#" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg></a>
         <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg></a>
@@ -435,21 +367,21 @@ button { cursor: pointer; }
     <div class="footer__col">
       <h4>Services</h4>
       <ul>
-        <li><a href="/services">Sourcing</a></li>
-        <li><a href="/services">Formulation</a></li>
-        <li><a href="/services">Factory set-up</a></li>
-        <li><a href="/services">Production start-up</a></li>
-        <li><a href="/spare-parts">Spare parts</a></li>
+        <li><a href="/fr/services">Approvisionnement</a></li>
+        <li><a href="/fr/services">Formulation</a></li>
+        <li><a href="/fr/services">Installation d'usine</a></li>
+        <li><a href="/fr/services">Démarrage de production</a></li>
+        <li><a href="/fr/spare-parts">Pièces détachées</a></li>
       </ul>
     </div>
     <div class="footer__col">
-      <h4>Company</h4>
+      <h4>Entreprise</h4>
       <ul>
-        <li><a href="/about">About us</a></li>
-        <li><a href="/services">Products</a></li>
-        <li><a href="index.html#why">Why us</a></li>
-        <li><a href="/blog">Blog</a></li>
-        <li><a href="#">Privacy policy</a></li>
+        <li><a href="/fr/about">À propos</a></li>
+        <li><a href="/fr/services">Produits</a></li>
+        <li><a href="/fr#why">Pourquoi nous</a></li>
+        <li><a href="/fr/blog">Blog</a></li>
+        <li><a href="#">Politique de confidentialité</a></li>
       </ul>
     </div>
     <div class="footer__col">
@@ -458,13 +390,13 @@ button { cursor: pointer; }
         <li>1420, Rue du Commandant Fuller,<br>Akwa, Douala, Cameroun</li>
         <li><a href="tel:+237678067848">+237 6 78 06 78 48</a></li>
         <li><a href="mailto:info@f-bsolutions.com">info@f-bsolutions.com</a></li>
-        <li>Mon–Fri, 8:00–18:00</li>
+        <li>Lun – Ven : 8h00 – 18h00</li>
       </ul>
     </div>
   </div>
   <div class="footer__bottom">
-    <p>&copy; 2026 FB Solutions &middot; All rights reserved</p>
-    <p>Designed by <a href="https://nwc-agency.com" style="color:var(--green)">New Wave Conception</a></p>
+    <p>&copy; 2026 FB Solutions &middot; Tous droits réservés</p>
+    <p>Conçu par <a href="https://nwc-agency.com" style="color:var(--green)">New Wave Conception</a></p>
   </div>
 </footer>
 

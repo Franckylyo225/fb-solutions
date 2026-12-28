@@ -1082,7 +1082,8 @@ button { cursor: pointer; }
           <p><span>Hours</span>Mon–Fri, 8:00–18:00</p>
         </div>
       </div>
-      <form class="quote__form" onsubmit="return false">
+      <form class="quote__form" onsubmit="return false" data-contact-form="quote">
+        <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <label>Full name<input type="text" name="name" placeholder=""></label>
         <label>Company<input type="text" name="company" placeholder=""></label>
         <label class="desktop-only">Email<input type="email" name="email" placeholder=""></label>
@@ -1332,33 +1333,8 @@ button { cursor: pointer; }
   }
 })();
 
-// ── Testimonial carousel ──
-(function() {
-  var track = document.getElementById('testimonialTrack');
-  if (!track) return;
-  var dots = document.querySelectorAll('.testimonial__dot');
-  var current = 0;
-  var total = track.children.length;
-  var autoInterval = 6000;
-
-  function goTo(i) {
-    current = i;
-    track.style.transform = 'translateX(-' + (current * 100) + '%)';
-    dots.forEach(function(d, idx) {
-      d.classList.toggle('active', idx === current);
-    });
-  }
-
-  dots.forEach(function(dot) {
-    dot.addEventListener('click', function() {
-      goTo(parseInt(this.getAttribute('data-tslide')));
-    });
-  });
-
-  setInterval(function() {
-    goTo((current + 1) % total);
-  }, autoInterval);
-})();
 </script>
+<script src="/js/forms.js" defer></script>
+<script src="/js/testimonials.js" defer></script>
 </body>
 </html>

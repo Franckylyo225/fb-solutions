@@ -20,3 +20,9 @@ dist/
 
 # Maquette source (bundle artifact)
 FB Solutions.html
+
+# Base de données locale
+.dev-db/
+.vercel
+.env*
+!.env.example

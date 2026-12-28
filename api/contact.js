@@ -22,6 +22,8 @@ export const POST = handler(async request => {
   };
   if (!m.name || !m.message) throw new HttpError(400, 'missing');
   if (m.email ? !isEmail(m.email) : m.phone.replace(/\D/g, '').length < 8) throw new HttpError(400, 'contact');
+  // Aucun message n'est enregistré sans accord : la date du message vaut preuve du consentement.
+  if (body.consent !== true) throw new HttpError(400, 'consent');
   if (!(await rateLimit(`contact:${clientIp(request)}`, 6, 60))) throw new HttpError(429, 'limit');
 
   const [{ id }] = await query(

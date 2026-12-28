@@ -3,6 +3,9 @@
   var T = fr ? {
     sending: 'Envoi en cours…',
     ok: 'Merci, votre demande est bien envoyée. Nous revenons vers vous rapidement.',
+    consentText: 'J’accepte que FB Solutions utilise ces informations pour répondre à ma demande. ',
+    policy: 'Politique de confidentialité',
+    consent: 'Cochez la case pour nous autoriser à utiliser ces informations et à vous répondre.',
     missing: 'Indiquez votre nom et votre message.',
     contact: 'Indiquez une adresse email ou un numéro de téléphone valide.',
     limit: 'Trop de demandes envoyées. Réessayez dans une heure ou écrivez à info@f-bsolutions.com.',
@@ -10,6 +13,9 @@
   } : {
     sending: 'Sending…',
     ok: 'Thank you, your request has been sent. We will get back to you shortly.',
+    consentText: 'I agree that FB Solutions may use this information to answer my request. ',
+    policy: 'Privacy policy',
+    consent: 'Please tick the box to let us use this information and reply to you.',
     missing: 'Please enter your name and your message.',
     contact: 'Please enter a valid email address or phone number.',
     limit: 'Too many requests sent. Try again in an hour or write to info@f-bsolutions.com.',
@@ -19,6 +25,19 @@
   document.querySelectorAll('[data-contact-form]').forEach(function (form) {
     var button = form.querySelector('button[type="submit"]');
     var label = button.textContent;
+    var consent = document.createElement('input');
+    consent.type = 'checkbox';
+    var policy = document.createElement('a');
+    policy.href = fr ? '/fr/privacy-policy' : '/privacy-policy';
+    policy.target = '_blank';
+    policy.textContent = T.policy;
+    var consentLabel = document.createElement('label');
+    consentLabel.className = 'full form-consent';
+    var consentText = document.createElement('span');
+    consentText.append(T.consentText, policy);
+    consentLabel.append(consent, consentText);
+    button.before(consentLabel);
+
     var status = document.createElement('p');
     status.className = 'full';
     status.setAttribute('role', 'status');
@@ -41,6 +60,8 @@
       if (data.needs !== undefined) { data.message = data.needs; delete data.needs; }
       if (!data.name || !data.message) return show(T.missing);
       if (!data.email && !data.phone && !data.contact) return show(T.contact);
+      if (!consent.checked) return show(T.consent);
+      data.consent = true;
 
       button.disabled = true;
       button.textContent = T.sending;

@@ -1,7 +1,7 @@
 import { query } from './_lib/db.js';
 import { SITE } from './_lib/site.js';
 
-const PAGES = ['/about', '/concentrates-pulps', '/contact', '/fats-oils', '/flavors', '/food-additives', '/others-products', '/services', '/spare-parts', '/sweeteners-starches', '/blog'];
+const PAGES = ['/about', '/concentrates-pulps', '/contact', '/fats-oils', '/flavors', '/food-additives', '/others-products', '/services', '/spare-parts', '/sweeteners-starches', '/blog', '/privacy-policy'];
 
 const entry = (path, versions, date) => `<url><loc>${SITE}${path}</loc>${date ? `<lastmod>${date}</lastmod>` : ''}${
   versions.length > 1 ? versions.map(([lang, p]) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${p}"/>`).join('') : ''

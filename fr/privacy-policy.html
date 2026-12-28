@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité — FB Solutions</title>
+<meta name="description" content="Quelles données FB Solutions recueille sur son site, pourquoi, qui peut y accéder, combien de temps elles sont gardées et comment exercer vos droits.">
+<link rel="canonical" href="https://www.f-bsolutions.net/fr/privacy-policy">
+<link rel="alternate" hreflang="en" href="https://www.f-bsolutions.net/privacy-policy">
+<link rel="alternate" hreflang="fr" href="https://www.f-bsolutions.net/fr/privacy-policy">
+<link rel="alternate" hreflang="x-default" href="https://www.f-bsolutions.net/privacy-policy">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/images/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FB Solutions">
+<meta property="og:url" content="https://www.f-bsolutions.net/fr/privacy-policy">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Politique de confidentialité — FB Solutions">
+<meta property="og:description" content="Quelles données FB Solutions recueille sur son site, pourquoi, qui peut y accéder, combien de temps elles sont gardées et comment exercer vos droits.">
+<meta property="og:image" content="https://www.f-bsolutions.net/images/og-fr.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FB Solutions — Des ingrédients qui font tourner vos lignes">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── Reset ── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: #EFEEEA; color: #0B2B25; font: 300 16px/1.5 'Outfit', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; transition: opacity .2s; }
+a:hover { opacity: .8; }
+img { display: block; max-width: 100%; height: auto; }
+button { cursor: pointer; }
+
+/* ── Tokens ── */
+:root {
+  --dark:   #0B2B25;
+  --green:  #92CD3F;
+  --bg:     #EFEEEA;
+  --card:   #12382F;
+  --white:  #FFFFFF;
+  --muted:  #5A5D55;
+  --light:  #8E918A;
+  --pale:   #B9CCC5;
+  --cream:  #F1F1EC;
+  --border: #E2E0D9;
+  --r-section: 28px;
+  --r-card: 20px;
+  --r-pill: 999px;
+  --r-img:  14px;
+}
+
+/* ── Utilities ── */
+.glass {
+  background: rgba(255,255,255,.14);
+  border: 1px solid rgba(255,255,255,.28);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); border-radius: var(--r-pill);
+  padding: 6px 14px; font-size: 12px; color: var(--dark);
+}
+.tag .dot { width: 6px; height: 6px; border-radius: 9px; background: var(--dark); }
+.btn-pill {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--r-pill); padding: 14px 24px;
+  font: 500 15px/1 'Outfit', sans-serif; text-align: center; border: 0;
+  transition: opacity .2s;
+}
+.btn-pill:hover { opacity: .85; }
+.btn-primary { background: var(--white); color: var(--dark); }
+.btn-green   { background: var(--green); color: var(--dark); }
+.btn-dark    { background: var(--dark); color: var(--white); }
+.wrapper { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+
+/* ── NAV ── */
+
+/* ── Mobile nav overlay ── */
+
+/* ── PAGE HERO ── */
+
+.page-hero__breadcrumb {
+  font-size: 13px; color: var(--pale); margin-bottom: 16px;
+}
+.page-hero__breadcrumb a { color: var(--green); }
+@keyframes heroTitleIn { to { opacity: 1; transform: translateY(0); } }
+
+/* ── WELCOME ── */
+.welcome { padding: 100px 0 80px; }
+.welcome__grid {
+  display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center;
+  margin-top: 32px;
+}
+.welcome__eyebrow {
+  font-size: 12px; font-weight: 500; text-transform: uppercase;
+  letter-spacing: .08em; color: var(--green); margin-bottom: 20px;
+}
+.welcome__text p {
+  font-size: 15px; line-height: 1.7; color: var(--muted); margin-bottom: 16px;
+}
+.welcome__img {
+  width: 100%; height: 480px; border-radius: var(--r-card);
+  object-fit: cover; object-position: 70% center;
+}
+
+/* ── EXPERTISE ── */
+.expertise {
+  background: var(--dark); color: var(--cream); border-radius: var(--r-section);
+  padding: 80px 56px; margin: 0 16px;
+}
+.expertise__inner { max-width: 1200px; margin: 0 auto; }
+.expertise__header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 32px; flex-wrap: wrap; margin-bottom: 48px;
+}
+.expertise__header h2 {
+  font-size: 44px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1;
+}
+.expertise__header p {
+  font-size: 14px; line-height: 1.6; color: var(--pale); max-width: 380px;
+}
+.expertise .tag { background: rgba(255,255,255,.1); color: var(--cream); }
+.expertise .tag .dot { background: var(--green); }
+
+.skill-bars { display: flex; flex-direction: column; gap: 32px; }
+.skill-bar__label {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 10px; font-size: 15px; font-weight: 400;
+}
+.skill-bar__label span { font-size: 20px; font-weight: 500; color: var(--green); }
+.skill-bar__track {
+  height: 8px; border-radius: 99px; background: rgba(255,255,255,.12);
+  overflow: hidden;
+}
+.skill-bar__fill {
+  height: 100%; border-radius: 99px; background: var(--green);
+  width: 0; transition: width 1.5s cubic-bezier(.16,1,.3,1);
+}
+.skill-bar__fill.animated { width: var(--target); }
+
+/* ── COMPANY CARDS ── */
+.company { padding: 100px 0 80px; }
+.company__header {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 32px; flex-wrap: wrap; margin-bottom: 48px;
+}
+.company__header h2 {
+  margin: 18px 0 0; font-size: 44px; font-weight: 400;
+  letter-spacing: -0.02em; max-width: 620px; line-height: 1.1;
+}
+.company__grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.company__card {
+  background: var(--white); border-radius: var(--r-card); padding: 32px;
+  transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s;
+}
+.company__card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0,0,0,.08);
+}
+.company__card-icon {
+  width: 52px; height: 52px; border-radius: 99px; background: var(--green);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 24px;
+}
+.company__card h3 {
+  font-size: 20px; font-weight: 500; margin-bottom: 10px;
+}
+.company__card p {
+  font-size: 14px; line-height: 1.6; color: var(--muted);
+}
+
+/* ── CTA ── */
+.cta-band {
+  background: var(--green); border-radius: var(--r-section);
+  margin: 0 16px 16px; padding: 64px 56px;
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 32px; flex-wrap: wrap;
+}
+.cta-band h2 {
+  font-size: 36px; font-weight: 400; letter-spacing: -0.02em;
+  max-width: 600px; line-height: 1.15;
+}
+
+/* ── FOOTER ── */
+.site-footer {
+  background: var(--dark); color: var(--cream); border-radius: var(--r-section);
+  margin: 0 16px 16px; padding: 72px 56px 36px;
+}
+.site-footer a { color: var(--cream); }
+.site-footer a:hover { opacity: .7; }
+.footer__top {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px;
+  padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.footer__brand { display: flex; flex-direction: column; gap: 20px; }
+.footer__brand p { font-size: 14px; line-height: 1.6; color: var(--pale); max-width: 300px; }
+.footer__col h4 {
+  font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--pale); margin-bottom: 20px;
+}
+.footer__col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer__col li { font-size: 14px; }
+.footer__bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 20px; flex-wrap: wrap; padding-top: 28px; font-size: 12px; color: var(--pale);
+}
+.footer__socials { display: flex; gap: 14px; }
+.footer__socials a {
+  width: 36px; height: 36px; border-radius: 99px; border: 1px solid rgba(255,255,255,.2);
+  display: flex; align-items: center; justify-content: center; transition: all .2s;
+}
+.footer__socials a:hover { background: rgba(255,255,255,.1); opacity: 1; }
+
+/* ── SCROLL REVEAL ── */
+[data-reveal] {
+  opacity: 0; transform: translateY(48px);
+  transition: opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1);
+}
+[data-reveal="left"] { transform: translateX(-48px) translateY(0); }
+[data-reveal="right"] { transform: translateX(48px) translateY(0); }
+[data-reveal="scale"] { transform: scale(.92); }
+[data-reveal].revealed { opacity: 1; transform: translateY(0) translateX(0) scale(1); }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal], .page-hero h1 { opacity: 1 !important; transform: none !important; }
+  .skill-bar__fill { transition: none !important; }
+}
+
+/* ═══ RESPONSIVE ═══ */
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .welcome__grid { grid-template-columns: 1fr; gap: 36px; }
+  .welcome__img { height: 360px; }
+  .expertise { padding: 56px 32px; margin: 0 10px; }
+  .expertise__header h2 { font-size: 34px; }
+  .company__header h2 { font-size: 34px; }
+  .company__grid { grid-template-columns: 1fr; }
+  .cta-band { padding: 48px 32px; }
+  .cta-band h2 { font-size: 28px; }
+  .site-footer { margin: 0 10px 10px; padding: 56px 36px 32px; }
+  .footer__top { grid-template-columns: 1fr 1fr; gap: 36px; }
+}
+
+/* ── Mobile ── */
+@media (max-width: 640px) {
+
+  .welcome { padding: 64px 0 48px; }
+  .welcome__grid { grid-template-columns: 1fr; gap: 28px; }
+  .welcome__img { height: 280px; border-radius: 16px; }
+
+  .expertise { padding: 48px 20px; margin: 0 8px; border-radius: 24px; }
+  .expertise__header { flex-direction: column; align-items: flex-start; }
+  .expertise__header h2 { font-size: 28px; }
+
+  .company { padding: 64px 0 48px; }
+  .company__header h2 { font-size: 28px; }
+  .company__grid { grid-template-columns: 1fr; }
+  .company__card { padding: 24px; }
+
+  .cta-band { padding: 40px 20px; margin: 0 8px 8px; border-radius: 24px; flex-direction: column; text-align: center; }
+  .cta-band h2 { font-size: 24px; }
+
+  .site-footer { margin: 0 8px 8px; padding: 40px 20px 28px; border-radius: 24px; }
+  .footer__top { grid-template-columns: 1fr; gap: 32px; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+
+}
+
+@media (min-width: 641px) { .mobile-only { display: none !important; } }
+@media (max-width: 640px) { .desktop-only { display: none !important; } }
+</style>
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+
+<!-- Menu mobile -->
+<div class="nav-overlay" id="navOverlay">
+  <button class="nav-overlay__close" onclick="document.getElementById('navOverlay').classList.remove('open')" aria-label="Fermer le menu">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <a href="/fr">Accueil</a>
+  <a href="/fr/about">À propos</a>
+  <div class="nav-overlay__group">
+    <button class="nav-overlay__toggle" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">
+      Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <div class="nav-overlay__sub">
+      <a href="/fr/flavors">Arômes</a>
+      <a href="/fr/sweeteners-starches">Édulcorants &amp; Amidons</a>
+      <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
+      <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
+      <a href="/fr/food-additives">Additifs alimentaires</a>
+      <a href="/fr/others-products">Produits chimiques industriels</a>
+      <a href="/fr/spare-parts">Pièces détachées</a>
+    </div>
+  </div>
+  <a href="/fr/blog">Blog</a>
+  <a href="/fr/contact">Contact</a>
+  <a href="/fr/contact" class="btn-pill btn-green" style="margin-top:8px">Demander un devis</a>
+</div>
+<!-- ═══ NAV ═══ -->
+<div class="site-nav">
+<nav class="nav">
+    <a href="/fr" class="nav__logo" aria-label="FB Solutions — accueil">
+      <img src="/images/logo.png" alt="FB Solutions">
+    </a>
+      <div class="nav__links desktop-only">
+        <a href="/fr">Accueil</a>
+        <a href="/fr/about">À propos</a>
+        <div class="nav__dropdown">
+          <a href="/fr/services">Services ▾</a>
+          <div class="nav__dropdown-menu">
+            <div class="nav__dropdown-inner">
+              <a href="/fr/flavors">Arômes</a>
+              <a href="/fr/sweeteners-starches">Édulcorants &amp; Amidons</a>
+              <a href="/fr/concentrates-pulps">Concentrés &amp; Pulpes</a>
+              <a href="/fr/fats-oils">Huiles &amp; Graisses</a>
+              <a href="/fr/food-additives">Additifs alimentaires</a>
+              <a href="/fr/others-products">Produits chimiques industriels</a>
+              <a href="/fr/spare-parts">Pièces détachées</a>
+            </div>
+          </div>
+        </div>
+        <a href="/fr/blog">Blog</a>
+        <a href="/fr/contact">Contact</a>
+      </div>
+    <div class="nav__right">
+      <span class="nav__lang"><a href="/privacy-policy">EN</a> · FR</span>
+      <a href="/fr/contact" class="btn-pill btn-green desktop-only">Demander un devis</a>
+      <button class="nav__burger" onclick="document.getElementById('navOverlay').classList.add('open')" aria-label="Ouvrir le menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B2B25" stroke-width="1.8"><path d="M4 8h16M4 16h16"></path></svg>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<!-- ═══ PAGE HERO ═══ -->
+<section class="page-hero">
+  <p class="page-hero__breadcrumb"><a href="/fr">Accueil</a> &nbsp;/&nbsp; Politique de confidentialité</p>
+  <h1>Politique de confidentialité</h1>
+</section>
+
+<main class="legal">
+<p class="legal__date">Dernière mise à jour : 28 décembre 2026</p>
+<p>Cette politique explique quelles données personnelles FB Solutions recueille sur ce site, pourquoi, et comment vous pouvez en garder le contrôle. Elle s'appuie sur la loi camerounaise n° 2024/017 du 23 décembre 2024 relative à la protection des données à caractère personnel.</p>
+<h2>L'essentiel</h2>
+<ul>
+<li>Nous recueillons ce que vous écrivez dans nos formulaires et, lors de l'envoi, votre adresse IP pour bloquer les abus.</li>
+<li>Nous l'utilisons pour répondre à votre demande, pas pour vous envoyer de la publicité.</li>
+<li>Nous ne vendons pas vos données.</li>
+<li>Ce site n'utilise ni outil de mesure d'audience ni cookie publicitaire.</li>
+<li>Vous pouvez demander l'accès à vos données ou leur suppression à <a href="mailto:info@f-bsolutions.com">info@f-bsolutions.com</a>.</li>
+</ul>
+<h2>Qui est responsable de vos données ?</h2>
+<p>FB Solutions, 1420, Rue du Commandant Fuller, Akwa, Douala, Cameroun.<br>E-mail : <a href="mailto:info@f-bsolutions.com">info@f-bsolutions.com</a><br>Téléphone : <a href="tel:+237678067848">+237 6 78 06 78 48</a></p>
+<h2>Quelles données recueillons-nous ?</h2>
+<h3>Celles que vous nous donnez</h3>
+<p>Quand vous envoyez une demande de devis ou un message, nous recevons votre nom, votre adresse e-mail ou votre numéro de téléphone, et votre message. Selon le formulaire et ce que vous choisissez d'indiquer, nous recevons aussi votre entreprise, la catégorie de produit et l'objet. Nous enregistrons également la date de l'envoi et la langue du site.</p>
+<p>Votre nom, un moyen de vous joindre et votre message sont nécessaires pour vous répondre. N'indiquez pas d'informations sensibles, comme des données de santé ou des coordonnées bancaires.</p>
+<h3>Celles que votre appareil transmet</h3>
+<p>Lorsque vous envoyez un formulaire, votre adresse IP est enregistrée séparément de votre message pour bloquer les envois abusifs. Elle est supprimée après 24 heures, au premier contrôle de sécurité qui suit. Notre hébergeur traite aussi des données techniques, comme l'adresse IP et le type de navigateur, pour afficher le site et le protéger.</p>
+<h2>Pourquoi les utilisons-nous ?</h2>
+<ul>
+<li><strong>Répondre à votre demande et préparer un devis.</strong> Ce traitement repose sur votre consentement, que vous donnez en cochant la case du formulaire.</li>
+<li><strong>Protéger le site</strong> contre les abus et les envois automatisés.</li>
+<li><strong>Respecter nos obligations légales</strong>, par exemple comptables, si votre demande aboutit à une commande.</li>
+</ul>
+<p>Nous ne prenons aucune décision automatisée à partir de vos données et nous ne faisons pas de profilage.</p>
+<h2>Qui peut y accéder ?</h2>
+<ul>
+<li>les équipes de FB Solutions chargées de votre demande, au Cameroun et, si nécessaire, à notre siège en Ouganda ;</li>
+<li>New Wave Conception, notre prestataire web, pour la maintenance du site et l'envoi des notifications ;</li>
+<li>Vercel, qui héberge le site ;</li>
+<li>Neon, qui héberge la base de données où vos messages sont enregistrés ;</li>
+<li>Google, dont la messagerie transmet vos demandes à notre équipe ;</li>
+<li>les autorités, lorsque la loi nous y oblige.</li>
+</ul>
+<h2>Où sont-elles traitées ?</h2>
+<p>La base de données se trouve à Francfort, en Allemagne. Vercel, Neon et Google sont des entreprises américaines, et certaines données peuvent être traitées aux États-Unis ou dans d'autres pays où elles opèrent. Vos données quittent donc le Cameroun, et les règles de protection de ces pays peuvent différer.</p>
+<h2>Combien de temps les gardons-nous ?</h2>
+<p>Nous conservons votre message le temps de traiter votre demande et de suivre la relation commerciale qui peut en découler. Il est ensuite supprimé, sauf si la loi nous impose de garder certains documents plus longtemps. Vous pouvez demander sa suppression plus tôt.</p>
+<h2>Cookies et services de Google</h2>
+<p>Nous ne déposons aucun cookie sur l'appareil des visiteurs. Le seul cookie du site sert à la connexion de nos administrateurs à leur espace privé.</p>
+<p>Deux services de Google reçoivent toutefois votre adresse IP lorsque votre navigateur les charge :</p>
+<ul>
+<li><strong>Google Fonts</strong>, sur toutes les pages, pour afficher la police de caractères ;</li>
+<li><strong>Google Maps</strong>, sur la page Contact, pour afficher la carte. Google peut alors déposer ses propres cookies.</li>
+</ul>
+<p>Leur utilisation est décrite dans les <a href="https://policies.google.com/privacy?hl=fr" target="_blank" rel="noopener">règles de confidentialité de Google</a>. Vous pouvez bloquer les cookies dans les réglages de votre navigateur. Les liens vers d'autres sites mènent à des services qui ont leur propre politique.</p>
+<h2>Comment les protégeons-nous ?</h2>
+<p>Les échanges avec le site sont chiffrés (HTTPS). L'espace d'administration est réservé aux personnes autorisées et protégé par mot de passe. Aucun système n'étant totalement sûr, nous vous informerons, ainsi que l'autorité compétente, d'un incident touchant vos données dans les conditions prévues par la loi.</p>
+<h2>Quels sont vos droits ?</h2>
+<p>Dans les conditions prévues par la loi, vous pouvez :</p>
+<ul>
+<li>obtenir gratuitement une copie de vos données ;</li>
+<li>faire corriger des données inexactes ou incomplètes ;</li>
+<li>demander leur suppression ;</li>
+<li>vous opposer à leur utilisation ou en demander la limitation ;</li>
+<li>recevoir vos données dans un format réutilisable ;</li>
+<li>retirer votre consentement à tout moment ;</li>
+<li>donner des instructions sur le sort de vos données après votre décès.</li>
+</ul>
+<p>Écrivez à <a href="mailto:info@f-bsolutions.com">info@f-bsolutions.com</a> ou à notre adresse de Douala. Nous pourrons vous demander un élément permettant de confirmer que la demande vient bien de vous. Le retrait de votre consentement ne remet pas en cause ce qui a été fait avant.</p>
+<p>Si notre réponse ne vous convient pas, vous pouvez saisir l'Autorité de protection des données à caractère personnel du Cameroun ou, si vous résidez ailleurs, celle de votre pays.</p>
+<h2>Mineurs</h2>
+<p>Ce site s'adresse aux professionnels. Il n'est pas destiné aux personnes de moins de 18 ans. Si un mineur nous a transmis des données, écrivez-nous et nous les supprimerons.</p>
+<h2>Modifications</h2>
+<p>Nous mettons cette page à jour lorsque nos pratiques ou la loi changent. La date en haut de la page indique la dernière version.</p>
+</main>
+
+<footer class="site-footer" data-reveal>
+  <div class="footer__top">
+    <div class="footer__brand">
+      <img src="../images/logo-color.png" alt="FB Solutions — Empowering your growth">
+      <p>Matières premières de qualité, pièces détachées d'origine et expertise technique pour l'industrie agroalimentaire en Afrique centrale.</p>
+      <div class="footer__socials">
+        <a href="#" aria-label="LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 2h-17A1.5 1.5 0 002 3.5v17A1.5 1.5 0 003.5 22h17a1.5 1.5 0 001.5-1.5v-17A1.5 1.5 0 0020.5 2zM8 19H5v-9h3zM6.5 8.25A1.75 1.75 0 118.3 6.5a1.78 1.78 0 01-1.8 1.75zM19 19h-3v-4.74c0-1.42-.6-1.93-1.38-1.93A1.74 1.74 0 0013 14.19V19h-3v-9h2.9v1.3a3.11 3.11 0 012.7-1.4c1.55 0 3.36.86 3.36 3.66z"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/></svg>
+        </a>
+        <a href="#" aria-label="WhatsApp">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4l-2-1c-.3-.1-.5-.1-.7.2l-.9 1.1c-.2.2-.3.2-.6.1-1.7-.8-2.8-1.8-3.7-3.2-.2-.3-.01-.5.2-.6l.5-.6c.2-.2.1-.4 0-.6L9.3 7.3c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.6.1-.9.4C6.5 8.1 6 9 6 10.2c0 1.2.9 2.3 1 2.5.1.2 1.8 2.8 4.4 3.9 2.6 1.1 2.6.7 3.1.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 5L2 22l5.2-1.3c1.4.8 3 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="/fr/flavors">Arômes</a></li>
+        <li><a href="/fr/sweeteners-starches">Édulcorants &amp; amidons</a></li>
+        <li><a href="/fr/concentrates-pulps">Concentrés &amp; pulpes</a></li>
+        <li><a href="/fr/fats-oils">Huiles &amp; graisses</a></li>
+        <li><a href="/fr/food-additives">Additifs alimentaires</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Entreprise</h4>
+      <ul>
+        <li><a href="/fr/about">À propos</a></li>
+        <li><a href="/fr/services">Services</a></li>
+        <li><a href="/fr/blog">Blog</a></li>
+        <li><a href="/fr/contact">Contact</a></li>
+        <li><a href="/fr/privacy-policy">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <ul>
+        <li>1420, Rue du Commandant Fuller,<br>Akwa, Douala, Cameroun</li>
+        <li><a href="tel:+237678067848">+237 6 78 06 78 48</a></li>
+        <li><a href="mailto:info@f-bsolutions.com">info@f-bsolutions.com</a></li>
+        <li>Lun–Ven, 8h00–18h00</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <p>© 2026 FB Solutions · Tous droits réservés</p>
+    <p>Conçu par <a href="https://nwc-agency.com" style="color:var(--green)">New Wave Conception</a></p>
+  </div>
+</footer>
+
+<script>
+(function() {
+  /* ── Scroll reveal ── */
+  var reveals = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('revealed');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el) { observer.observe(el); });
+
+    /* Company cards — stagger */
+    document.querySelectorAll('.company__card').forEach(function(el, i) {
+      el.style.transitionDelay = (i * 150) + 'ms';
+    });
+  } else {
+    reveals.forEach(function(el) { el.classList.add('revealed'); });
+  }
+})();
+</script>
+<script src="/js/site.js" defer></script>
+</body>
+</html>

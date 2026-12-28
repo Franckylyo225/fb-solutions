@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { query } from './_lib/db.js';
 import { esc } from './_lib/http.js';
+import { SITE, languageLinks } from './_lib/site.js';
 
 const template = lang => readFileSync(new URL(`./_templates/blog.${lang}.html`, import.meta.url), 'utf8');
 const TEMPLATES = { en: template('en'), fr: template('fr') };
@@ -16,7 +17,7 @@ const T = {
     down: 'Our articles are temporarily unavailable. Please try again in a few minutes.',
   },
   fr: {
-    home: '/fr/', blog: '/fr/blog', homeLabel: 'Accueil', locale: 'fr-FR',
+    home: '/fr', blog: '/fr/blog', homeLabel: 'Accueil', locale: 'fr-FR',
     title: 'Blog — FB Solutions', description: 'Actualités du secteur, nouveautés produits et conseils d’experts de FB Solutions.',
     subtitle: 'Actualités du secteur, mises à jour produits et conseils d’experts de notre équipe.',
     heading: 'Derniers articles', intro: 'Actualités du secteur, mises à jour produits et conseils d’experts pour les industriels agroalimentaires.',
@@ -49,13 +50,22 @@ function card(a, t) {
 }
 
 // Balises de partage (WhatsApp, LinkedIn, Facebook) : l'image de l'article, sinon celle du site.
-const social = (lang, origin, { title, description, image, type = 'website' }) => `<meta property="og:type" content="${type}">
+const social = (lang, path, { title, description, image, type = 'website' }) => `<meta property="og:type" content="${type}">
 <meta property="og:site_name" content="FB Solutions">
+<meta property="og:url" content="${SITE}${path}">
 <meta property="og:locale" content="${lang === 'fr' ? 'fr_FR' : 'en_GB'}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${esc(new URL(image || `/images/og-${lang}.jpg`, origin).href)}">
+<meta property="og:image" content="${esc(new URL(image || `/images/og-${lang}.jpg`, SITE).href)}">
 <meta name="twitter:card" content="summary_large_image">`;
+
+// Fiche de l'article lue par Google (schema.org).
+const articleData = (lang, path, a) => `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: a.title, description: a.excerpt, inLanguage: lang,
+  datePublished: a.published_on, mainEntityOfPage: SITE + path, image: new URL(a.image || `/images/og-${lang}.jpg`, SITE).href,
+  author: { '@type': 'Organization', name: 'FB Solutions', url: SITE },
+  publisher: { '@type': 'Organization', name: 'FB Solutions', logo: { '@type': 'ImageObject', url: `${SITE}/images/logo.png` } },
+}).replace(/</g, '\\u003c')}</script>`;
 
 function render(lang, { status = 200, title, description, head = '', langUrl, hero, main }) {
   const values = { TITLE: esc(title), DESCRIPTION: esc(description), HEAD: head, LANG_URL: langUrl, HERO: hero, MAIN: main };
@@ -73,19 +83,19 @@ const listMain = (t, inner) => `<section class="blog-section wrapper">
   <div class="blog-grid">${inner}</div>
 </section>`;
 
-async function list(lang, t, other, origin) {
+async function list(lang, t, other) {
   const rows = await query(
     `select slug, image, published_on, category_${lang} as category, title_${lang} as title, excerpt_${lang} as excerpt,
             body_${lang} <> '' as has_body
      from articles where is_published and title_${lang} <> '' order by published_on desc, id desc`,
   );
   return render(lang, {
-    title: t.title, description: t.description, head: social(lang, origin, t), langUrl: other.blog, hero: hero(t, 'Blog', t.subtitle),
+    title: t.title, description: t.description, head: `${languageLinks(t.blog, T.en.blog, T.fr.blog)}\n${social(lang, t.blog, t)}`, langUrl: other.blog, hero: hero(t, 'Blog', t.subtitle),
     main: listMain(t, rows.length ? rows.map(a => card(a, t)).join('\n') : `<p class="blog-empty">${t.empty}</p>`),
   });
 }
 
-async function article(lang, t, other, slug, origin) {
+async function article(lang, t, other, slug) {
   const otherLang = lang === 'en' ? 'fr' : 'en';
   const [a] = await query(
     `select slug, image, published_on, category_${lang} as category, title_${lang} as title, excerpt_${lang} as excerpt,
@@ -100,9 +110,11 @@ async function article(lang, t, other, slug, origin) {
       main: `<div class="article" style="text-align:center"><a class="btn-pill btn-green" href="${t.blog}">${t.back}</a></div>`,
     });
   }
+  const path = `${t.blog}/${a.slug}`;
+  const versions = a.translated ? [`${T.en.blog}/${a.slug}`, `${T.fr.blog}/${a.slug}`] : [];
   return render(lang, {
-    title: `${a.title} — FB Solutions`, description: a.excerpt,
-    head: social(lang, origin, { title: a.title, description: a.excerpt, image: a.image, type: 'article' }),
+    title: a.title.length > 45 ? a.title : `${a.title} — FB Solutions`, description: a.excerpt, // Google coupe vers 60 caractères.
+    head: `${languageLinks(path, ...versions)}\n${social(lang, path, { title: a.title, description: a.excerpt, image: a.image, type: 'article' })}\n${articleData(lang, path, a)}`,
     langUrl: a.translated ? `${other.blog}/${a.slug}` : other.blog,
     hero: hero(t, a.title, a.excerpt, a.title),
     main: `<article class="article">
@@ -122,11 +134,10 @@ export async function GET(request) {
   const slug = pathSlug || url.searchParams.get('slug');
   const t = T[lang];
   const other = T[lang === 'en' ? 'fr' : 'en'];
-  const origin = `https://${request.headers.get('host')}`;
   try {
     return slug
-      ? await article(lang, t, other, slug, origin)
-      : await list(lang, t, other, origin);
+      ? await article(lang, t, other, slug)
+      : await list(lang, t, other);
   } catch (err) {
     console.error(err);
     return render(lang, {

@@ -5,15 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FB Solutions — Des ingrédients qui font tourner vos lignes</title>
 <meta name="description" content="Matières premières, pièces détachées et assistance technique pour les fabricants de l'industrie agroalimentaire en Afrique Centrale. Basé à Douala, Cameroun.">
+<link rel="canonical" href="https://www.f-bsolutions.net/fr">
+<link rel="alternate" hreflang="en" href="https://www.f-bsolutions.net/">
+<link rel="alternate" hreflang="fr" href="https://www.f-bsolutions.net/fr">
+<link rel="alternate" hreflang="x-default" href="https://www.f-bsolutions.net/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/images/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FB Solutions">
+<meta property="og:url" content="https://www.f-bsolutions.net/fr">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="FB Solutions — Des ingrédients qui font tourner vos lignes">
 <meta property="og:description" content="Matières premières, pièces détachées et assistance technique pour les fabricants de l&#x27;industrie agroalimentaire en Afrique Centrale. Basé à Douala, Cameroun.">
-<meta property="og:image" content="https://fbsolutions.vercel.app/images/og-fr.jpg">
+<meta property="og:image" content="https://www.f-bsolutions.net/images/og-fr.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FB Solutions — Des ingrédients qui font tourner vos lignes">
@@ -141,7 +146,7 @@ button { cursor: pointer; }
   position: relative; display: flex; justify-content: space-between;
   align-items: flex-end; gap: 32px; color: var(--white); margin-top: auto;
 }
-.hero__bottom h1 {
+.hero__bottom :is(h1, h2) {
   margin: 0 0 18px; font-size: 72px; line-height: 1; font-weight: 500;
   letter-spacing: -0.03em; max-width: 720px;
 }
@@ -409,7 +414,7 @@ button { cursor: pointer; }
   .hero__dots { left: auto; right: 32px; transform: none; }
   .hero__stat { display: none; }
   .hero__card-float { display: none; }
-  .hero__bottom h1 { font-size: 52px; }
+  .hero__bottom :is(h1, h2) { font-size: 52px; }
   .hero__bottom { flex-direction: column; align-items: flex-start; }
 
   .about__text { font-size: 32px; }
@@ -441,7 +446,7 @@ button { cursor: pointer; }
     background: linear-gradient(180deg, rgba(8,26,22,.4) 0%, rgba(8,26,22,.1) 28%, rgba(8,26,22,.6) 55%, rgba(8,26,22,.92) 100%);
   }
 
-  .hero__bottom h1 { font-size: 44px; }
+  .hero__bottom :is(h1, h2) { font-size: 44px; }
   .hero__bottom > div:first-child > p { font-size: 15px; }
   .hero__cta { flex-direction: column; width: 100%; }
   .hero__cta .btn-pill { width: 100%; }
@@ -555,7 +560,7 @@ button { cursor: pointer; }
 
 @keyframes heroNavIn { to { opacity: 1; transform: translateY(0); } }
 
-.hero__bottom h1 { opacity: 0; transform: translateY(32px); animation: heroTitleIn 1s .5s cubic-bezier(.16,1,.3,1) forwards; }
+.hero__bottom :is(h1, h2) { opacity: 0; transform: translateY(32px); animation: heroTitleIn 1s .5s cubic-bezier(.16,1,.3,1) forwards; }
 @keyframes heroTitleIn { to { opacity: 1; transform: translateY(0); } }
 
 .hero__bottom > div:first-child > p,
@@ -584,7 +589,7 @@ button { cursor: pointer; }
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-  [data-reveal], .hero__bottom h1, .hero__bottom > div:first-child > p,
+  [data-reveal], .hero__bottom :is(h1, h2), .hero__bottom > div:first-child > p,
   .hero__cta, .hero__stat, .hero__card-float {
     opacity: 1 !important; transform: none !important;
   }
@@ -724,7 +729,7 @@ button { cursor: pointer; }
       <!-- Contenu bas -->
       <div class="hero__bottom">
         <div>
-          <h1>Accompagner les industriels locaux</h1>
+          <h2>Accompagner les industriels locaux</h2>
           <p>Un fournisseur de référence en solutions et matières premières pour l'industrie agroalimentaire.</p>
         </div>
         <div class="hero__cta">

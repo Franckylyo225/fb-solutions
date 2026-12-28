@@ -4,6 +4,7 @@ import { randomBytes } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { hashPassword } from '../api/_lib/auth.js';
+import { cleanBody } from '../api/_lib/content.js';
 import { closeDb, query } from '../api/_lib/db.js';
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -17,9 +18,9 @@ export async function setup(email, password = randomBytes(12).toString('base64ur
     const { articles, testimonials } = JSON.parse(read('./seed.json'));
     for (const [slug, day, image, ...rest] of articles) {
       await query(
-        `insert into articles (slug, published_on, image, category_en, category_fr, title_en, title_fr, excerpt_en, excerpt_fr, is_published)
-         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,true)`,
-        [slug, day, `/images/product-${image}.jpg`, ...rest],
+        `insert into articles (slug, published_on, image, category_en, category_fr, title_en, title_fr, excerpt_en, excerpt_fr, body_en, body_fr, is_published)
+         values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,true)`,
+        [slug, day, `/images/product-${image}.jpg`, ...rest, ...['en', 'fr'].map(lang => cleanBody(read(`./articles/${slug}.${lang}.html`)))],
       );
     }
     for (const [i, t] of testimonials.entries()) {

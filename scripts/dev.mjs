@@ -26,7 +26,7 @@ if (!process.env.DATABASE_URL) {
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
-  '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp',
+  '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain',
 };
 const rewrites = JSON.parse(readFileSync(join(root, 'vercel.json'))).rewrites.map(({ source, destination }) => ({
   pattern: new RegExp(`^${source.replace(/:(\w+)/g, '(?<$1>[^/]+)')}/?$`), destination,

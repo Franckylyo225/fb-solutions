@@ -1,10 +1,17 @@
 {
   "cleanUrls": true,
+  "trailingSlash": false,
   "regions": ["fra1"],
   "functions": {
     "api/blog.js": { "includeFiles": "api/_templates/**" }
   },
+  "redirects": [
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/contact-us", "destination": "/contact", "permanent": true },
+    { "source": "/2022/08/04/global-markets-increasing-uncertainty", "destination": "/blog", "permanent": true }
+  ],
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/blog", "destination": "/api/blog?lang=en" },
     { "source": "/blog/:slug", "destination": "/api/blog?lang=en&slug=:slug" },
     { "source": "/fr/blog", "destination": "/api/blog?lang=fr" },
